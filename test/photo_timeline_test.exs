@@ -8,7 +8,6 @@ defmodule PhoenixKitPhotos.PhotoTimelineTest do
   setup do
     start_supervised!({Phoenix.PubSub, name: PhoenixKitPhotos.TestPubSub})
     start_supervised!(PhoenixKitPhotos.TestEndpoint)
-    start_supervised!(PhoenixKit.PubSub.Manager)
     user = user_fixture("live-#{System.unique_integer([:positive])}@example.com")
 
     {:ok, view, _html} =

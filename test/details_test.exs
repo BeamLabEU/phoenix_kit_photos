@@ -12,8 +12,6 @@ defmodule PhoenixKitPhotos.DetailsTest do
   alias PhoenixKitPhotos.{Details, Sharing}
 
   setup do
-    # Changes are announced on PhoenixKit's internal PubSub.
-    _ = start_supervised(PhoenixKit.PubSub.Manager)
     n = System.unique_integer([:positive])
     owner = user_fixture("owner-#{n}@example.com")
     member = user_fixture("member-#{n}@example.com")

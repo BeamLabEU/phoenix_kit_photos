@@ -15,7 +15,6 @@ defmodule PhoenixKitPhotos.ChaptersTest do
 
   setup do
     _ = {@viewer, @contributor}
-    _ = start_supervised(PhoenixKit.PubSub.Manager)
     owner = user_fixture("chapters-owner-#{System.unique_integer([:positive])}@example.com")
     stranger = user_fixture("chapters-stranger-#{System.unique_integer([:positive])}@example.com")
     library = library_fixture(owner)

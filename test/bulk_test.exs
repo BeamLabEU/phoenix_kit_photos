@@ -33,8 +33,6 @@ defmodule PhoenixKitPhotos.BulkTest do
 
   setup do
     _ = @viewer
-    # Left running by another test file, its name is already taken: that serves just as well.
-    _ = start_supervised(PhoenixKit.PubSub.Manager)
     owner = user_fixture("bulk-owner-#{System.unique_integer([:positive])}@example.com")
     stranger = user_fixture("bulk-stranger-#{System.unique_integer([:positive])}@example.com")
     library = library_fixture(owner)

@@ -6,7 +6,6 @@ defmodule PhoenixKitPhotos.Web.DownloadTest do
   alias PhoenixKitPhotos.Web.Download
 
   setup do
-    _ = start_supervised(PhoenixKit.PubSub.Manager)
     owner = user_fixture("dl-owner-#{System.unique_integer([:positive])}@example.com")
     %{owner: owner, library: library_fixture(owner)}
   end

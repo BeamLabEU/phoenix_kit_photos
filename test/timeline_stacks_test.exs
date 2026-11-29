@@ -13,8 +13,6 @@ defmodule PhoenixKitPhotos.TimelineStacksTest do
   import Ecto.Query, only: [from: 2]
 
   setup do
-    start_supervised!(PhoenixKit.PubSub.Manager)
-
     owner = user_fixture("stacks-owner-#{System.unique_integer([:positive])}@example.com")
     library = library_fixture(owner)
     %{owner: owner, scope: scope_for(owner), library: library, lib: {:library, library.uuid}}

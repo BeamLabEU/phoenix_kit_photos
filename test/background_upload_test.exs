@@ -25,7 +25,6 @@ defmodule PhoenixKitPhotos.BackgroundUploadTest do
   setup do
     start_supervised!({Phoenix.PubSub, name: PhoenixKitPhotos.TestPubSub})
     start_supervised!(PhoenixKitPhotos.TestEndpoint)
-    start_supervised!(PhoenixKit.PubSub.Manager)
     start_supervised!({Oban, name: Oban, repo: TestRepo, testing: :manual})
 
     n = System.unique_integer([:positive])

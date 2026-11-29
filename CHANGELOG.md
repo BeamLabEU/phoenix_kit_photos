@@ -1,18 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Fixed
-
-- Content-Security-Policy: the styles the bundle adds to the page (the swipe viewer, its info
-  panel, the stack strip, the place map, and the timeline's sheet in a browser without
-  constructable stylesheets) take the page's nonce before they are inserted, so a host policy
-  of `style-src 'self' 'nonce-…'` no longer drops them. The nonce comes from core's
-  `window.PhoenixKitInternals.adoptStyle`; on a core without it nothing changes. The package
-  has no inline `<script>`, `<style>` or event handler in its markup;
-  `test/csp_inline_tags_test.exs` and `assets/test/csp.test.js` keep it that way.
-
-## 0.5.0 - 2026-11-21
+## 0.5.0 - 2026-11-29
 
 ### Added
 
@@ -20,9 +8,32 @@
 
 ### Fixed
 
+- The bookmark's marker no longer shows as a stray diamond in the top-left corner of a library
+  with no photos: it starts hidden, shows only where there is a row to mark, and goes when the
+  last photo does.
+- CDN settings tab: a library that was deleted while its settings were open shows a note
+  instead of crashing the page; a refused save keeps what was chosen in the form instead of
+  resetting it; the labels are real field labels tied to their selects; and someone who may not
+  change the choices is told who can. The tab's obsolete strings ("CDN connection", "Personal
+  connection") are gone from the catalogues.
+- README: the installation snippet asks for `phoenix_kit ~> 3.7`, which this package has needed
+  since the CDN tab, and the library settings tabs are listed.
+- Fetching from a link: a tool that exited the moment it started (a missing or broken yt-dlp,
+  on a busy server) could crash the fetch with a `MatchError` instead of reporting its exit
+  status. The runner asked the closed port for the tool's pid; it now carries on without one.
+- Tests: PhoenixKit's internal PubSub is started once for the run. Starting it per test raced
+  the previous test's shutdown and failed a random test now and then ("already started",
+  "unknown registry").
+- Content-Security-Policy: the styles the bundle adds to the page (the swipe viewer, its info
+  panel, the stack strip, the place map, and the timeline's sheet in a browser without
+  constructable stylesheets) take the page's nonce before they are inserted, so a host policy
+  of `style-src 'self' 'nonce-…'` no longer drops them. The nonce comes from core's
+  `window.PhoenixKitInternals.adoptStyle`; on a core without it nothing changes. The package
+  has no inline `<script>`, `<style>` or event handler in its markup;
+  `test/csp_inline_tags_test.exs` and `assets/test/csp.test.js` keep it that way.
 - Documentation links: `mix docs` builds with no warnings. `migration_module/0` is
-  documented, so `PhoenixKitPhotos.Migrations` links to it; `Config.work_dir/1` and
-  `Config.available/0` are named in full (`PhoenixKitPhotos.Fetches.Config`); and the
+  documented, so `PhoenixKitPhotos.Migrations` links to it; the fetch config's `work_dir/1`
+  and `available/0` are named in full (`PhoenixKitPhotos.Fetches.Config`); and the
   fetch schema is named `PhoenixKitPhotos.Fetches.Fetch`, not `PhoenixKitPhotos.Fetch`.
 
 ## 0.4.0 - 2026-11-15

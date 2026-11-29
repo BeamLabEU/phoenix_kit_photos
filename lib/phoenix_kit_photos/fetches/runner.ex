@@ -172,8 +172,18 @@ defmodule PhoenixKitPhotos.Fetches.Runner do
         {:args, ["-c", ~s(exec "$0" "$@" 2>>"$PKF_STDERR"), exe | args]}
       ])
 
-    {:os_pid, os_pid} = Port.info(port, :os_pid)
-    File.write(Path.join(dir, ".pgid"), Integer.to_string(os_pid))
+    # A tool that is gone already (it exited at once, and this process was kept waiting) has
+    # closed its port: there is no pid to ask for and no group left to end. What it printed
+    # and its exit status are in the mailbox all the same.
+    os_pid =
+      case Port.info(port, :os_pid) do
+        {:os_pid, os_pid} ->
+          File.write(Path.join(dir, ".pgid"), Integer.to_string(os_pid))
+          os_pid
+
+        _closed ->
+          nil
+      end
 
     state = %{
       owner: owner,
@@ -300,7 +310,12 @@ defmodule PhoenixKitPhotos.Fetches.Runner do
 
   # TERM to the group, then KILL once the leader is gone or the grace is over. With the
   # port, its exit status says when the leader is gone; without (a leftover), the grace.
-  defp kill_group(pgid, port \\ nil) do
+  defp kill_group(pgid, port \\ nil)
+
+  # No group to end: the tool was gone before its pid could be read.
+  defp kill_group(nil, _port), do: :ok
+
+  defp kill_group(pgid, port) do
     signal_group(pgid, "TERM")
 
     if port do
@@ -315,6 +330,8 @@ defmodule PhoenixKitPhotos.Fetches.Runner do
 
     signal_group(pgid, "KILL")
   end
+
+  defp signal_group(nil, _signal), do: :ok
 
   defp signal_group(pgid, signal) do
     System.cmd("kill", ["-#{signal}", "--", "-#{pgid}"], stderr_to_stdout: true)

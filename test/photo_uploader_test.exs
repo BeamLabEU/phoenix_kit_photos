@@ -20,7 +20,6 @@ defmodule PhoenixKitPhotos.PhotoUploaderTest do
   setup do
     start_supervised!({Phoenix.PubSub, name: PhoenixKitPhotos.TestPubSub})
     start_supervised!(PhoenixKitPhotos.TestEndpoint)
-    start_supervised!(PhoenixKit.PubSub.Manager)
 
     :persistent_term.erase(@buckets_cache)
     n = System.unique_integer([:positive])

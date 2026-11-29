@@ -11,7 +11,6 @@ defmodule PhoenixKitPhotos.PhotoTimelineSelectionTest do
     _ = @viewer
     start_supervised!({Phoenix.PubSub, name: PhoenixKitPhotos.TestPubSub})
     start_supervised!(PhoenixKitPhotos.TestEndpoint)
-    start_supervised!(PhoenixKit.PubSub.Manager)
     owner = user_fixture("sel-owner-#{System.unique_integer([:positive])}@example.com")
     library = library_fixture(owner)
     %{owner: owner, library: library}

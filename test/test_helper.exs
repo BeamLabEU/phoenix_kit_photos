@@ -9,6 +9,12 @@ alias PhoenixKitPhotos.TestRepo
 
 {:ok, _} = TestRepo.start_link()
 
+# PhoenixKit's internal PubSub (file, library and settings changes are announced on it), once
+# for the whole run. It is one named process over a named Phoenix.PubSub that outlives it by a
+# moment, so a test that started its own met the last test's still going down ("already
+# started"), or lost it mid-test ("unknown registry: :phoenix_kit_internal_pubsub").
+{:ok, _} = PhoenixKit.PubSub.Manager.start_link()
+
 # Core's chain first, up to whatever core this run resolved: a database left at an
 # older core (V227 against core 3.6's V232) otherwise fails half the suite on a
 # missing column. Idempotent; a current database is left as it is.

@@ -11,67 +11,67 @@ msgstr ""
 "Language: et\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/phoenix_kit_photos/timeline.ex:845
+#: lib/phoenix_kit_photos/timeline.ex:867
 #, elixir-autogen, elixir-format
 msgid "April"
 msgstr "Aprill"
 
-#: lib/phoenix_kit_photos/timeline.ex:849
+#: lib/phoenix_kit_photos/timeline.ex:871
 #, elixir-autogen, elixir-format
 msgid "August"
 msgstr "August"
 
-#: lib/phoenix_kit_photos/timeline.ex:853
+#: lib/phoenix_kit_photos/timeline.ex:875
 #, elixir-autogen, elixir-format
 msgid "December"
 msgstr "Detsember"
 
-#: lib/phoenix_kit_photos/timeline.ex:843
+#: lib/phoenix_kit_photos/timeline.ex:865
 #, elixir-autogen, elixir-format
 msgid "February"
 msgstr "Veebruar"
 
-#: lib/phoenix_kit_photos/timeline.ex:842
+#: lib/phoenix_kit_photos/timeline.ex:864
 #, elixir-autogen, elixir-format
 msgid "January"
 msgstr "Jaanuar"
 
-#: lib/phoenix_kit_photos/timeline.ex:848
+#: lib/phoenix_kit_photos/timeline.ex:870
 #, elixir-autogen, elixir-format
 msgid "July"
 msgstr "Juuli"
 
-#: lib/phoenix_kit_photos/timeline.ex:847
+#: lib/phoenix_kit_photos/timeline.ex:869
 #, elixir-autogen, elixir-format
 msgid "June"
 msgstr "Juuni"
 
-#: lib/phoenix_kit_photos/timeline.ex:844
+#: lib/phoenix_kit_photos/timeline.ex:866
 #, elixir-autogen, elixir-format
 msgid "March"
 msgstr "Märts"
 
-#: lib/phoenix_kit_photos/timeline.ex:846
+#: lib/phoenix_kit_photos/timeline.ex:868
 #, elixir-autogen, elixir-format
 msgid "May"
 msgstr "Mai"
 
-#: lib/phoenix_kit_photos/timeline.ex:852
+#: lib/phoenix_kit_photos/timeline.ex:874
 #, elixir-autogen, elixir-format
 msgid "November"
 msgstr "November"
 
-#: lib/phoenix_kit_photos/timeline.ex:851
+#: lib/phoenix_kit_photos/timeline.ex:873
 #, elixir-autogen, elixir-format
 msgid "October"
 msgstr "Oktoober"
 
-#: lib/phoenix_kit_photos/timeline.ex:850
+#: lib/phoenix_kit_photos/timeline.ex:872
 #, elixir-autogen, elixir-format
 msgid "September"
 msgstr "September"
 
-#: lib/phoenix_kit_photos/timeline.ex:854
+#: lib/phoenix_kit_photos/timeline.ex:876
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr "Tundmatu"
@@ -114,9 +114,9 @@ msgid "Add photos"
 msgstr "Lisa fotod"
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:496
-#: lib/phoenix_kit_photos/components/info_panel.ex:433
-#: lib/phoenix_kit_photos/components/info_panel.ex:587
-#: lib/phoenix_kit_photos/components/info_panel.ex:756
+#: lib/phoenix_kit_photos/components/info_panel.ex:447
+#: lib/phoenix_kit_photos/components/info_panel.ex:601
+#: lib/phoenix_kit_photos/components/info_panel.ex:770
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1953
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:983
 #: lib/phoenix_kit_photos/components/stack_edit.ex:259
@@ -135,9 +135,9 @@ msgstr "Vali failid"
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:283
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:456
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:513
+#: lib/phoenix_kit_photos/components/fetch_list.ex:280
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:458
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:515
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1953
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1977
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:2105
@@ -579,48 +579,48 @@ msgstr "Saate need prügikastist tagasi tuua."
 msgid "You have no other library to add these to."
 msgstr "Teil pole teist kogu, kuhu neid lisada."
 
-#: lib/phoenix_kit_photos/bulk.ex:930
+#: lib/phoenix_kit_photos/bulk.ex:932
 #, elixir-autogen, elixir-format
 msgid "already in that library"
 msgstr "juba selles kogus"
 
-#: lib/phoenix_kit_photos/bulk.ex:929
+#: lib/phoenix_kit_photos/bulk.ex:931
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:1157
 #, elixir-autogen, elixir-format
 msgid "already in this library"
 msgstr "juba selles kogus"
 
-#: lib/phoenix_kit_photos/bulk.ex:945
+#: lib/phoenix_kit_photos/bulk.ex:947
 #, elixir-autogen, elixir-format
 msgid "could not be done"
 msgstr "ei õnnestunud"
 
-#: lib/phoenix_kit_photos/bulk.ex:932
+#: lib/phoenix_kit_photos/bulk.ex:934
 #, elixir-autogen, elixir-format
 msgid "in the trash"
 msgstr "prügikastis"
 
-#: lib/phoenix_kit_photos/bulk.ex:933
+#: lib/phoenix_kit_photos/bulk.ex:935
 #, elixir-autogen, elixir-format
 msgid "no library chosen"
 msgstr "kogu pole valitud"
 
-#: lib/phoenix_kit_photos/bulk.ex:927
+#: lib/phoenix_kit_photos/bulk.ex:929
 #, elixir-autogen, elixir-format
 msgid "no longer there"
 msgstr "pole enam olemas"
 
-#: lib/phoenix_kit_photos/bulk.ex:936
+#: lib/phoenix_kit_photos/bulk.ex:938
 #, elixir-autogen, elixir-format
 msgid "no room left in that library"
 msgstr "selles kogus pole enam ruumi"
 
-#: lib/phoenix_kit_photos/bulk.ex:931
+#: lib/phoenix_kit_photos/bulk.ex:933
 #, elixir-autogen, elixir-format
 msgid "not in the trash"
 msgstr "pole prügikastis"
 
-#: lib/phoenix_kit_photos/bulk.ex:928
+#: lib/phoenix_kit_photos/bulk.ex:930
 #, elixir-autogen, elixir-format
 msgid "not yours to change"
 msgstr "pole teie muuta"
@@ -630,7 +630,7 @@ msgstr "pole teie muuta"
 msgid "selected"
 msgstr "valitud"
 
-#: lib/phoenix_kit_photos/bulk.ex:937
+#: lib/phoenix_kit_photos/bulk.ex:939
 #, elixir-autogen, elixir-format
 msgid "that library keeps its files elsewhere"
 msgstr "see kogu hoiab oma faile mujal"
@@ -645,12 +645,12 @@ msgstr "korraga kõige rohkem"
 msgid "These files could not be read just now, and are not in this archive:"
 msgstr "Neid faile ei õnnestunud praegu lugeda ja neid pole selles arhiivis:"
 
-#: lib/phoenix_kit_photos/bulk.ex:934
+#: lib/phoenix_kit_photos/bulk.ex:936
 #, elixir-autogen, elixir-format
 msgid "edited here, so it can be copied but not moved"
 msgstr "siin muudetud, seega saab seda kopeerida, aga mitte teisaldada"
 
-#: lib/phoenix_kit_photos/bulk.ex:935
+#: lib/phoenix_kit_photos/bulk.ex:937
 #, elixir-autogen, elixir-format
 msgid "in use elsewhere on the site"
 msgstr "kasutusel mujal saidil"
@@ -717,9 +717,9 @@ msgstr "%{page} / %{count}"
 msgid "All its photos move to this date together, keeping their order and the time between them."
 msgstr "Kõik selle fotod liiguvad koos sellele kuupäevale, säilitades oma järjekorra ja vahed."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:563
-#: lib/phoenix_kit_photos/components/info_panel.ex:605
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:644
+#: lib/phoenix_kit_photos/components/info_panel.ex:577
+#: lib/phoenix_kit_photos/components/info_panel.ex:619
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:646
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1701
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1809
 #: lib/phoenix_kit_photos/components/stack_edit.ex:188
@@ -728,7 +728,7 @@ msgid "Date"
 msgstr "Kuupäev"
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:427
-#: lib/phoenix_kit_photos/components/info_panel.ex:514
+#: lib/phoenix_kit_photos/components/info_panel.ex:528
 #: lib/phoenix_kit_photos/components/stack_edit.ex:178
 #, elixir-autogen, elixir-format
 msgid "Description"
@@ -754,10 +754,10 @@ msgstr "Tee see kaanepildiks"
 msgid "Page %{page}"
 msgstr "Lehekülg %{page}"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:83
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:163
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:498
-#: lib/phoenix_kit_photos/components/info_panel.ex:431
-#: lib/phoenix_kit_photos/components/info_panel.ex:585
+#: lib/phoenix_kit_photos/components/info_panel.ex:445
+#: lib/phoenix_kit_photos/components/info_panel.ex:599
 #: lib/phoenix_kit_photos/components/stack_edit.ex:261
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -808,29 +808,29 @@ msgstr "Võta see foto välja"
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:216
 #: lib/phoenix_kit_photos/components/stack_edit.ex:134
 #: lib/phoenix_kit_photos/components/stack_pick.ex:96
-#: lib/phoenix_kit_photos/details.ex:531
+#: lib/phoenix_kit_photos/details.ex:548
 #, elixir-autogen, elixir-format
 msgid "That could not be done."
 msgstr "Seda ei õnnestunud teha."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:424
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:426
 #: lib/phoenix_kit_photos/components/stack_edit.ex:129
-#: lib/phoenix_kit_photos/details.ex:518
+#: lib/phoenix_kit_photos/details.ex:535
 #, elixir-autogen, elixir-format
 msgid "That date is before 1826 or in the future."
 msgstr "See kuupäev on enne 1826. aastat või tulevikus."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:425
 #: lib/phoenix_kit_photos/components/stack_edit.ex:130
-#: lib/phoenix_kit_photos/details.ex:519
+#: lib/phoenix_kit_photos/details.ex:536
 #, elixir-autogen, elixir-format
 msgid "That is not a date."
 msgstr "See pole kuupäev."
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:212
 #: lib/phoenix_kit_photos/components/stack_edit.ex:133
-#: lib/phoenix_kit_photos/details.ex:528
-#: lib/phoenix_kit_photos/details.ex:530
+#: lib/phoenix_kit_photos/details.ex:545
+#: lib/phoenix_kit_photos/details.ex:547
 #, elixir-autogen, elixir-format
 msgid "The title or the description is too long."
 msgstr "Pealkiri või kirjeldus on liiga pikk."
@@ -845,7 +845,7 @@ msgstr "Need saavad ajajoonel üheks paaniks, pildistamise järjekorras. Nende h
 msgid "This stack is no longer there."
 msgstr "Seda virna pole enam olemas."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:570
+#: lib/phoenix_kit_photos/components/info_panel.ex:584
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1816
 #: lib/phoenix_kit_photos/components/stack_edit.ex:203
 #, elixir-autogen, elixir-format
@@ -853,8 +853,8 @@ msgid "Time"
 msgstr "Kellaaeg"
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:320
-#: lib/phoenix_kit_photos/components/info_panel.ex:503
-#: lib/phoenix_kit_photos/components/info_panel.ex:504
+#: lib/phoenix_kit_photos/components/info_panel.ex:517
+#: lib/phoenix_kit_photos/components/info_panel.ex:518
 #: lib/phoenix_kit_photos/components/stack_edit.ex:167
 #, elixir-autogen, elixir-format
 msgid "Title"
@@ -886,7 +886,7 @@ msgid_plural "Unstacked %{count} photos"
 msgstr[0] "1 foto virnast välja võetud"
 msgstr[1] "%{count} fotot virnadest välja võetud"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:596
+#: lib/phoenix_kit_photos/components/info_panel.ex:610
 #: lib/phoenix_kit_photos/components/stack_edit.ex:218
 #, elixir-autogen, elixir-format
 msgid "Use the photos' own dates"
@@ -897,22 +897,22 @@ msgstr "Kasuta fotode enda kuupäevi"
 msgid "You may not change this stack."
 msgstr "Te ei saa seda virna muuta."
 
-#: lib/phoenix_kit_photos/bulk.ex:939
+#: lib/phoenix_kit_photos/bulk.ex:941
 #, elixir-autogen, elixir-format
 msgid "a stack needs at least two photos"
 msgstr "virnas peab olema vähemalt kaks fotot"
 
-#: lib/phoenix_kit_photos/bulk.ex:941
+#: lib/phoenix_kit_photos/bulk.ex:943
 #, elixir-autogen, elixir-format
 msgid "not all in one library"
 msgstr "pole kõik ühes kogus"
 
-#: lib/phoenix_kit_photos/bulk.ex:938
+#: lib/phoenix_kit_photos/bulk.ex:940
 #, elixir-autogen, elixir-format
 msgid "not in a stack"
 msgstr "pole virnas"
 
-#: lib/phoenix_kit_photos/bulk.ex:940
+#: lib/phoenix_kit_photos/bulk.ex:942
 #, elixir-autogen, elixir-format
 msgid "too many photos for one stack"
 msgstr "ühe virna jaoks liiga palju fotosid"
@@ -1005,12 +1005,12 @@ msgstr "Pealkirjata virn"
 msgid "You may not change that stack."
 msgstr "Te ei saa seda virna muuta."
 
-#: lib/phoenix_kit_photos/bulk.ex:943
+#: lib/phoenix_kit_photos/bulk.ex:945
 #, elixir-autogen, elixir-format
 msgid "already in that stack"
 msgstr "juba selles virnas"
 
-#: lib/phoenix_kit_photos/bulk.ex:942
+#: lib/phoenix_kit_photos/bulk.ex:944
 #, elixir-autogen, elixir-format
 msgid "no stack chosen"
 msgstr "virna pole valitud"
@@ -1065,7 +1065,7 @@ msgstr "Lõikelauda ei loetud. Vajutage „Kleebi“, kui brauser küsib, või l
 msgid "There is no photo on the clipboard. Copy one first, then paste."
 msgstr "Lõikelaual pole fotot. Kopeerige esmalt mõni ja siis kleepige."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:313
+#: lib/phoenix_kit_photos/components/fetch_list.ex:310
 #, elixir-autogen, elixir-format
 msgid "%{count} cookie"
 msgid_plural "%{count} cookies"
@@ -1100,7 +1100,7 @@ msgid_plural "%{count} files saved."
 msgstr[0] "%{count} fail salvestatud."
 msgstr[1] "%{count} faili salvestatud."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:556
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{count} item"
 msgid_plural "%{count} items"
@@ -1126,7 +1126,7 @@ msgstr[1] "%{count} oli juba siin"
 msgid "%{item} of %{items}"
 msgstr "%{item} / %{items}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:571
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
 #, elixir-autogen, elixir-format
 msgid "%{picked} of %{count} chosen"
 msgstr "Valitud %{picked} / %{count}"
@@ -1146,7 +1146,7 @@ msgstr "%{site} keeldus serverile vastamast või palus tal aeglustada. Proovige 
 msgid "%{time} left"
 msgstr "%{time} jäänud"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:558
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:560
 #, elixir-autogen, elixir-format
 msgid "(the first %{count}; fetch again later for more)"
 msgstr "(esimesed %{count}; ülejäänu saate hiljem uuesti tuua)"
@@ -1156,27 +1156,27 @@ msgstr "(esimesed %{count}; ülejäänu saate hiljem uuesti tuua)"
 msgid "A live stream cannot be fetched."
 msgstr "Otseülekannet ei saa tuua."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:630
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:632
 #, elixir-autogen, elixir-format
 msgid "About %{size}"
 msgstr "Umbes %{size}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:575
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr "Kõik"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:624
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:626
 #, elixir-autogen, elixir-format
 msgid "Best available, %{height}p"
 msgstr "Parim saadaolev, %{height}p"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:416
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
 #, elixir-autogen, elixir-format
 msgid "Choose at least one item to fetch."
 msgstr "Valige vähemalt üks üksus, mida tuua."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:410
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:412
 #: lib/phoenix_kit_photos/fetches/errors.ex:129
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address first: open the link you were sent."
@@ -1187,26 +1187,26 @@ msgstr "Kinnitage esmalt oma e-posti aadress: avage link, mis teile saadeti."
 msgid "Downloading"
 msgstr "Allalaadimine"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:186
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:417
+#: lib/phoenix_kit_photos/components/fetch_list.ex:183
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:419
 #, elixir-autogen, elixir-format
 msgid "Everything from this link is already here."
 msgstr "Kõik sellelt lingilt on juba siin."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:716
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:718
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:918
 #, elixir-autogen, elixir-format
 msgid "Fetch"
 msgstr "Too"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:714
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:716
 #, elixir-autogen, elixir-format
 msgid "Fetch %{count} item"
 msgid_plural "Fetch %{count} items"
 msgstr[0] "Too %{count} üksus"
 msgstr[1] "Too %{count} üksust"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:508
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:510
 #, elixir-autogen, elixir-format
 msgid "Fetch from a link"
 msgstr "Too lingilt"
@@ -1230,7 +1230,7 @@ msgstr[1] "Toodud saidilt %{site}: %{title} (%{count} faili)."
 msgid "Fetched from %{site}: everything was already in your library."
 msgstr "Toodud saidilt %{site}: kõik oli juba teie kogus."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:274
+#: lib/phoenix_kit_photos/components/fetch_list.ex:271
 #, elixir-autogen, elixir-format
 msgid "Fetched from links"
 msgstr "Linkidelt toodud"
@@ -1245,23 +1245,23 @@ msgstr "Toomine ei õnnestunud."
 msgid "Fetching from %{site} did not work: %{reason}"
 msgstr "Toomine saidilt %{site} ei õnnestunud: %{reason}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:413
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
 #, elixir-autogen, elixir-format
 msgid "Fetching from a link is not available right now."
 msgstr "Lingilt toomine pole praegu saadaval."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:446
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:448
 #, elixir-autogen, elixir-format
 msgid "Fetching from links"
 msgstr "Linkidelt toomine"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:279
+#: lib/phoenix_kit_photos/components/fetch_list.ex:276
 #, elixir-autogen, elixir-format
 msgid "Fetching from links is not available on this site right now."
 msgstr "Linkidelt toomine pole sellel saidil praegu saadaval."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:326
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:678
+#: lib/phoenix_kit_photos/components/fetch_list.ex:323
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:680
 #, elixir-autogen, elixir-format
 msgid "Forget"
 msgstr "Unusta"
@@ -1272,7 +1272,7 @@ msgstr "Unusta"
 msgid "Forget this link"
 msgstr "Unusta see link"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:324
+#: lib/phoenix_kit_photos/components/fetch_list.ex:321
 #, elixir-autogen, elixir-format
 msgid "Forget your %{site} login?"
 msgstr "Kas unustada teie sisselogimine saidile %{site}?"
@@ -1292,7 +1292,7 @@ msgstr "Lingilt"
 msgid "I own this, or its owner (or the law) allows me to keep a copy. I am responsible for what I save."
 msgstr "See kuulub mulle või selle omanik (või seadus) lubab mul koopiat hoida. Vastutan ise selle eest, mida salvestan."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:333
+#: lib/phoenix_kit_photos/components/fetch_list.ex:330
 #, elixir-autogen, elixir-format
 msgid "Install a browser extension that exports cookies as cookies.txt, such as \"Get cookies.txt LOCALLY\" (Chrome, Edge) or \"cookies.txt\" (Firefox)."
 msgstr "Paigaldage brauserilaiendus, mis ekspordib küpsised failina cookies.txt, näiteks \"Get cookies.txt LOCALLY\" (Chrome, Edge) või \"cookies.txt\" (Firefox)."
@@ -1307,7 +1307,7 @@ msgstr "Video ja heli ühendamine"
 msgid "Looking at the link…"
 msgstr "Lingi vaatamine…"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:521
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:523
 #, elixir-autogen, elixir-format
 msgid "Looking at what is at %{site}…"
 msgstr "Vaatan, mis saidil %{site} on…"
@@ -1317,17 +1317,17 @@ msgstr "Vaatan, mis saidil %{site} on…"
 msgid "No photos or videos were found at this link."
 msgstr "Sellelt lingilt ei leitud fotosid ega videoid."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:574
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:576
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr "Mitte ühtegi"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:261
+#: lib/phoenix_kit_photos/components/fetch_list.ex:258
 #, elixir-autogen, elixir-format
 msgid "None of these cookies is for that site. Export them while you are on the site, logged in."
 msgstr "Ükski neist küpsistest pole selle saidi jaoks. Eksportige need siis, kui olete saidil ja sisse logitud."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:287
+#: lib/phoenix_kit_photos/components/fetch_list.ex:284
 #, elixir-autogen, elixir-format
 msgid "Nothing fetched yet."
 msgstr "Veel pole midagi toodud."
@@ -1342,12 +1342,12 @@ msgstr "Siit ei saa midagi tuua: Fotki ei oska seda saiti lugeda või link ei vi
 msgid "Nothing was found at this link. It may have been removed, or it is private."
 msgstr "Sellelt lingilt ei leitud midagi. See võib olla eemaldatud või privaatne."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:334
+#: lib/phoenix_kit_photos/components/fetch_list.ex:331
 #, elixir-autogen, elixir-format
 msgid "Open the site and log in, then export its cookies with the extension."
 msgstr "Avage sait ja logige sisse, seejärel eksportige laiendusega selle küpsised."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:276
+#: lib/phoenix_kit_photos/components/fetch_list.ex:273
 #, elixir-autogen, elixir-format
 msgid "Paste a link to a photo, an album or a video into one of your libraries, and it is fetched on the server: you can close the page meanwhile."
 msgstr "Kleepige foto, albumi või video link oma kogusse ja see tuuakse serveris: vahepeal võite lehe sulgeda."
@@ -1357,7 +1357,7 @@ msgstr "Kleepige foto, albumi või video link oma kogusse ja see tuuakse serveri
 msgid "Posted:"
 msgstr "Postitatud:"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:613
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:615
 #, elixir-autogen, elixir-format
 msgid "Quality"
 msgstr "Kvaliteet"
@@ -1373,12 +1373,12 @@ msgstr "Eemalda nimekirjast"
 msgid "Review and fetch"
 msgstr "Vaata üle ja too"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:350
+#: lib/phoenix_kit_photos/components/fetch_list.ex:347
 #, elixir-autogen, elixir-format
 msgid "Save login"
 msgstr "Salvesta sisselogimine"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:225
+#: lib/phoenix_kit_photos/components/fetch_list.ex:222
 #, elixir-autogen, elixir-format
 msgid "Saved %{count} cookies for %{site}."
 msgstr "Saidi %{site} jaoks salvestati %{count} küpsist."
@@ -1388,18 +1388,18 @@ msgstr "Saidi %{site} jaoks salvestati %{count} küpsist."
 msgid "Saving"
 msgstr "Salvestamine"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:338
+#: lib/phoenix_kit_photos/components/fetch_list.ex:335
 #, elixir-autogen, elixir-format
 msgid "Site"
 msgstr "Sait"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:302
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:533
+#: lib/phoenix_kit_photos/components/fetch_list.ex:299
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:535
 #, elixir-autogen, elixir-format
 msgid "Site logins"
 msgstr "Saitide sisselogimised"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:304
+#: lib/phoenix_kit_photos/components/fetch_list.ex:301
 #, elixir-autogen, elixir-format
 msgid "Some sites, like Instagram and X, show posts only to someone logged in. To fetch from them, give Fotki your own login for that site, as your browser's cookies."
 msgstr "Mõned saidid, näiteks Instagram ja X, näitavad postitusi ainult sisseloginutele. Et neilt tuua, andke Fotkile oma sisselogimine selle saidi jaoks brauseri küpsistena."
@@ -1429,12 +1429,12 @@ msgstr "Kas peatada see toomine? Seni salvestatu jääb alles."
 msgid "Stopped."
 msgstr "Peatatud."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:407
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:409
 #, elixir-autogen, elixir-format
 msgid "That is not a link to fetch from. Paste one link that starts with https://"
 msgstr "See pole link, kust tuua. Kleepige üks link, mis algab https://"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:251
+#: lib/phoenix_kit_photos/components/fetch_list.ex:248
 #, elixir-autogen, elixir-format
 msgid "That is too much text for one site's cookies."
 msgstr "Ühe saidi küpsiste jaoks on see liiga palju teksti."
@@ -1444,12 +1444,12 @@ msgstr "Ühe saidi küpsiste jaoks on see liiga palju teksti."
 msgid "The download stopped moving and was ended."
 msgstr "Allalaadimine jäi seisma ja lõpetati."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:265
+#: lib/phoenix_kit_photos/components/fetch_list.ex:262
 #, elixir-autogen, elixir-format
 msgid "The login could not be saved."
 msgstr "Sisselogimist ei õnnestunud salvestada."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:346
+#: lib/phoenix_kit_photos/components/fetch_list.ex:343
 #, elixir-autogen, elixir-format
 msgid "The site may limit or block an account used this way. Your login is used only for what you fetch, and you can forget it here at any time."
 msgstr "Sait võib sel viisil kasutatavat kontot piirata või blokeerida. Teie sisselogimist kasutatakse ainult selleks, mida toote, ja saate selle siin igal ajal unustada."
@@ -1469,7 +1469,7 @@ msgstr "Selle kogu salvestusruumis pole enam ruumi."
 msgid "This address cannot be fetched."
 msgstr "Sellelt aadressilt ei saa tuua."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:198
+#: lib/phoenix_kit_photos/components/fetch_list.ex:195
 #, elixir-autogen, elixir-format
 msgid "This fetch cannot be tried again right now."
 msgstr "Seda toomist ei saa praegu uuesti proovida."
@@ -1479,17 +1479,17 @@ msgstr "Seda toomist ei saa praegu uuesti proovida."
 msgid "This file is larger than fetching allows."
 msgstr "See fail on suurem, kui toomine lubab."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:255
+#: lib/phoenix_kit_photos/components/fetch_list.ex:252
 #, elixir-autogen, elixir-format
 msgid "This is not a cookies.txt export. Export the cookies in the Netscape (cookies.txt) format and paste all of it."
 msgstr "See pole cookies.txt eksport. Eksportige küpsised Netscape'i (cookies.txt) vormingus ja kleepige kõik."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:658
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:660
 #, elixir-autogen, elixir-format
 msgid "This library is shared. Everyone who can see it will see what you fetch, with where it came from."
 msgstr "See kogu on jagatud. Kõik, kes seda näevad, näevad ka seda, mida toote, koos päritoluga."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:420
 #, elixir-autogen, elixir-format
 msgid "This link is not ready to fetch any more."
 msgstr "Seda linki ei saa enam tuua."
@@ -1509,18 +1509,18 @@ msgstr "See võttis liiga kaua aega. Link ühele postitusele, albumile või vide
 msgid "This video is longer than fetching allows."
 msgstr "See video on pikem, kui toomine lubab."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:417
 #, elixir-autogen, elixir-format
 msgid "Tick the box to confirm you may keep a copy."
 msgstr "Märkige kast, et kinnitada, et võite koopiat hoida."
 
 #: lib/phoenix_kit_photos/components/fetch_cards.ex:110
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:688
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:690
 #, elixir-autogen, elixir-format
 msgid "Try again"
 msgstr "Proovi uuesti"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:617
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:619
 #, elixir-autogen, elixir-format
 msgid "Up to %{height}p"
 msgstr "Kuni %{height}p"
@@ -1542,39 +1542,39 @@ msgid_plural "Waiting: %{count} fetches go first"
 msgstr[0] "Ootel: 1 toomine on ees"
 msgstr[1] "Ootel: %{count} toomist on ees"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:249
+#: lib/phoenix_kit_photos/components/fetch_list.ex:246
 #, elixir-autogen, elixir-format
 msgid "Write the site as its address, like instagram.com."
 msgstr "Kirjutage sait aadressina, näiteks instagram.com."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:335
+#: lib/phoenix_kit_photos/components/fetch_list.ex:332
 #, elixir-autogen, elixir-format
 msgid "Write the site below and paste everything the export holds. Only that site's cookies are kept, encrypted."
 msgstr "Kirjutage sait allpool ja kleepige kõik, mis eksport sisaldab. Alles jäetakse ainult selle saidi küpsised, krüpteeritult."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:565
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:567
 #, elixir-autogen, elixir-format
 msgid "You fetched this link into this library before (%{date}). What is already here is not added twice."
 msgstr "Olete selle lingi siia kogusse varem toonud (%{date}). Mis juba siin on, seda topelt ei lisata."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:412
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:414
 #: lib/phoenix_kit_photos/fetches/errors.ex:126
 #, elixir-autogen, elixir-format
 msgid "You may not add to this library."
 msgstr "Te ei saa sellesse kogusse lisada."
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:313
+#: lib/phoenix_kit_photos/components/fetch_list.ex:310
 #, elixir-autogen, elixir-format
 msgid "added %{date}"
 msgstr "lisatud %{date}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:549
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:551
 #: lib/phoenix_kit_photos/fetches.ex:629
 #, elixir-autogen, elixir-format
 msgid "by %{author}"
 msgstr "autor %{author}"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:342
+#: lib/phoenix_kit_photos/components/fetch_list.ex:339
 #, elixir-autogen, elixir-format
 msgid "cookies.txt"
 msgstr "cookies.txt"
@@ -1584,47 +1584,47 @@ msgstr "cookies.txt"
 msgid "https://… a post, an album or a video"
 msgstr "https://… postitus, album või video"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:315
+#: lib/phoenix_kit_photos/components/fetch_list.ex:312
 #, elixir-autogen, elixir-format
 msgid "refused %{date}: export them again"
 msgstr "keeldus %{date}: eksportige need uuesti"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:314
+#: lib/phoenix_kit_photos/components/fetch_list.ex:311
 #, elixir-autogen, elixir-format
 msgid "worked %{date}"
 msgstr "töötas %{date}"
 
-#: lib/phoenix_kit_photos/details.ex:541
+#: lib/phoenix_kit_photos/details.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{weekday}, %{day} %{month} %{year}"
 msgstr "%{weekday}, %{day}. %{month} %{year}"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:330
+#: lib/phoenix_kit_photos/components/info_panel.ex:344
 #, elixir-autogen, elixir-format
 msgid "About this photo"
 msgstr "Foto teave"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:466
+#: lib/phoenix_kit_photos/components/info_panel.ex:480
 #, elixir-autogen, elixir-format
 msgid "Add a title and a description"
 msgstr "Lisa pealkiri ja kirjeldus"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:796
+#: lib/phoenix_kit_photos/components/info_panel.ex:810
 #, elixir-autogen, elixir-format
 msgid "Add where it was taken"
 msgstr "Lisa pildistamise koht"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:938
+#: lib/phoenix_kit_photos/components/info_panel.ex:952
 #, elixir-autogen, elixir-format
 msgid "All details"
 msgstr "Kõik üksikasjad"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:524
+#: lib/phoenix_kit_photos/components/info_panel.ex:538
 #, elixir-autogen, elixir-format
 msgid "Alt text"
 msgstr "Alternatiivtekst"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:523
+#: lib/phoenix_kit_photos/components/info_panel.ex:537
 #, elixir-autogen, elixir-format
 msgid "Alt text: the photo in words, for people who cannot see it"
 msgstr "Alternatiivtekst: foto sõnadega neile, kes seda ei näe"
@@ -1634,7 +1634,7 @@ msgstr "Alternatiivtekst: foto sõnadega neile, kes seda ei näe"
 msgid "Anyone signed in who can see the photos"
 msgstr "Kõik sisseloginud, kes fotosid näevad"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:616
+#: lib/phoenix_kit_photos/components/info_panel.ex:630
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:2056
 #, elixir-autogen, elixir-format
 msgid "Change the date"
@@ -1647,8 +1647,8 @@ msgid_plural "Change the date of %{count} items"
 msgstr[0] "Muuda 1 üksuse kuupäeva"
 msgstr[1] "Muuda %{count} üksuse kuupäeva"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:836
-#: lib/phoenix_kit_photos/components/info_panel.ex:837
+#: lib/phoenix_kit_photos/components/info_panel.ex:850
+#: lib/phoenix_kit_photos/components/info_panel.ex:851
 #, elixir-autogen, elixir-format
 msgid "Change the place"
 msgstr "Muuda kohta"
@@ -1667,24 +1667,24 @@ msgid_plural "Changed the place of %{count} items"
 msgstr[0] "1 üksuse koht muudetud"
 msgstr[1] "%{count} üksuse koht muudetud"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:742
+#: lib/phoenix_kit_photos/components/info_panel.ex:756
 #, elixir-autogen, elixir-format
 msgid "Click the map to put the pin there, or drag it."
 msgstr "Klõpsake kaardil, et nööpnõel sinna panna, või lohistage seda."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:341
+#: lib/phoenix_kit_photos/components/info_panel.ex:355
 #, elixir-autogen, elixir-format
 msgid "Close (I)"
 msgstr "Sulge (I)"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:340
+#: lib/phoenix_kit_photos/components/info_panel.ex:354
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1365
 #, elixir-autogen, elixir-format
 msgid "Close the info panel"
 msgstr "Sulge teabepaneel"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:366
-#: lib/phoenix_kit_photos/components/info_panel.ex:378
+#: lib/phoenix_kit_photos/components/info_panel.ex:380
+#: lib/phoenix_kit_photos/components/info_panel.ex:392
 #, elixir-autogen, elixir-format
 msgid "Comments"
 msgstr "Kommentaarid"
@@ -1694,12 +1694,12 @@ msgstr "Kommentaarid"
 msgid "Could not save that."
 msgstr "Seda ei õnnestunud salvestada."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:477
+#: lib/phoenix_kit_photos/components/info_panel.ex:491
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Muuda"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:476
+#: lib/phoenix_kit_photos/components/info_panel.ex:490
 #, elixir-autogen, elixir-format
 msgid "Edit the title and description"
 msgstr "Muuda pealkirja ja kirjeldust"
@@ -1709,37 +1709,37 @@ msgstr "Muuda pealkirja ja kirjeldust"
 msgid "Everyone who can see the photo"
 msgstr "Kõik, kes fotot näevad"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:906
+#: lib/phoenix_kit_photos/components/info_panel.ex:920
 #, elixir-autogen, elixir-format
 msgid "File"
 msgstr "Fail"
 
-#: lib/phoenix_kit_photos/details.ex:578
+#: lib/phoenix_kit_photos/details.ex:595
 #, elixir-autogen, elixir-format
 msgid "Friday"
 msgstr "Reede"
 
-#: lib/phoenix_kit_photos/details.ex:568
+#: lib/phoenix_kit_photos/details.ex:585
 #, elixir-autogen, elixir-format
 msgid "From the camera"
 msgstr "Kaamerast"
 
-#: lib/phoenix_kit_photos/details.ex:570
+#: lib/phoenix_kit_photos/details.ex:587
 #, elixir-autogen, elixir-format
 msgid "From the file's name"
 msgstr "Faili nimest"
 
-#: lib/phoenix_kit_photos/details.ex:569
+#: lib/phoenix_kit_photos/details.ex:586
 #, elixir-autogen, elixir-format
 msgid "From the video"
 msgstr "Videost"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:420
+#: lib/phoenix_kit_photos/components/info_panel.ex:434
 #, elixir-autogen, elixir-format
 msgid "Hide other languages"
 msgstr "Peida teised keeled"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:335
+#: lib/phoenix_kit_photos/components/info_panel.ex:349
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1364
 #, elixir-autogen, elixir-format
 msgid "Info"
@@ -1755,12 +1755,12 @@ msgstr "Selle asemel taasta nende enda kuupäevad"
 msgid "Instead, remove their place"
 msgstr "Selle asemel eemalda nende koht"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:798
+#: lib/phoenix_kit_photos/components/info_panel.ex:812
 #, elixir-autogen, elixir-format
 msgid "Its place was removed by hand."
 msgstr "Selle koht eemaldati käsitsi."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:893
+#: lib/phoenix_kit_photos/components/info_panel.ex:907
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr "Kaart"
@@ -1776,12 +1776,12 @@ msgstr "Ainult liikmed"
 msgid "Members see the exact spot. Everyone else sees only roughly where, a circle a few kilometres wide."
 msgstr "Liikmed näevad täpset kohta. Kõik teised näevad ainult ligikaudset asukohta, mõne kilomeetri laiust ringi."
 
-#: lib/phoenix_kit_photos/details.ex:574
+#: lib/phoenix_kit_photos/details.ex:591
 #, elixir-autogen, elixir-format
 msgid "Monday"
 msgstr "Esmaspäev"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:814
+#: lib/phoenix_kit_photos/components/info_panel.ex:828
 #, elixir-autogen, elixir-format
 msgid "Near"
 msgstr "Umbes:"
@@ -1801,17 +1801,17 @@ msgstr "Kohta pole veel valitud"
 msgid "Nobody"
 msgstr "Mitte keegi"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:693
+#: lib/phoenix_kit_photos/components/info_panel.ex:707
 #, elixir-autogen, elixir-format
 msgid "Nothing found. Try other words, or click the map."
 msgstr "Midagi ei leitud. Proovige teisi sõnu või klõpsake kaardil."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:826
+#: lib/phoenix_kit_photos/components/info_panel.ex:840
 #, elixir-autogen, elixir-format
 msgid "Only members see this"
 msgstr "Seda näevad ainult liikmed"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:975
+#: lib/phoenix_kit_photos/components/info_panel.ex:989
 #, elixir-autogen, elixir-format
 msgid "Only the area is shown"
 msgstr "Näidatakse ainult piirkonda"
@@ -1821,17 +1821,17 @@ msgstr "Näidatakse ainult piirkonda"
 msgid "Only the owner and members read and write comments."
 msgstr "Kommentaare loevad ja kirjutavad ainult omanik ja liikmed."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:857
+#: lib/phoenix_kit_photos/components/info_panel.ex:871
 #, elixir-autogen, elixir-format
 msgid "Open in a map"
 msgstr "Ava kaardil"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:420
+#: lib/phoenix_kit_photos/components/info_panel.ex:434
 #, elixir-autogen, elixir-format
 msgid "Other languages"
 msgstr "Teised keeled"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:825
+#: lib/phoenix_kit_photos/components/info_panel.ex:839
 #, elixir-autogen, elixir-format
 msgid "Others see only the area"
 msgstr "Teised näevad ainult piirkonda"
@@ -1856,17 +1856,17 @@ msgstr "Telefonid salvestavad igasse fotosse täpse asukoha. Allalaaditud origin
 msgid "Place"
 msgstr "Koht"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:765
+#: lib/phoenix_kit_photos/components/info_panel.ex:779
 #, elixir-autogen, elixir-format
 msgid "Remove the place"
 msgstr "Eemalda koht"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:728
+#: lib/phoenix_kit_photos/components/info_panel.ex:742
 #, elixir-autogen, elixir-format
 msgid "Same place as a photo taken near then"
 msgstr "Sama koht mis umbes samal ajal tehtud fotol"
 
-#: lib/phoenix_kit_photos/details.ex:579
+#: lib/phoenix_kit_photos/details.ex:596
 #, elixir-autogen, elixir-format
 msgid "Saturday"
 msgstr "Laupäev"
@@ -1876,31 +1876,31 @@ msgstr "Laupäev"
 msgid "Save the place"
 msgstr "Salvesta koht"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:750
+#: lib/phoenix_kit_photos/components/info_panel.ex:764
 #, elixir-autogen, elixir-format
 msgid "Save this place"
 msgstr "Salvesta see koht"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:54
-#: lib/phoenix_kit_photos/components/info_panel.ex:950
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:164
+#: lib/phoenix_kit_photos/components/info_panel.ex:964
 #: lib/phoenix_kit_photos/components/sharing_settings.ex:125
 #, elixir-autogen, elixir-format
 msgid "Saved"
 msgstr "Salvestatud"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:686
+#: lib/phoenix_kit_photos/components/info_panel.ex:700
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1852
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr "Otsi"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:681
+#: lib/phoenix_kit_photos/components/info_panel.ex:695
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1844
 #, elixir-autogen, elixir-format
 msgid "Search for a place"
 msgstr "Otsi kohta"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:680
+#: lib/phoenix_kit_photos/components/info_panel.ex:694
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1843
 #, elixir-autogen, elixir-format
 msgid "Search for a place or an address"
@@ -1911,23 +1911,23 @@ msgstr "Otsi kohta või aadressi"
 msgid "Search for the place, or click the map. They all get the same place."
 msgstr "Otsige kohta või klõpsake kaardil. Kõik saavad sama koha."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:976
-#: lib/phoenix_kit_photos/details.ex:567
+#: lib/phoenix_kit_photos/components/info_panel.ex:990
+#: lib/phoenix_kit_photos/details.ex:584
 #, elixir-autogen, elixir-format
 msgid "Set by hand"
 msgstr "Määratud käsitsi"
 
-#: lib/phoenix_kit_photos/details.ex:580
+#: lib/phoenix_kit_photos/details.ex:597
 #, elixir-autogen, elixir-format
 msgid "Sunday"
 msgstr "Pühapäev"
 
-#: lib/phoenix_kit_photos/details.ex:520
+#: lib/phoenix_kit_photos/details.ex:537
 #, elixir-autogen, elixir-format
 msgid "That is not a place on the map."
 msgstr "See pole koht kaardil."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:625
+#: lib/phoenix_kit_photos/components/info_panel.ex:639
 #, elixir-autogen, elixir-format
 msgid "The date of a stack of %{count} photo"
 msgid_plural "The date of a stack of %{count} photos"
@@ -1939,17 +1939,17 @@ msgstr[1] "%{count} fotoga virna kuupäev"
 msgid "The earliest gets this date and the others move with it, keeping their order and the time between them. A stack moves whole."
 msgstr "Kõige varasem saab selle kuupäeva ja teised liiguvad koos sellega, säilitades oma järjekorra ja vahed. Virn liigub tervikuna."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:582
+#: lib/phoenix_kit_photos/components/info_panel.ex:596
 #, elixir-autogen, elixir-format
 msgid "The library shows photos in the order they were taken, so this moves it there."
 msgstr "Kogu näitab fotosid pildistamise järjekorras, seega liigub foto sinna."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:233
+#: lib/phoenix_kit_photos/components/info_panel.ex:247
 #, elixir-autogen, elixir-format
 msgid "The map search could not be reached."
 msgstr "Kaardiotsinguga ei saanud ühendust."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:228
+#: lib/phoenix_kit_photos/components/info_panel.ex:242
 #, elixir-autogen, elixir-format
 msgid "The map search is busy. Try again in a moment."
 msgstr "Kaardiotsing on hõivatud. Proovige hetke pärast uuesti."
@@ -1964,7 +1964,7 @@ msgstr "Omanik ja liikmed näevad, kus iga foto on tehtud. Keegi teine seda ei n
 msgid "The pin on the map"
 msgstr "Nööpnõel kaardil"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:575
+#: lib/phoenix_kit_photos/components/info_panel.ex:589
 #, elixir-autogen, elixir-format
 msgid "The stack's photo moves with it."
 msgid_plural "All %{count} photos of the stack move together, keeping their order and the time between them."
@@ -1976,70 +1976,70 @@ msgstr[1] "Kõik %{count} virna fotot liiguvad koos, säilitades oma järjekorra
 msgid "These are chosen by the library's owner and managers."
 msgstr "Neid valivad kogu omanik ja haldurid."
 
-#: lib/phoenix_kit_photos/details.ex:525
+#: lib/phoenix_kit_photos/details.ex:542
 #, elixir-autogen, elixir-format
 msgid "This photo is managed elsewhere and cannot be changed here."
 msgstr "Seda fotot hallatakse mujal ja siin ei saa seda muuta."
 
-#: lib/phoenix_kit_photos/details.ex:522
+#: lib/phoenix_kit_photos/details.ex:539
 #, elixir-autogen, elixir-format
 msgid "This photo is no longer here."
 msgstr "Seda fotot pole enam siin."
 
-#: lib/phoenix_kit_photos/details.ex:577
+#: lib/phoenix_kit_photos/details.ex:594
 #, elixir-autogen, elixir-format
 msgid "Thursday"
 msgstr "Neljapäev"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:442
+#: lib/phoenix_kit_photos/components/info_panel.ex:456
 #, elixir-autogen, elixir-format
 msgid "Title and description"
 msgstr "Pealkiri ja kirjeldus"
 
-#: lib/phoenix_kit_photos/details.ex:575
+#: lib/phoenix_kit_photos/details.ex:592
 #, elixir-autogen, elixir-format
 msgid "Tuesday"
 msgstr "Teisipäev"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:774
+#: lib/phoenix_kit_photos/components/info_panel.ex:788
 #, elixir-autogen, elixir-format
 msgid "Use the camera's place"
 msgstr "Kasuta kaamera salvestatud kohta"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:596
+#: lib/phoenix_kit_photos/components/info_panel.ex:610
 #, elixir-autogen, elixir-format
 msgid "Use the photo's own date"
 msgstr "Kasuta foto enda kuupäeva"
 
-#: lib/phoenix_kit_photos/details.ex:576
+#: lib/phoenix_kit_photos/details.ex:593
 #, elixir-autogen, elixir-format
 msgid "Wednesday"
 msgstr "Kolmapäev"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:513
+#: lib/phoenix_kit_photos/components/info_panel.ex:527
 #, elixir-autogen, elixir-format
 msgid "What is in this photo? Who, where, why it matters…"
 msgstr "Mis sellel fotol on? Kes, kus, miks see oluline on…"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:553
+#: lib/phoenix_kit_photos/components/info_panel.ex:567
 #, elixir-autogen, elixir-format
 msgid "When it was taken"
 msgstr "Pildistamise aeg"
 
-#: lib/phoenix_kit_photos/details.ex:571
+#: lib/phoenix_kit_photos/details.ex:588
 #, elixir-autogen, elixir-format
 msgid "When it was uploaded"
 msgstr "Üleslaadimise ajast"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:553
+#: lib/phoenix_kit_photos/components/info_panel.ex:567
 #, elixir-autogen, elixir-format
 msgid "When this stack was taken"
 msgstr "Virna pildistamise aeg"
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:661
-#: lib/phoenix_kit_photos/components/info_panel.ex:664
-#: lib/phoenix_kit_photos/components/info_panel.ex:785
-#: lib/phoenix_kit_photos/components/info_panel.ex:809
+#: lib/phoenix_kit_photos/components/info_panel.ex:675
+#: lib/phoenix_kit_photos/components/info_panel.ex:678
+#: lib/phoenix_kit_photos/components/info_panel.ex:799
+#: lib/phoenix_kit_photos/components/info_panel.ex:823
 #, elixir-autogen, elixir-format
 msgid "Where it was taken"
 msgstr "Pildistamise koht"
@@ -2066,177 +2066,177 @@ msgstr "Kes näeb fotode pildistamise kohta"
 msgid "Whoever can see a photo sees exactly where it was taken."
 msgstr "Kes fotot näeb, näeb ka täpset pildistamise kohta."
 
-#: lib/phoenix_kit_photos/components/info_panel.ex:454
+#: lib/phoenix_kit_photos/components/info_panel.ex:468
 #, elixir-autogen, elixir-format
 msgid "Written in %{language}"
 msgstr "Originaalkeel: %{language}"
 
-#: lib/phoenix_kit_photos/details.ex:521
+#: lib/phoenix_kit_photos/details.ex:538
 #, elixir-autogen, elixir-format
 msgid "You may not change this photo."
 msgstr "Te ei saa seda fotot muuta."
 
-#: lib/phoenix_kit_photos/bulk.ex:944
+#: lib/phoenix_kit_photos/bulk.ex:946
 #, elixir-autogen, elixir-format
 msgid "that date is before 1826 or in the future"
 msgstr "see kuupäev on enne 1826. aastat või tulevikus"
 
-#: lib/phoenix_kit_photos/details.ex:587
+#: lib/phoenix_kit_photos/details.ex:604
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "April"
 msgstr "aprill"
 
-#: lib/phoenix_kit_photos/details.ex:591
+#: lib/phoenix_kit_photos/details.ex:608
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "August"
 msgstr "august"
 
-#: lib/phoenix_kit_photos/details.ex:595
+#: lib/phoenix_kit_photos/details.ex:612
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "December"
 msgstr "detsember"
 
-#: lib/phoenix_kit_photos/details.ex:585
+#: lib/phoenix_kit_photos/details.ex:602
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "February"
 msgstr "veebruar"
 
-#: lib/phoenix_kit_photos/details.ex:584
+#: lib/phoenix_kit_photos/details.ex:601
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "January"
 msgstr "jaanuar"
 
-#: lib/phoenix_kit_photos/details.ex:590
+#: lib/phoenix_kit_photos/details.ex:607
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "July"
 msgstr "juuli"
 
-#: lib/phoenix_kit_photos/details.ex:589
+#: lib/phoenix_kit_photos/details.ex:606
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "June"
 msgstr "juuni"
 
-#: lib/phoenix_kit_photos/details.ex:586
+#: lib/phoenix_kit_photos/details.ex:603
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "March"
 msgstr "märts"
 
-#: lib/phoenix_kit_photos/details.ex:588
+#: lib/phoenix_kit_photos/details.ex:605
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "May"
 msgstr "mai"
 
-#: lib/phoenix_kit_photos/details.ex:594
+#: lib/phoenix_kit_photos/details.ex:611
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "November"
 msgstr "november"
 
-#: lib/phoenix_kit_photos/details.ex:593
+#: lib/phoenix_kit_photos/details.ex:610
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "October"
 msgstr "oktoober"
 
-#: lib/phoenix_kit_photos/details.ex:592
+#: lib/phoenix_kit_photos/details.ex:609
 #, elixir-autogen, elixir-format
 msgctxt "in a date"
 msgid "September"
 msgstr "september"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:262
+#: lib/phoenix_kit_photos/chapter_sections.ex:272
 #, elixir-autogen, elixir-format
 msgid "%{count} photo"
 msgid_plural "%{count} photos"
 msgstr[0] "%{count} foto"
 msgstr[1] "%{count} fotot"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:306
+#: lib/phoenix_kit_photos/chapter_sections.ex:316
 #, elixir-autogen, elixir-format
 msgid "%{date} %{year}"
 msgstr "%{date} %{year}"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:308
+#: lib/phoenix_kit_photos/chapter_sections.ex:318
 #, elixir-autogen, elixir-format
 msgid "%{day}"
 msgstr "%{day}."
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:313
+#: lib/phoenix_kit_photos/chapter_sections.ex:323
 #, elixir-autogen, elixir-format
 msgid "%{day} April"
 msgstr "%{day}. aprill"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:317
+#: lib/phoenix_kit_photos/chapter_sections.ex:327
 #, elixir-autogen, elixir-format
 msgid "%{day} August"
 msgstr "%{day}. august"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:321
+#: lib/phoenix_kit_photos/chapter_sections.ex:331
 #, elixir-autogen, elixir-format
 msgid "%{day} December"
 msgstr "%{day}. detsember"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:311
+#: lib/phoenix_kit_photos/chapter_sections.ex:321
 #, elixir-autogen, elixir-format
 msgid "%{day} February"
 msgstr "%{day}. veebruar"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:310
+#: lib/phoenix_kit_photos/chapter_sections.ex:320
 #, elixir-autogen, elixir-format
 msgid "%{day} January"
 msgstr "%{day}. jaanuar"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:316
+#: lib/phoenix_kit_photos/chapter_sections.ex:326
 #, elixir-autogen, elixir-format
 msgid "%{day} July"
 msgstr "%{day}. juuli"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:315
+#: lib/phoenix_kit_photos/chapter_sections.ex:325
 #, elixir-autogen, elixir-format
 msgid "%{day} June"
 msgstr "%{day}. juuni"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:312
+#: lib/phoenix_kit_photos/chapter_sections.ex:322
 #, elixir-autogen, elixir-format
 msgid "%{day} March"
 msgstr "%{day}. märts"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:314
+#: lib/phoenix_kit_photos/chapter_sections.ex:324
 #, elixir-autogen, elixir-format
 msgid "%{day} May"
 msgstr "%{day}. mai"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:320
+#: lib/phoenix_kit_photos/chapter_sections.ex:330
 #, elixir-autogen, elixir-format
 msgid "%{day} November"
 msgstr "%{day}. november"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:319
+#: lib/phoenix_kit_photos/chapter_sections.ex:329
 #, elixir-autogen, elixir-format
 msgid "%{day} October"
 msgstr "%{day}. oktoober"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:318
+#: lib/phoenix_kit_photos/chapter_sections.ex:328
 #, elixir-autogen, elixir-format
 msgid "%{day} September"
 msgstr "%{day}. september"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:296
-#: lib/phoenix_kit_photos/chapter_sections.ex:299
+#: lib/phoenix_kit_photos/chapter_sections.ex:306
+#: lib/phoenix_kit_photos/chapter_sections.ex:309
 #, elixir-autogen, elixir-format
 msgid "%{from} – %{to}"
 msgstr "%{from} – %{to}"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:291
+#: lib/phoenix_kit_photos/chapter_sections.ex:301
 #, elixir-autogen, elixir-format
 msgid "%{from}–%{to}"
 msgstr "%{from}–%{to}"
@@ -2438,22 +2438,22 @@ msgstr "Te ei saa selle kogu peatükke muuta."
 msgid "after %{chapter}"
 msgstr "pärast: %{chapter}"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:261
+#: lib/phoenix_kit_photos/chapter_sections.ex:271
 #, elixir-autogen, elixir-format
 msgid "no photos yet"
 msgstr "fotosid veel pole"
 
-#: lib/phoenix_kit_photos/chapter_sections.ex:282
+#: lib/phoenix_kit_photos/chapter_sections.ex:292
 #, elixir-autogen, elixir-format
 msgid "since %{date}"
 msgstr "alates %{date}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:640
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:642
 #, elixir-autogen, elixir-format
 msgid "Otherwise each file keeps its own date, or the date it was posted."
 msgstr "Muidu jääb igale failile tema enda kuupäev või postitamise kuupäev."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:637
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:639
 #, elixir-autogen, elixir-format
 msgid "Set the date myself"
 msgstr "Määran kuupäeva ise"
@@ -2465,12 +2465,12 @@ msgstr "Määran kuupäeva ise"
 msgid "Show"
 msgstr "Näita"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:652
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:654
 #, elixir-autogen, elixir-format
 msgid "The earliest file gets this date; the others move with it and keep their order."
 msgstr "Varaseim fail saab selle kuupäeva; teised liiguvad koos sellega ja hoiavad oma järjekorda."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:648
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:650
 #, elixir-autogen, elixir-format
 msgid "Time (optional)"
 msgstr "Kellaaeg (valikuline)"
@@ -2543,62 +2543,63 @@ msgstr "Kopeeri selle kuu link"
 msgid "More for %{month}"
 msgstr "Veel: %{month}"
 
-#: lib/phoenix_kit_photos/components/fetch_list.ex:193
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:421
+#: lib/phoenix_kit_photos/components/fetch_list.ex:190
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
 #, elixir-autogen, elixir-format
 msgid "The last run is still stopping. Try again in a moment."
 msgstr "Eelmine käivitus alles peatub. Proovige hetke pärast uuesti."
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:66
-#, elixir-autogen, elixir-format
-msgid "CDN connection"
-msgstr "CDN-i ühendus"
-
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:77
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:147
 #, elixir-autogen, elixir-format
 msgid "Choose renditions"
 msgstr "Vali variandid"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:25
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:69
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:105
 #, elixir-autogen, elixir-format
 msgid "Off"
 msgstr "Väljas"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:70
-#, elixir-autogen, elixir-format
-msgid "Personal connection"
-msgstr "Isiklik ühendus"
-
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:74
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:141
 #, elixir-autogen, elixir-format
 msgid "Renditions"
 msgstr "Failivariandid"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:68
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:131
 #, elixir-autogen, elixir-format
 msgid "Site default (%{name})"
 msgstr "Saidi vaikevalik (%{name})"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:76
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:144
 #, elixir-autogen, elixir-format
 msgid "Use site defaults"
 msgstr "Kasuta saidi vaikevalikuid"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:57
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:95
 #, elixir-autogen, elixir-format
 msgid "Could not save CDN preferences"
 msgstr "CDN-i eelistusi ei saanud salvestada"
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:82
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:159
 #, elixir-autogen, elixir-format
 msgid "Delivery currently uses library storage."
 msgstr "Failid edastatakse praegu teegi salvestusruumist."
 
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:104
 #, elixir-autogen, elixir-format
 msgid "Use bucket mappings"
 msgstr "Kasuta ämbrite CDN-seoseid"
 
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:128
 #, elixir-autogen, elixir-format
 msgid "CDN delivery"
 msgstr "Edastus CDN-i kaudu"
+
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:124
+#, elixir-autogen, elixir-format
+msgid "These are chosen by the library's owner."
+msgstr "Neid valib kogu omanik."
+
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:112
+#, elixir-autogen, elixir-format
+msgid "This library is no longer here."
+msgstr "Seda kogu pole enam."

@@ -15,7 +15,6 @@ defmodule PhoenixKitPhotos.PhotoTimelineStacksTest do
   setup do
     start_supervised!({Phoenix.PubSub, name: PhoenixKitPhotos.TestPubSub})
     start_supervised!(PhoenixKitPhotos.TestEndpoint)
-    start_supervised!(PhoenixKit.PubSub.Manager)
     user = user_fixture("stack-live-#{System.unique_integer([:positive])}@example.com")
 
     # Two pages in the user's own uploads to Media, and a photo after them.

@@ -43,7 +43,6 @@ defmodule PhoenixKitPhotos.FetchesTest do
   end
 
   setup do
-    start_supervised!(PhoenixKit.PubSub.Manager)
     start_supervised!({Oban, name: Oban, repo: TestRepo, testing: :manual})
 
     :persistent_term.erase(@buckets_cache)

@@ -101,7 +101,6 @@ defmodule PhoenixKitPhotos.AddressesTest do
     setup do
       start_supervised!({Phoenix.PubSub, name: PhoenixKitPhotos.TestPubSub})
       start_supervised!(PhoenixKitPhotos.TestEndpoint)
-      start_supervised!(PhoenixKit.PubSub.Manager)
       %{user: user_fixture("cmp-#{System.unique_integer([:positive])}@example.com")}
     end
 

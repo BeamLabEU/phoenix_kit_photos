@@ -18,9 +18,6 @@ defmodule PhoenixKitPhotos.UploadsTest do
        )
 
   setup do
-    # Trashing a file announces it on PhoenixKit's internal PubSub.
-    start_supervised!(PhoenixKit.PubSub.Manager)
-
     :persistent_term.erase(@buckets_cache)
     n = System.unique_integer([:positive])
     root = Path.join(System.tmp_dir!(), "pk_photos_uploads_#{n}")

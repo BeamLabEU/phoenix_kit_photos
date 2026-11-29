@@ -126,3 +126,19 @@ defmodule PhoenixKitPhotos.ViewerLive do
     """
   end
 end
+
+defmodule PhoenixKitPhotos.SettingsLive do
+  @moduledoc false
+  # A library settings tab (`:library_settings_components`) the way core's page renders one.
+  use Phoenix.LiveView
+
+  def mount(_params, %{"module" => module, "scope" => scope, "library" => library}, socket) do
+    {:ok, assign(socket, module: module, scope: scope, library: library)}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <.live_component module={@module} id="test-settings" library_uuid={@library} auth={@scope} />
+    """
+  end
+end

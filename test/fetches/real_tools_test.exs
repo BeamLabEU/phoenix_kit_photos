@@ -19,7 +19,6 @@ defmodule PhoenixKitPhotos.Fetches.RealToolsTest do
 
   setup do
     proxy = System.get_env("FETCH_PROXY") || flunk("FETCH_PROXY is not set")
-    start_supervised!(PhoenixKit.PubSub.Manager)
     start_supervised!({Oban, name: Oban, repo: TestRepo, testing: :manual})
     :persistent_term.erase(:phoenix_kit_buckets_cache)
 

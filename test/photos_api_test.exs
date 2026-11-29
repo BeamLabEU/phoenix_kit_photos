@@ -6,7 +6,6 @@ defmodule PhoenixKitPhotos.APITest do
   alias PhoenixKitPhotos.API
 
   setup do
-    _ = start_supervised(PhoenixKit.PubSub.Manager)
     owner = user_fixture("api-owner-#{System.unique_integer([:positive])}@example.com")
     stranger = user_fixture("api-stranger-#{System.unique_integer([:positive])}@example.com")
     library = library_fixture(owner)

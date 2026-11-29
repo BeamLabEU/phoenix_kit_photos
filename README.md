@@ -53,8 +53,8 @@ rename and the broader scope.
 ```elixir
 def deps do
   [
-    {:phoenix_kit, "~> 3.6"},
-    {:phoenix_kit_photos, "~> 0.4"}
+    {:phoenix_kit, "~> 3.7"},
+    {:phoenix_kit_photos, "~> 0.5"}
   ]
 end
 ```
@@ -164,6 +164,18 @@ choose (a user library's owner and managers; for Media, the site's admins), and 
 `PhotoTimeline`'s `pager`. In the swipe viewer, **Info** opens the photo's title,
 date, place and optional comments beside it. Editors can change its title, date
 and place there. `PhoenixKitPhotos.Sharing` controls who sees locations and comments.
+
+## Library settings tabs
+
+Two components are made for the tabs of core's library settings
+(`config :phoenix_kit, :library_settings_components`). Each takes `library_uuid` and `auth`, shows
+its choices read-only to someone who may not change them, and announces a saved choice on
+`storage:library_settings`:
+
+| Component | What it sets |
+|---|---|
+| `Components.SharingSettings` | Who sees where photos were taken and who may comment (`PhoenixKitPhotos.Sharing`) |
+| `Components.CDNSettings` | Whether the library is delivered through its buckets' CDN mappings, and which renditions are (`PhoenixKit.Modules.Storage.CDN`, core 3.7). Each follows the site's default until the owner chooses otherwise |
 
 ## The swipe viewer's engines
 

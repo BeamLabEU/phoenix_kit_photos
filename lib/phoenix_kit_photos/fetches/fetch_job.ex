@@ -27,6 +27,9 @@ defmodule PhoenixKitPhotos.Fetches.FetchJob do
   the dialog (`choices["date"]`), the files this run stored are dated by hand with it
   at the end, moved together from the earliest (`ManualDate.set/3`, as the selection
   bar's Date does), so a collection keeps its order and the time between its files.
+  When they asked for a stack (`choices["stack"]`), the files are then made one
+  (`Fetches.stack/2`), however the run ended: a run that kept three of five stacks the
+  three, and Retry adds the rest.
 
   ## Stopping
 
@@ -623,6 +626,7 @@ defmodule PhoenixKitPhotos.Fetches.FetchJob do
 
   defp conclude(state, stderr) do
     redate(state)
+    stack(state)
     fetch = Fetches.get_any(state.fetch.uuid) || state.fetch
     kept = state.progress["saved"] + state.progress["duplicates"]
     missing = Fetches.missing_items(fetch)
@@ -663,6 +667,21 @@ defmodule PhoenixKitPhotos.Fetches.FetchJob do
   end
 
   defp redate(_state), do: :ok
+
+  # One stack of what the fetch brought in, when the person asked for it.
+  defp stack(state) do
+    case Fetches.stack(state.fetch, state.scope) do
+      {:error, reason} ->
+        Logger.info(
+          "[Fetches] #{state.fetch.uuid}: could not make the stack (#{inspect(reason)})"
+        )
+
+      _ ->
+        :ok
+    end
+  rescue
+    error -> Logger.warning("[Fetches] could not make the stack: #{Exception.message(error)}")
+  end
 
   defp parse_choice(iso) when is_binary(iso) do
     if String.contains?(iso, "T"),

@@ -136,8 +136,8 @@ msgid "Clear"
 msgstr "Tühjenda"
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:280
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:458
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:515
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:464
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:521
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1953
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1977
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:2105
@@ -719,7 +719,7 @@ msgstr "Kõik selle fotod liiguvad koos sellele kuupäevale, säilitades oma jä
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:577
 #: lib/phoenix_kit_photos/components/info_panel.ex:619
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:646
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:652
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1701
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1809
 #: lib/phoenix_kit_photos/components/stack_edit.ex:188
@@ -813,14 +813,14 @@ msgstr "Võta see foto välja"
 msgid "That could not be done."
 msgstr "Seda ei õnnestunud teha."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:426
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:432
 #: lib/phoenix_kit_photos/components/stack_edit.ex:129
 #: lib/phoenix_kit_photos/details.ex:535
 #, elixir-autogen, elixir-format
 msgid "That date is before 1826 or in the future."
 msgstr "See kuupäev on enne 1826. aastat või tulevikus."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:425
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:431
 #: lib/phoenix_kit_photos/components/stack_edit.ex:130
 #: lib/phoenix_kit_photos/details.ex:536
 #, elixir-autogen, elixir-format
@@ -1100,7 +1100,7 @@ msgid_plural "%{count} files saved."
 msgstr[0] "%{count} fail salvestatud."
 msgstr[1] "%{count} faili salvestatud."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:558
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:564
 #, elixir-autogen, elixir-format
 msgid "%{count} item"
 msgid_plural "%{count} items"
@@ -1126,7 +1126,7 @@ msgstr[1] "%{count} oli juba siin"
 msgid "%{item} of %{items}"
 msgstr "%{item} / %{items}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:579
 #, elixir-autogen, elixir-format
 msgid "%{picked} of %{count} chosen"
 msgstr "Valitud %{picked} / %{count}"
@@ -1146,7 +1146,7 @@ msgstr "%{site} keeldus serverile vastamast või palus tal aeglustada. Proovige 
 msgid "%{time} left"
 msgstr "%{time} jäänud"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:560
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:566
 #, elixir-autogen, elixir-format
 msgid "(the first %{count}; fetch again later for more)"
 msgstr "(esimesed %{count}; ülejäänu saate hiljem uuesti tuua)"
@@ -1156,27 +1156,27 @@ msgstr "(esimesed %{count}; ülejäänu saate hiljem uuesti tuua)"
 msgid "A live stream cannot be fetched."
 msgstr "Otseülekannet ei saa tuua."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:632
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:638
 #, elixir-autogen, elixir-format
 msgid "About %{size}"
 msgstr "Umbes %{size}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:575
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:581
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr "Kõik"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:626
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:632
 #, elixir-autogen, elixir-format
 msgid "Best available, %{height}p"
 msgstr "Parim saadaolev, %{height}p"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:424
 #, elixir-autogen, elixir-format
 msgid "Choose at least one item to fetch."
 msgstr "Valige vähemalt üks üksus, mida tuua."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:412
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
 #: lib/phoenix_kit_photos/fetches/errors.ex:129
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address first: open the link you were sent."
@@ -1188,25 +1188,25 @@ msgid "Downloading"
 msgstr "Allalaadimine"
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:183
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:419
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:425
 #, elixir-autogen, elixir-format
 msgid "Everything from this link is already here."
 msgstr "Kõik sellelt lingilt on juba siin."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:718
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:746
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:918
 #, elixir-autogen, elixir-format
 msgid "Fetch"
 msgstr "Too"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:716
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:744
 #, elixir-autogen, elixir-format
 msgid "Fetch %{count} item"
 msgid_plural "Fetch %{count} items"
 msgstr[0] "Too %{count} üksus"
 msgstr[1] "Too %{count} üksust"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:510
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:516
 #, elixir-autogen, elixir-format
 msgid "Fetch from a link"
 msgstr "Too lingilt"
@@ -1245,12 +1245,12 @@ msgstr "Toomine ei õnnestunud."
 msgid "Fetching from %{site} did not work: %{reason}"
 msgstr "Toomine saidilt %{site} ei õnnestunud: %{reason}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:421
 #, elixir-autogen, elixir-format
 msgid "Fetching from a link is not available right now."
 msgstr "Lingilt toomine pole praegu saadaval."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:448
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:454
 #, elixir-autogen, elixir-format
 msgid "Fetching from links"
 msgstr "Linkidelt toomine"
@@ -1261,7 +1261,7 @@ msgid "Fetching from links is not available on this site right now."
 msgstr "Linkidelt toomine pole sellel saidil praegu saadaval."
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:323
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:680
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:708
 #, elixir-autogen, elixir-format
 msgid "Forget"
 msgstr "Unusta"
@@ -1287,7 +1287,7 @@ msgstr "Leitud. Ootab teie kinnitust."
 msgid "From a link"
 msgstr "Lingilt"
 
-#: lib/phoenix_kit_photos/fetches.ex:78
+#: lib/phoenix_kit_photos/fetches.ex:80
 #, elixir-autogen, elixir-format
 msgid "I own this, or its owner (or the law) allows me to keep a copy. I am responsible for what I save."
 msgstr "See kuulub mulle või selle omanik (või seadus) lubab mul koopiat hoida. Vastutan ise selle eest, mida salvestan."
@@ -1307,7 +1307,7 @@ msgstr "Video ja heli ühendamine"
 msgid "Looking at the link…"
 msgstr "Lingi vaatamine…"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:523
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:529
 #, elixir-autogen, elixir-format
 msgid "Looking at what is at %{site}…"
 msgstr "Vaatan, mis saidil %{site} on…"
@@ -1317,7 +1317,7 @@ msgstr "Vaatan, mis saidil %{site} on…"
 msgid "No photos or videos were found at this link."
 msgstr "Sellelt lingilt ei leitud fotosid ega videoid."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:576
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:582
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr "Mitte ühtegi"
@@ -1352,12 +1352,12 @@ msgstr "Avage sait ja logige sisse, seejärel eksportige laiendusega selle küps
 msgid "Paste a link to a photo, an album or a video into one of your libraries, and it is fetched on the server: you can close the page meanwhile."
 msgstr "Kleepige foto, albumi või video link oma kogusse ja see tuuakse serveris: vahepeal võite lehe sulgeda."
 
-#: lib/phoenix_kit_photos/fetches.ex:636
+#: lib/phoenix_kit_photos/fetches.ex:738
 #, elixir-autogen, elixir-format
 msgid "Posted:"
 msgstr "Postitatud:"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:615
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:621
 #, elixir-autogen, elixir-format
 msgid "Quality"
 msgstr "Kvaliteet"
@@ -1394,7 +1394,7 @@ msgid "Site"
 msgstr "Sait"
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:299
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:535
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:541
 #, elixir-autogen, elixir-format
 msgid "Site logins"
 msgstr "Saitide sisselogimised"
@@ -1404,7 +1404,7 @@ msgstr "Saitide sisselogimised"
 msgid "Some sites, like Instagram and X, show posts only to someone logged in. To fetch from them, give Fotki your own login for that site, as your browser's cookies."
 msgstr "Mõned saidid, näiteks Instagram ja X, näitavad postitusi ainult sisseloginutele. Et neilt tuua, andke Fotkile oma sisselogimine selle saidi jaoks brauseri küpsistena."
 
-#: lib/phoenix_kit_photos/fetches.ex:642
+#: lib/phoenix_kit_photos/fetches.ex:744
 #, elixir-autogen, elixir-format
 msgid "Source:"
 msgstr "Allikas:"
@@ -1429,7 +1429,7 @@ msgstr "Kas peatada see toomine? Seni salvestatu jääb alles."
 msgid "Stopped."
 msgstr "Peatatud."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:409
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
 #, elixir-autogen, elixir-format
 msgid "That is not a link to fetch from. Paste one link that starts with https://"
 msgstr "See pole link, kust tuua. Kleepige üks link, mis algab https://"
@@ -1484,12 +1484,12 @@ msgstr "See fail on suurem, kui toomine lubab."
 msgid "This is not a cookies.txt export. Export the cookies in the Netscape (cookies.txt) format and paste all of it."
 msgstr "See pole cookies.txt eksport. Eksportige küpsised Netscape'i (cookies.txt) vormingus ja kleepige kõik."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:660
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:688
 #, elixir-autogen, elixir-format
 msgid "This library is shared. Everyone who can see it will see what you fetch, with where it came from."
 msgstr "See kogu on jagatud. Kõik, kes seda näevad, näevad ka seda, mida toote, koos päritoluga."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:420
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:426
 #, elixir-autogen, elixir-format
 msgid "This link is not ready to fetch any more."
 msgstr "Seda linki ei saa enam tuua."
@@ -1509,18 +1509,18 @@ msgstr "See võttis liiga kaua aega. Link ühele postitusele, albumile või vide
 msgid "This video is longer than fetching allows."
 msgstr "See video on pikem, kui toomine lubab."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:417
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
 #, elixir-autogen, elixir-format
 msgid "Tick the box to confirm you may keep a copy."
 msgstr "Märkige kast, et kinnitada, et võite koopiat hoida."
 
 #: lib/phoenix_kit_photos/components/fetch_cards.ex:110
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:690
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:718
 #, elixir-autogen, elixir-format
 msgid "Try again"
 msgstr "Proovi uuesti"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:619
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:625
 #, elixir-autogen, elixir-format
 msgid "Up to %{height}p"
 msgstr "Kuni %{height}p"
@@ -1552,12 +1552,12 @@ msgstr "Kirjutage sait aadressina, näiteks instagram.com."
 msgid "Write the site below and paste everything the export holds. Only that site's cookies are kept, encrypted."
 msgstr "Kirjutage sait allpool ja kleepige kõik, mis eksport sisaldab. Alles jäetakse ainult selle saidi küpsised, krüpteeritult."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:567
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
 #, elixir-autogen, elixir-format
 msgid "You fetched this link into this library before (%{date}). What is already here is not added twice."
 msgstr "Olete selle lingi siia kogusse varem toonud (%{date}). Mis juba siin on, seda topelt ei lisata."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:414
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:420
 #: lib/phoenix_kit_photos/fetches/errors.ex:126
 #, elixir-autogen, elixir-format
 msgid "You may not add to this library."
@@ -1568,8 +1568,8 @@ msgstr "Te ei saa sellesse kogusse lisada."
 msgid "added %{date}"
 msgstr "lisatud %{date}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:551
-#: lib/phoenix_kit_photos/fetches.ex:629
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:557
+#: lib/phoenix_kit_photos/fetches.ex:731
 #, elixir-autogen, elixir-format
 msgid "by %{author}"
 msgstr "autor %{author}"
@@ -2448,12 +2448,12 @@ msgstr "fotosid veel pole"
 msgid "since %{date}"
 msgstr "alates %{date}"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:642
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:648
 #, elixir-autogen, elixir-format
 msgid "Otherwise each file keeps its own date, or the date it was posted."
 msgstr "Muidu jääb igale failile tema enda kuupäev või postitamise kuupäev."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:639
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:645
 #, elixir-autogen, elixir-format
 msgid "Set the date myself"
 msgstr "Määran kuupäeva ise"
@@ -2465,12 +2465,12 @@ msgstr "Määran kuupäeva ise"
 msgid "Show"
 msgstr "Näita"
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:654
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:660
 #, elixir-autogen, elixir-format
 msgid "The earliest file gets this date; the others move with it and keep their order."
 msgstr "Varaseim fail saab selle kuupäeva; teised liiguvad koos sellega ja hoiavad oma järjekorda."
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:650
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:656
 #, elixir-autogen, elixir-format
 msgid "Time (optional)"
 msgstr "Kellaaeg (valikuline)"
@@ -2544,7 +2544,7 @@ msgid "More for %{month}"
 msgstr "Veel: %{month}"
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:190
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:429
 #, elixir-autogen, elixir-format
 msgid "The last run is still stopping. Try again in a moment."
 msgstr "Eelmine käivitus alles peatub. Proovige hetke pärast uuesti."
@@ -2603,3 +2603,18 @@ msgstr "Neid valib kogu omanik."
 #, elixir-autogen, elixir-format
 msgid "This library is no longer here."
 msgstr "Seda kogu pole enam."
+
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:676
+#, elixir-autogen, elixir-format
+msgid "Keep them together as a stack"
+msgstr "Hoia need koos ühe virnana"
+
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:679
+#, elixir-autogen, elixir-format
+msgid "One tile in the library, with its pages in this order: for a document posted as several photos, or a series."
+msgstr "Kogus üks pisipilt, lehed selles järjekorras: mitme fotona postitatud dokumendi või seeria jaoks."
+
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:682
+#, elixir-autogen, elixir-format
+msgid "Stack title (optional)"
+msgstr "Virna pealkiri (valikuline)"

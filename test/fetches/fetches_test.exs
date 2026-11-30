@@ -423,6 +423,146 @@ defmodule PhoenixKitPhotos.FetchesTest do
     end
   end
 
+  describe "kept together as a stack" do
+    alias PhoenixKit.Modules.Storage.Stacks
+
+    defp stack_pages(stack_uuid) do
+      for file <- Stacks.files(stack_uuid), do: Fetches.source_for(file.uuid).url
+    end
+
+    test "suggested for one post with several files, offered for any collection", ctx do
+      album = started!(ctx)
+      assert Fetches.stack_offered?(album)
+      refute Fetches.stack_offered?(album, 1)
+      refute Fetches.stack_suggested?(album)
+
+      mode("post")
+      assert Fetches.stack_suggested?(started!(ctx, "https://site.example/post/1"))
+
+      mode("video")
+      video = started!(ctx, "https://video.example/watch/1")
+      refute Fetches.stack_offered?(video)
+      refute Fetches.stack_suggested?(video)
+    end
+
+    test "confirm/3 keeps the choice only when asked for and a stack can be made", ctx do
+      fetch = started!(ctx)
+      {:ok, plain} = Fetches.confirm(ctx.scope, fetch.uuid, %{"rights" => true})
+      refute Map.has_key?(plain.choices, "stack")
+
+      one = started!(ctx)
+
+      {:ok, one} =
+        Fetches.confirm(ctx.scope, one.uuid, %{
+          "rights" => true,
+          "stack" => "true",
+          "items" => [2]
+        })
+
+      refute Map.has_key?(one.choices, "stack")
+
+      titled = started!(ctx)
+
+      {:ok, titled} =
+        Fetches.confirm(ctx.scope, titled.uuid, %{
+          "rights" => true,
+          "stack" => "true",
+          "stack_title" => "  The letter "
+        })
+
+      assert titled.choices["stack"] == %{"title" => "The letter"}
+
+      untitled = started!(ctx)
+
+      {:ok, untitled} =
+        Fetches.confirm(ctx.scope, untitled.uuid, %{"rights" => true, "stack" => true})
+
+      assert untitled.choices["stack"] == %{"title" => nil}
+    end
+
+    test "the post's files become one stack, in the post's order, the first its cover", ctx do
+      mode("post")
+      fetch = started!(ctx, "https://site.example/post/1")
+
+      {:ok, _} =
+        Fetches.confirm(ctx.scope, fetch.uuid, %{
+          "rights" => true,
+          "stack" => true,
+          "stack_title" => "A letter"
+        })
+
+      assert %{status: "done", progress: %{"saved" => 3}} = run!(fetch)
+
+      assert [stack_uuid] = library_files(ctx.library) |> Enum.map(& &1.stack_uuid) |> Enum.uniq()
+      assert Stacks.get(stack_uuid).title == "A letter"
+
+      assert stack_pages(stack_uuid) == [
+               "https://site.example/p/p1",
+               "https://site.example/p/p2",
+               "https://site.example/p/p3"
+             ]
+    end
+
+    test "without the choice nothing is stacked", ctx do
+      mode("post")
+      fetch = started!(ctx, "https://site.example/post/1")
+      {:ok, _} = Fetches.confirm(ctx.scope, fetch.uuid, %{"rights" => true})
+      assert %{status: "done"} = run!(fetch)
+      assert Enum.all?(library_files(ctx.library), &is_nil(&1.stack_uuid))
+    end
+
+    test "a run again adds what it brings to the stack of the run before", ctx do
+      mode("post")
+      fetch = started!(ctx, "https://site.example/post/1")
+
+      {:ok, _} =
+        Fetches.confirm(ctx.scope, fetch.uuid, %{
+          "rights" => true,
+          "stack" => true,
+          "items" => [1, 2]
+        })
+
+      done = run!(fetch)
+      assert [stack_uuid] = library_files(ctx.library) |> Enum.map(& &1.stack_uuid) |> Enum.uniq()
+
+      # As if the third had been chosen too and failed.
+      TestRepo.update_all(from(f in Fetch, where: f.uuid == ^done.uuid),
+        set: [status: "failed", choices: Map.put(done.choices, "items", [1, 2, 3])]
+      )
+
+      assert {:ok, queued} = Fetches.retry(ctx.scope, done.uuid)
+      assert queued.choices["items"] == [3]
+      assert %{status: "done"} = run!(queued)
+
+      files = library_files(ctx.library)
+      assert length(files) == 3
+      assert Enum.all?(files, &(&1.stack_uuid == stack_uuid))
+    end
+
+    test "a file already here joins; one in a stack of the person's own stays there", ctx do
+      mode("post")
+      first = started!(ctx, "https://site.example/post/1")
+      {:ok, _} = Fetches.confirm(ctx.scope, first.uuid, %{"rights" => true, "items" => [1]})
+      run!(first)
+
+      again = started!(ctx, "https://site.example/post/1")
+      {:ok, _} = Fetches.confirm(ctx.scope, again.uuid, %{"rights" => true, "stack" => true})
+      assert %{progress: %{"saved" => 2, "duplicates" => 1}} = run!(again)
+
+      assert [stack_uuid] = library_files(ctx.library) |> Enum.map(& &1.stack_uuid) |> Enum.uniq()
+      assert length(stack_pages(stack_uuid)) == 3
+
+      # Everything is in that stack now: fetching it once more changes nothing.
+      once_more = started!(ctx, "https://site.example/post/1")
+      {:ok, _} = Fetches.confirm(ctx.scope, once_more.uuid, %{"rights" => true, "stack" => true})
+      assert %{progress: %{"duplicates" => 3}} = run!(once_more)
+      assert :none = Fetches.stack(TestRepo.get!(Fetch, once_more.uuid), ctx.scope)
+
+      assert [^stack_uuid] =
+               library_files(ctx.library) |> Enum.map(& &1.stack_uuid) |> Enum.uniq()
+    end
+  end
+
   describe "the file a card opens (first_files/1)" do
     test "the first file in the library, also when it was already there; not a trashed one",
          ctx do

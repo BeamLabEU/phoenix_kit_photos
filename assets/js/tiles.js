@@ -80,20 +80,24 @@ export function fillTile(node, item) {
     meta,
     span("pkt-badge", formatDuration(item.duration)),
     span("pkt-stack"),
+    span("pkt-stack-title"),
     span("pkt-check")
   )
 }
 
 /**
  * A tile that stands for a stack (`item.stack`: its id, how many photos, its title) wears
- * a badge with the count, says so in its label, and in the styles that list names shows
- * the stack's title. Called on every placement: a tile is reused when its photo is
+ * a badge with the count, says so in its label, and shows the stack's title: over the
+ * picture (`.pkt-stack-title`, on a tile big enough to carry it), and as the name in the
+ * styles that list names. Called on every placement: a tile is reused when its photo is
  * stacked or unstacked. `label` is the translated "Stack of %{count} photos".
  */
 export function markStack(node, item, label = "Stack of %{count} photos") {
   const stack = item.stack && item.stack.count >= 2 ? item.stack : null
   const badge = node.querySelector(".pkt-stack")
   const name = node.querySelector(".pkt-name")
+  const over = node.querySelector(".pkt-stack-title")
+  if (over) over.textContent = (stack && stack.title) || ""
 
   if (stack) {
     node.dataset.stack = stack.id

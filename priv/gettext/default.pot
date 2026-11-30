@@ -136,8 +136,8 @@ msgid "Clear"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:280
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:458
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:515
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:464
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:521
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1953
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1977
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:2105
@@ -719,7 +719,7 @@ msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:577
 #: lib/phoenix_kit_photos/components/info_panel.ex:619
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:646
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:652
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1701
 #: lib/phoenix_kit_photos/components/photo_timeline.ex:1809
 #: lib/phoenix_kit_photos/components/stack_edit.ex:188
@@ -813,14 +813,14 @@ msgstr ""
 msgid "That could not be done."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:426
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:432
 #: lib/phoenix_kit_photos/components/stack_edit.ex:129
 #: lib/phoenix_kit_photos/details.ex:535
 #, elixir-autogen, elixir-format
 msgid "That date is before 1826 or in the future."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:425
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:431
 #: lib/phoenix_kit_photos/components/stack_edit.ex:130
 #: lib/phoenix_kit_photos/details.ex:536
 #, elixir-autogen, elixir-format
@@ -1100,7 +1100,7 @@ msgid_plural "%{count} files saved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:558
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:564
 #, elixir-autogen, elixir-format
 msgid "%{count} item"
 msgid_plural "%{count} items"
@@ -1126,7 +1126,7 @@ msgstr[1] ""
 msgid "%{item} of %{items}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:579
 #, elixir-autogen, elixir-format
 msgid "%{picked} of %{count} chosen"
 msgstr ""
@@ -1146,7 +1146,7 @@ msgstr ""
 msgid "%{time} left"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:560
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:566
 #, elixir-autogen, elixir-format
 msgid "(the first %{count}; fetch again later for more)"
 msgstr ""
@@ -1156,27 +1156,27 @@ msgstr ""
 msgid "A live stream cannot be fetched."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:632
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:638
 #, elixir-autogen, elixir-format
 msgid "About %{size}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:575
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:581
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:626
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:632
 #, elixir-autogen, elixir-format
 msgid "Best available, %{height}p"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:424
 #, elixir-autogen, elixir-format
 msgid "Choose at least one item to fetch."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:412
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
 #: lib/phoenix_kit_photos/fetches/errors.ex:129
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address first: open the link you were sent."
@@ -1188,25 +1188,25 @@ msgid "Downloading"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:183
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:419
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:425
 #, elixir-autogen, elixir-format
 msgid "Everything from this link is already here."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:718
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:746
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:918
 #, elixir-autogen, elixir-format
 msgid "Fetch"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:716
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:744
 #, elixir-autogen, elixir-format
 msgid "Fetch %{count} item"
 msgid_plural "Fetch %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:510
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:516
 #, elixir-autogen, elixir-format
 msgid "Fetch from a link"
 msgstr ""
@@ -1245,12 +1245,12 @@ msgstr ""
 msgid "Fetching from %{site} did not work: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:421
 #, elixir-autogen, elixir-format
 msgid "Fetching from a link is not available right now."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:448
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:454
 #, elixir-autogen, elixir-format
 msgid "Fetching from links"
 msgstr ""
@@ -1261,7 +1261,7 @@ msgid "Fetching from links is not available on this site right now."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:323
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:680
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:708
 #, elixir-autogen, elixir-format
 msgid "Forget"
 msgstr ""
@@ -1287,7 +1287,7 @@ msgstr ""
 msgid "From a link"
 msgstr ""
 
-#: lib/phoenix_kit_photos/fetches.ex:78
+#: lib/phoenix_kit_photos/fetches.ex:80
 #, elixir-autogen, elixir-format
 msgid "I own this, or its owner (or the law) allows me to keep a copy. I am responsible for what I save."
 msgstr ""
@@ -1307,7 +1307,7 @@ msgstr ""
 msgid "Looking at the link…"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:523
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:529
 #, elixir-autogen, elixir-format
 msgid "Looking at what is at %{site}…"
 msgstr ""
@@ -1317,7 +1317,7 @@ msgstr ""
 msgid "No photos or videos were found at this link."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:576
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:582
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr ""
@@ -1352,12 +1352,12 @@ msgstr ""
 msgid "Paste a link to a photo, an album or a video into one of your libraries, and it is fetched on the server: you can close the page meanwhile."
 msgstr ""
 
-#: lib/phoenix_kit_photos/fetches.ex:636
+#: lib/phoenix_kit_photos/fetches.ex:738
 #, elixir-autogen, elixir-format
 msgid "Posted:"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:615
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:621
 #, elixir-autogen, elixir-format
 msgid "Quality"
 msgstr ""
@@ -1394,7 +1394,7 @@ msgid "Site"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:299
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:535
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:541
 #, elixir-autogen, elixir-format
 msgid "Site logins"
 msgstr ""
@@ -1404,7 +1404,7 @@ msgstr ""
 msgid "Some sites, like Instagram and X, show posts only to someone logged in. To fetch from them, give Fotki your own login for that site, as your browser's cookies."
 msgstr ""
 
-#: lib/phoenix_kit_photos/fetches.ex:642
+#: lib/phoenix_kit_photos/fetches.ex:744
 #, elixir-autogen, elixir-format
 msgid "Source:"
 msgstr ""
@@ -1429,7 +1429,7 @@ msgstr ""
 msgid "Stopped."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:409
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
 #, elixir-autogen, elixir-format
 msgid "That is not a link to fetch from. Paste one link that starts with https://"
 msgstr ""
@@ -1484,12 +1484,12 @@ msgstr ""
 msgid "This is not a cookies.txt export. Export the cookies in the Netscape (cookies.txt) format and paste all of it."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:660
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:688
 #, elixir-autogen, elixir-format
 msgid "This library is shared. Everyone who can see it will see what you fetch, with where it came from."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:420
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:426
 #, elixir-autogen, elixir-format
 msgid "This link is not ready to fetch any more."
 msgstr ""
@@ -1509,18 +1509,18 @@ msgstr ""
 msgid "This video is longer than fetching allows."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:417
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
 #, elixir-autogen, elixir-format
 msgid "Tick the box to confirm you may keep a copy."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_cards.ex:110
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:690
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:718
 #, elixir-autogen, elixir-format
 msgid "Try again"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:619
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:625
 #, elixir-autogen, elixir-format
 msgid "Up to %{height}p"
 msgstr ""
@@ -1552,12 +1552,12 @@ msgstr ""
 msgid "Write the site below and paste everything the export holds. Only that site's cookies are kept, encrypted."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:567
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
 #, elixir-autogen, elixir-format
 msgid "You fetched this link into this library before (%{date}). What is already here is not added twice."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:414
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:420
 #: lib/phoenix_kit_photos/fetches/errors.ex:126
 #, elixir-autogen, elixir-format
 msgid "You may not add to this library."
@@ -1568,8 +1568,8 @@ msgstr ""
 msgid "added %{date}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:551
-#: lib/phoenix_kit_photos/fetches.ex:629
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:557
+#: lib/phoenix_kit_photos/fetches.ex:731
 #, elixir-autogen, elixir-format
 msgid "by %{author}"
 msgstr ""
@@ -2448,12 +2448,12 @@ msgstr ""
 msgid "since %{date}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:642
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:648
 #, elixir-autogen, elixir-format
 msgid "Otherwise each file keeps its own date, or the date it was posted."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:639
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:645
 #, elixir-autogen, elixir-format
 msgid "Set the date myself"
 msgstr ""
@@ -2465,12 +2465,12 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:654
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:660
 #, elixir-autogen, elixir-format
 msgid "The earliest file gets this date; the others move with it and keep their order."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:650
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:656
 #, elixir-autogen, elixir-format
 msgid "Time (optional)"
 msgstr ""
@@ -2544,7 +2544,7 @@ msgid "More for %{month}"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:190
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:429
 #, elixir-autogen, elixir-format
 msgid "The last run is still stopping. Try again in a moment."
 msgstr ""
@@ -2602,4 +2602,19 @@ msgstr ""
 #: lib/phoenix_kit_photos/components/cdn_settings.ex:112
 #, elixir-autogen, elixir-format
 msgid "This library is no longer here."
+msgstr ""
+
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:676
+#, elixir-autogen, elixir-format
+msgid "Keep them together as a stack"
+msgstr ""
+
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:679
+#, elixir-autogen, elixir-format
+msgid "One tile in the library, with its pages in this order: for a document posted as several photos, or a series."
+msgstr ""
+
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:682
+#, elixir-autogen, elixir-format
+msgid "Stack title (optional)"
 msgstr ""

@@ -102,11 +102,13 @@ test("a stack's tile wears its count and says what it is; unstacked, it is a pho
     assert.equal(node.attributes["aria-label"], "Lease · Stack of 8 photos")
     assert.equal(node.title, "Lease")
     assert.equal(node.querySelector(".pkt-name").textContent, "Lease")
+    assert.equal(node.querySelector(".pkt-stack-title").textContent, "Lease")
 
     // No title: the label says what it is, the name stays the photo's.
     markStack(node, { ...item, stack: { id: "s1", count: 3, title: null } }, "Stack of %{count} photos")
     assert.equal(node.attributes["aria-label"], "Stack of 3 photos")
     assert.equal(node.querySelector(".pkt-name").textContent, "page 1.jpg")
+    assert.equal(node.querySelector(".pkt-stack-title").textContent, "")
 
     // The same tile, reused for the photo once unstacked (or left alone in its stack).
     markStack(node, { id: "f1", kind: "image", name: "page 1.jpg", stack: null })
@@ -114,6 +116,7 @@ test("a stack's tile wears its count and says what it is; unstacked, it is a pho
     assert.equal(node.querySelector(".pkt-stack").textContent, "")
     assert.equal(node.attributes["aria-label"], "Open photo")
     assert.equal(node.attributes.title, undefined)
+    assert.equal(node.querySelector(".pkt-stack-title").textContent, "")
 
     // A stack of one is a photo.
     markStack(node, { ...item, stack: { id: "s1", count: 1, title: "x" } })

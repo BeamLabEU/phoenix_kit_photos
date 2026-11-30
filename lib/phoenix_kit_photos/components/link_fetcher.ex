@@ -30,7 +30,9 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
   It opens on the link at once, says it is being looked at, then shows what was found:
   title, author, date, the entries of an album or playlist (each can be unticked), the
   quality for a video, *Set the date myself* (for an old film posted recently: the
-  files are dated by hand with it, see `Fetches.confirm/3`), and **the confirmation of
+  files are dated by hand with it, see `Fetches.confirm/3`), *Keep them together as a
+  stack* for a link with several files (ticked to begin with when the link is one post,
+  `Fetches.stack_suggested?/1`; the stack is made when the files are in), and **the confirmation of
   the right to keep a copy**, unticked:
   *Fetch* stays disabled until it is ticked, and the server refuses without it
   (`Fetches.confirm/3`). Closing it keeps the link as a card ("Review and fetch");
@@ -358,8 +360,10 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
     assign(socket, :waiting, waiting)
   end
 
-  defp default_form(%Fetch{status: "ready", info: info}) do
+  defp default_form(%Fetch{status: "ready", info: info} = fetch) do
     %{
+      "stack" => Fetches.stack_suggested?(fetch),
+      "stack_title" => info["title"] || "",
       "items" => for(%{"index" => i} <- info["entries"] || [], do: to_string(i)),
       "quality" => "default",
       "rights" => false,
@@ -379,6 +383,8 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
       "quality" => if(params["quality"] == "best", do: "best", else: "default"),
       "rights" => params["rights"] in ["true", "on", true],
       "redate" => params["redate"] in ["true", "on", true],
+      "stack" => params["stack"] in ["true", "on", true],
+      "stack_title" => params["stack_title"] || previous["stack_title"] || "",
       "date" => params["date"] || previous["date"] || "",
       "time" => params["time"] || previous["time"] || ""
     }
@@ -654,6 +660,28 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
                 {gettext("The earliest file gets this date; the others move with it and keep their order.")}
               </p>
             </div>
+          </div>
+
+          <%!-- Several files that are one thing: a document's pages, a series. --%>
+          <div :if={Fetches.stack_offered?(@fetch)} class="rounded-lg border border-base-300 p-3 text-sm">
+            <label class="flex cursor-pointer items-center gap-2">
+              <input type="hidden" name="stack" value="false" />
+              <input
+                type="checkbox"
+                name="stack"
+                value="true"
+                class="checkbox checkbox-sm"
+                checked={@form["stack"] == true}
+              />
+              <span>{gettext("Keep them together as a stack")}</span>
+            </label>
+            <p class="mt-1 text-xs text-base-content/60">
+              {gettext("One tile in the library, with its pages in this order: for a document posted as several photos, or a series.")}
+            </p>
+            <label :if={@form["stack"] == true} class="mt-2 flex flex-col gap-1 text-xs">
+              <span>{gettext("Stack title (optional)")}</span>
+              <input type="text" name="stack_title" value={@form["stack_title"]} maxlength={PhoenixKit.Modules.Storage.FileStack.max_title()} class="input input-sm w-full" />
+            </label>
           </div>
 
           <p :if={@public?} class="rounded-lg bg-warning/15 p-2 text-xs" role="note">

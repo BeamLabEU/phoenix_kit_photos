@@ -8,6 +8,10 @@ log_args()
 mode = os.environ.get("FAKE_MODE", "album")
 url = sys.argv[-1]
 files = [("a", "First photo", "2019-05-01 10:20:30"), ("b", "Second photo", "2019-05-02 11:00:00"), ("c", None, None)]
+# One post with several files (a tweet with photos of a document): one text and one
+# posting time for them all.
+if mode == "post":
+    files = [(key, "A letter", "2024-03-03 09:00:00") for key in ("p1", "p2", "p3")]
 
 if mode == "unsupported" or "video" in mode:
     err(f"[gallery-dl][error] Unsupported URL '{url}'")

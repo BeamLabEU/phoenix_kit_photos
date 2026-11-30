@@ -16,7 +16,9 @@ defmodule PhoenixKitPhotos.Fetches.Fetch do
   ## Maps
 
     * `info` — what the look found (`YtDlp.probe_info/2`, `GalleryDl.probe_info/2`).
-    * `choices` — `"quality"` (`"default"`/`"best"`) and `"items"` (the entries picked).
+    * `choices` — `"quality"` (`"default"`/`"best"`), `"items"` (the entries picked),
+      `"date"` (the person's own date) and `"stack"` (`%{"title" => …}`: keep them
+      together as one stack).
     * `progress` — `"phase"`, `"item"`, `"items"`, `"bytes"`, `"total_bytes"`,
       `"speed"`, `"eta"`, `"saved"`, `"duplicates"`, `"failed"`, `"title"`.
     * `origin_data` — what the place it came from needs to answer (the Telegram chat).

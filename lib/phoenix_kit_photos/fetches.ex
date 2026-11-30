@@ -42,6 +42,8 @@ defmodule PhoenixKitPhotos.Fetches do
 
   use Gettext, backend: PhoenixKitPhotos.Gettext
 
+  alias PhoenixKit.Modules.Storage.File, as: StorageFile
+  alias PhoenixKit.Modules.Storage.{FileStack, Stacks}
   alias PhoenixKit.PubSub.Manager
   alias PhoenixKit.Users.Auth.Scope
   alias PhoenixKitPhotos.Fetches.{Config, Errors, Fetch, FetchJob, Item, Link, ProbeJob, Runner}
@@ -185,6 +187,10 @@ defmodule PhoenixKitPhotos.Fetches do
       last week). `FetchJob` dates the stored files by hand with it, moved together
       (`ManualDate.set/3`, as the selection bar's Date does). Without `"redate"` the
       files keep their own dates, or the post's.
+    * `"stack"` (and an optional `"stack_title"`) — keep what is fetched together as
+      one stack (the pages of a document posted as several photos): `FetchJob` makes
+      it when the files are in (`stack/2`). Kept only when the stack could be made
+      (`stack_offered?/2`, by the number of items chosen).
 
   `{:ok, fetch}`, or `{:error, reason}`: `:not_found`, `:not_ready`, `:rights`,
   `:no_items`, `:bad_date`, `:implausible_date`, `:not_allowed`, `:email_unconfirmed`.
@@ -205,6 +211,12 @@ defmodule PhoenixKitPhotos.Fetches do
           "items" => items
         }
         |> then(&if(date, do: Map.put(&1, "date", date), else: &1))
+        |> then(
+          &if(stack = stack_choice(fetch, params, items),
+            do: Map.put(&1, "stack", stack),
+            else: &1
+          )
+        )
 
       repo().transaction(fn ->
         {1, [fetch]} =
@@ -253,6 +265,25 @@ defmodule PhoenixKitPhotos.Fetches do
        do: :ok,
        else: {:error, :implausible_date}
   end
+
+  # `%{"title" => title or nil}` when the person asked for a stack and one can be made.
+  defp stack_choice(fetch, %{"stack" => stack} = params, items)
+       when stack in [true, "true", "on"] do
+    if stack_offered?(fetch, length(items)) do
+      title =
+        case params["stack_title"] do
+          text when is_binary(text) ->
+            text |> String.trim() |> String.slice(0, FileStack.max_title())
+
+          _ ->
+            ""
+        end
+
+      %{"title" => if(title != "", do: title)}
+    end
+  end
+
+  defp stack_choice(_fetch, _params, _items), do: nil
 
   defp picked_items(%Fetch{info: info}, picked) do
     available = for %{"index" => index} <- info["entries"] || [], do: index
@@ -432,6 +463,77 @@ defmodule PhoenixKitPhotos.Fetches do
         for(%{"index" => i} <- fetch.info["entries"] || [], do: i)
 
     Enum.reject(picked, &MapSet.member?(done, &1))
+  end
+
+  # ── A fetch as one stack ───────────────────────────────────────────────
+
+  @doc """
+  Whether what `fetch` found can be kept together as a stack: more than one file, and
+  no more than a stack holds (`Stacks.min_files/0`, `max_files/0`). `count` is how many
+  of them the person chose (all of them when left out).
+  """
+  @spec stack_offered?(Fetch.t(), non_neg_integer() | nil) :: boolean()
+  def stack_offered?(%Fetch{info: info}, count \\ nil) do
+    count = count || length((info || %{})["entries"] || [])
+    count >= Stacks.min_files() and count <= Stacks.max_files()
+  end
+
+  @doc """
+  Whether a stack is what the person most likely wants, for the dialog's box to start
+  ticked: the link is **one post with several files** (a tweet with five photos of a
+  document), which the look shows as files that all carry the same posting time. An
+  album or a profile, whose files were posted one by one, starts unticked.
+  """
+  @spec stack_suggested?(Fetch.t()) :: boolean()
+  def stack_suggested?(%Fetch{info: info} = fetch) do
+    posted = for entry <- (info || %{})["entries"] || [], do: entry["posted_at"]
+
+    stack_offered?(fetch) and match?([at] when is_binary(at), Enum.uniq(posted))
+  end
+
+  @doc """
+  Makes the stack the person asked for in the dialog (`choices["stack"]`), as the
+  person of `scope`: the files this fetch brought into its library, in the post's
+  order, the first as the cover. `:none` when no stack was asked for or there is
+  nothing to do.
+
+  A file that was already in the library and in no stack joins (it is one of the
+  pages); one already in a stack of the person's making stays there. A fetch run again
+  (Retry) adds what it brought this time to the stack its earlier run made.
+  """
+  @spec stack(Fetch.t(), scope()) :: {:ok, FileStack.t()} | :none | {:error, term()}
+  def stack(%Fetch{choices: %{"stack" => %{} = wanted}} = fetch, scope) do
+    files = brought_in(fetch)
+    loose = for %{stack_uuid: nil, uuid: uuid} <- files, do: uuid
+    own = Enum.find_value(files, &(&1.status == "stored" && &1.stack_uuid))
+
+    cond do
+      own && loose != [] ->
+        Stacks.add(own, loose, scope)
+
+      is_nil(own) and length(loose) >= Stacks.min_files() ->
+        Stacks.create(loose, scope, %{title: wanted["title"]}, keep_order: true)
+
+      true ->
+        :none
+    end
+  end
+
+  def stack(_fetch, _scope), do: :none
+
+  # The fetch's files that are in its library and not in the trash, in the post's order.
+  defp brought_in(%Fetch{} = fetch) do
+    from(i in Item,
+      join: f in StorageFile,
+      on: f.uuid == i.file_uuid,
+      where:
+        i.fetch_uuid == ^fetch.uuid and i.status in ["stored", "duplicate"] and
+          f.library_uuid == ^fetch.library_uuid and is_nil(f.trashed_at),
+      order_by: [asc: i.position, asc: i.inserted_at],
+      select: %{uuid: f.uuid, stack_uuid: f.stack_uuid, status: i.status}
+    )
+    |> repo().all()
+    |> Enum.uniq_by(& &1.uuid)
   end
 
   @doc "Hides an ended fetch from the person's cards and list."

@@ -702,6 +702,73 @@ defmodule PhoenixKitPhotos.Timeline do
 
   def stack_slides(_scope, _stack_uuid, _want, _auth), do: {:error, :not_found}
 
+  # How many pictures a stack's hover card shows.
+  @peek_pages 8
+
+  @doc """
+  What the hover card of a stack's tile says: its title and description, how many of its
+  photos and videos `auth` may see, the first and last day they were taken, and a small
+  square picture (`thumb`, with `kind` and a video's `duration`) of each of the first
+  #{@peek_pages} in the stack's order (`pages: :all` for every one, as *Edit stack* shows
+  them). `{:error, :not_found}` as for `stack_slides/4`.
+  """
+  @spec stack_peek(scope(), String.t(), Scope.t() | nil, keyword()) ::
+          {:ok, map()} | {:error, error()}
+  def stack_peek(scope, stack_uuid, auth, opts \\ [])
+
+  def stack_peek({:library, library_uuid}, stack_uuid, auth, opts) when is_binary(library_uuid) do
+    with :ok <- known_library(library_uuid),
+         :ok <- reader(auth, library_uuid),
+         {:ok, stack_uuid} <- cast_uuid(stack_uuid),
+         %FileStack{library_uuid: ^library_uuid} = stack <- Stacks.get(stack_uuid) do
+      files =
+        library_uuid
+        |> visible(auth)
+        |> where([f], f.stack_uuid == ^stack_uuid)
+        |> order_by([f], asc: f.stack_position, asc: f.uuid)
+        |> limit(^Stacks.max_files())
+        |> preload(instances: ^completed_instances())
+        |> repo().all()
+        |> Enum.filter(&Libraries.can?(auth, &1, :read))
+
+      {videos, photos} = Enum.split_with(files, &(&1.file_type == "video"))
+      days = files |> Enum.map(& &1.taken_on) |> Enum.reject(&is_nil/1)
+
+      pages =
+        files
+        |> peek_pages(Keyword.get(opts, :pages, @peek_pages))
+        |> Enum.map(fn file ->
+          %{
+            id: file.uuid,
+            kind: if(file.file_type == "video", do: :video, else: :image),
+            duration: file.duration,
+            thumb: variant_url(auth, file, min_width: @thumb_min_width, aspect: :crop)
+          }
+        end)
+
+      {:ok,
+       %{
+         id: stack.uuid,
+         title: stack.title,
+         description: stack.description,
+         count: length(files),
+         photos: length(photos),
+         videos: length(videos),
+         from: if(days != [], do: Enum.min(days, Date)),
+         to: if(days != [], do: Enum.max(days, Date)),
+         pages: pages
+       }}
+    else
+      {:error, _} = error -> error
+      _ -> {:error, :not_found}
+    end
+  end
+
+  def stack_peek(_scope, _stack_uuid, _auth, _opts), do: {:error, :not_found}
+
+  defp peek_pages(files, :all), do: files
+  defp peek_pages(files, n), do: Enum.take(files, n)
+
   @doc """
   The stacks of the library that `auth` sees as stacks (two or more of their files), the
   most recently changed first, for choosing one to add photos to: `%{id, title, count,

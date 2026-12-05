@@ -679,6 +679,17 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
 
   def handle_event("timeline:stack", _params, socket), do: {:noreply, socket}
 
+  # The hover card of a stack's tile (`assets/js/stack_peek.js`), as the reply.
+  def handle_event("timeline:stack_peek", %{"stack" => stack}, socket) when is_binary(stack) do
+    case Timeline.stack_peek(socket.assigns.scope, stack, socket.assigns.auth) do
+      {:ok, peek} -> {:reply, Map.put(peek, :label, peek_label(peek)), socket}
+      {:error, _reason} -> {:reply, %{error: true}, socket}
+    end
+  end
+
+  def handle_event("timeline:stack_peek", _params, socket),
+    do: {:reply, %{error: true}, socket}
+
   # The viewer's Edit stack, on the page `file` of `stack`.
   def handle_event("timeline:stack_edit", %{"stack" => stack, "file" => file}, socket) do
     {:noreply, assign(socket, :stack_edit, StackEdit.open(socket, stack, file))}
@@ -1027,6 +1038,16 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
   end
 
   defp event(socket, name), do: "timeline:#{socket.assigns.id}:#{name}"
+
+  # "5 photos · 2 videos", "3 videos": what a stack holds, for its hover card.
+  defp peek_label(%{photos: photos, videos: videos}) do
+    [
+      photos > 0 && ngettext("1 photo", "%{count} photos", photos),
+      videos > 0 && ngettext("1 video", "%{count} videos", videos)
+    ]
+    |> Enum.filter(& &1)
+    |> Enum.join(" · ")
+  end
 
   # Bounded: a position past what Postgres takes as an offset would raise in the query.
   defp integer(value) when is_integer(value) and value >= 0 and value <= 2_147_483_647,

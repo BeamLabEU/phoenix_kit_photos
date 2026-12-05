@@ -54,8 +54,10 @@ defmodule PhoenixKitPhotos.Fetches do
 
   # A fetch the person never confirmed is forgotten after this.
   @open_for_hours 24
-  # An ended fetch stays on the library's cards this long unless dismissed.
+  # An ended fetch stays on the library's cards this long unless dismissed: one that
+  # needs nothing more of the person (done, nothing failed) only a few seconds.
   @card_hours 24
+  @done_card_seconds 10
   # A "running" row this much quieter than the stall limit lost its job.
   @dead_grace_s 15 * 60
   # Not confirmed yet: being looked at, or waiting for the person.
@@ -68,6 +70,23 @@ defmodule PhoenixKitPhotos.Fetches do
   @doc "Whether fetching is on and can run here (`PhoenixKitPhotos.Fetches.Config.available/0`)."
   @spec available?() :: boolean()
   defdelegate available?, to: Config
+
+  @doc """
+  Whether the person's last confirmed fetch confirmed today's wording (`rights_wording/0`):
+  their dialog then starts with the box ticked. A new wording asks afresh.
+  """
+  @spec rights_remembered?(String.t() | nil) :: boolean()
+  def rights_remembered?(user_uuid) when is_binary(user_uuid) do
+    from(f in Fetch,
+      where: f.user_uuid == ^user_uuid and not is_nil(f.rights_confirmed_at),
+      order_by: [desc: f.rights_confirmed_at],
+      limit: 1,
+      select: f.rights_wording
+    )
+    |> repo().one() == @rights_wording
+  end
+
+  def rights_remembered?(_user_uuid), do: false
 
   @doc "The version of the rights wording that `rights_text/0` says."
   @spec rights_wording() :: String.t()
@@ -594,7 +613,8 @@ defmodule PhoenixKitPhotos.Fetches do
 
   @doc """
   The cards of a library for the person: their fetches into it that are not dismissed,
-  leaving out ones that ended more than a day ago. Oldest first.
+  leaving out ones that ended more than a day ago, and ones that ended well (done, nothing
+  failed) more than #{@done_card_seconds} seconds ago. Oldest first.
   """
   @spec for_library(scope(), String.t()) :: [Fetch.t()]
   def for_library(scope, library_uuid) do
@@ -609,6 +629,7 @@ defmodule PhoenixKitPhotos.Fetches do
         order_by: [asc: f.inserted_at]
       )
       |> repo().all()
+      |> Enum.filter(&on_cards?/1)
     else
       _ -> []
     end
@@ -616,12 +637,37 @@ defmodule PhoenixKitPhotos.Fetches do
 
   @doc "Whether `fetch` belongs on the cards of its library now (see `for_library/2`)."
   @spec on_cards?(Fetch.t()) :: boolean()
-  def on_cards?(%Fetch{dismissed_at: nil, status: status, finished_at: finished}) do
-    status not in ["done", "failed", "cancelled"] or
-      (finished != nil and NaiveDateTime.diff(now(), finished) < @card_hours * 3600)
+  def on_cards?(%Fetch{dismissed_at: nil} = fetch) do
+    case card_left_ms(fetch) do
+      nil -> true
+      left -> left > 0
+    end
   end
 
   def on_cards?(_fetch), do: false
+
+  @doc """
+  How many milliseconds an ended fetch has left on the cards (0 or less: gone), nil for
+  one that has not ended. Its card goes by itself when this runs out.
+  """
+  @spec card_left_ms(Fetch.t()) :: integer() | nil
+  def card_left_ms(%Fetch{status: status, finished_at: finished} = fetch)
+      when status in @ended do
+    case finished do
+      nil -> 0
+      finished -> card_seconds(fetch) * 1000 - NaiveDateTime.diff(now(), finished, :millisecond)
+    end
+  end
+
+  def card_left_ms(_fetch), do: nil
+
+  defp card_seconds(%Fetch{status: "done", progress: progress}) do
+    if ((progress || %{})["failed"] || 0) > 0,
+      do: @card_hours * 3600,
+      else: @done_card_seconds
+  end
+
+  defp card_seconds(_fetch), do: @card_hours * 3600
 
   @doc "How many of the person's fetches go before a queued one (0 when it is next)."
   @spec waiting_before(Fetch.t()) :: non_neg_integer()

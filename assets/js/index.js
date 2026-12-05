@@ -7,6 +7,7 @@ import { installViewerWarm } from "./viewer_warm"
 export { PhotoTimeline } from "./photo_timeline"
 export { PhotoUploader } from "./photo_uploader"
 export { PhotoStackDialog } from "./stack_strip"
+export { PhotoStackOrder } from "./stack_order"
 export { LinkFetcher } from "./link_fetcher"
 export { PhotoPlaceMap } from "./place_map"
 

@@ -43,7 +43,8 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
   They float in the library's bottom-left corner (the uploader's + is bottom right).
   One per fetch of the person's into this library that is not dismissed: being looked
   at, waiting for them, waiting its turn, running (with a progress bar), or how it
-  ended. A fetch that brought something in links to it: its picture and title open the
+  ended. A fetch that ended well (nothing failed) leaves by itself after ten seconds;
+  one that failed or was stopped stays until dismissed, for its *Try again*. A fetch that brought something in links to it: its picture and title open the
   first file in the library (`photo_path`, the address of a photo with `:code` where its
   short code goes, as `PhotoTimeline` takes it; through `JS.patch`, so the page's
   `handle_params/3` opens the viewer). They are read from the database and then follow the fetch over PubSub
@@ -79,6 +80,7 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
        photo_path: nil,
        shown: %{},
        recheck_queued: false,
+       expire_queued: false,
        opened_param: nil
      )}
   end
@@ -103,6 +105,15 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
   end
 
   def update(%{start: text}, socket), do: {:ok, start(socket, text)}
+
+  # A card's time ran out (see `expire_later/1`).
+  def update(%{expire_cards: true}, socket) do
+    {:ok,
+     socket
+     |> assign(:expire_queued, false)
+     |> assign(:fetches, Enum.filter(socket.assigns.fetches, &Fetches.on_cards?/1))
+     |> expire_later()}
+  end
 
   # A fetch ended before its files were ready to open: look again (see `find_shown/2`).
   def update(%{recheck_shown: true}, socket) do
@@ -140,6 +151,7 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
         |> assign(:fetches, Fetches.for_library(auth, library_uuid))
         |> count_waiting()
         |> find_shown()
+        |> expire_later()
         |> open_asked(assigns[:open])
       else
         assign(socket, fetches: [])
@@ -296,7 +308,35 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
         do: Enum.sort_by([fetch | others], & &1.inserted_at, NaiveDateTime),
         else: others
 
-    socket |> assign(:fetches, fetches) |> count_waiting() |> find_shown([fetch.uuid])
+    socket
+    |> assign(:fetches, fetches)
+    |> count_waiting()
+    |> find_shown([fetch.uuid])
+    |> expire_later()
+  end
+
+  # A fetch that ended well leaves the cards a few seconds after (`Fetches.card_left_ms/1`):
+  # one timer for the soonest, which sets the next when it fires.
+  @expire_within_ms 60_000
+
+  defp expire_later(socket) do
+    soonest =
+      socket.assigns.fetches
+      |> Enum.map(&Fetches.card_left_ms/1)
+      |> Enum.reject(&(is_nil(&1) or &1 > @expire_within_ms))
+      |> Enum.min(fn -> nil end)
+
+    if connected?(socket) and soonest != nil and not socket.assigns.expire_queued do
+      Phoenix.LiveView.send_update_after(
+        __MODULE__,
+        [id: socket.assigns.id, expire_cards: true],
+        max(soonest, 0) + 250
+      )
+
+      assign(socket, :expire_queued, true)
+    else
+      socket
+    end
   end
 
   # The first file of each ended fetch that brought something in, for its card to open.
@@ -366,7 +406,8 @@ defmodule PhoenixKitPhotos.Components.LinkFetcher do
       "stack_title" => info["title"] || "",
       "items" => for(%{"index" => i} <- info["entries"] || [], do: to_string(i)),
       "quality" => "default",
-      "rights" => false,
+      # Ticked when the person's last fetch confirmed today's wording.
+      "rights" => Fetches.rights_remembered?(fetch.user_uuid),
       "redate" => false,
       "date" => posted_day(info["posted_at"]) || Date.to_iso8601(Date.utc_today()),
       "time" => ""

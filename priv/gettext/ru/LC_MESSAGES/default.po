@@ -2663,3 +2663,26 @@ msgstr "Одна плитка в библиотеке, страницы в эт�
 #, elixir-autogen, elixir-format
 msgid "Stack title (optional)"
 msgstr "Название стопки (необязательно)"
+
+#: lib/phoenix_kit_photos/components/photo_timeline.ex
+#, elixir-autogen, elixir-format
+msgid "1 video"
+msgid_plural "%{count} videos"
+msgstr[0] "%{count} видео"
+msgstr[1] "%{count} видео"
+msgstr[2] "%{count} видео"
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "Order"
+msgstr "Порядок"
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "Drag the photos into order; the first is the cover. On a phone, hold one a moment, then drag. With the keys: arrows move the chosen photo."
+msgstr "Перетащите фото в нужном порядке; первое — обложка. На телефоне подержите фото мгновение, затем тащите. С клавиатуры: стрелки двигают выбранное фото."
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "The stack changed while you were arranging it. Open it again and try once more."
+msgstr "Стопка изменилась, пока вы её упорядочивали. Откройте её снова и попробуйте ещё раз."

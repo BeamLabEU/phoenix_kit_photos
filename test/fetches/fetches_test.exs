@@ -900,6 +900,44 @@ defmodule PhoenixKitPhotos.FetchesTest do
       assert [] == Fetches.for_library(ctx.scope, ctx.library.uuid)
       assert [] == Fetches.list(ctx.scope)
     end
+
+    test "the rights box is remembered once confirmed, and asked again for a new wording", ctx do
+      refute Fetches.rights_remembered?(ctx.owner.uuid)
+      fetch = started!(ctx)
+      {:ok, _} = Fetches.confirm(ctx.scope, fetch.uuid, %{"rights" => true})
+      assert Fetches.rights_remembered?(ctx.owner.uuid)
+
+      TestRepo.update_all(from(f in Fetch, where: f.uuid == ^fetch.uuid),
+        set: [rights_wording: "2000-01-01"]
+      )
+
+      refute Fetches.rights_remembered?(ctx.owner.uuid)
+      refute Fetches.rights_remembered?(nil)
+    end
+
+    test "a fetch that ended well leaves the cards after a few seconds; a failed one stays",
+         ctx do
+      fetch = started!(ctx)
+      {:ok, _} = Fetches.confirm(ctx.scope, fetch.uuid, %{"rights" => true})
+      done = run!(fetch)
+      assert Fetches.on_cards?(done)
+      assert Fetches.card_left_ms(done) in 1..10_000
+
+      ago = NaiveDateTime.add(Fetches.now(), -11)
+      gone = %{done | finished_at: ago}
+      refute Fetches.on_cards?(gone)
+      assert Fetches.card_left_ms(gone) <= 0
+
+      some_failed = %{gone | progress: Map.put(done.progress || %{}, "failed", 1)}
+      assert Fetches.on_cards?(some_failed)
+      assert Fetches.on_cards?(%{gone | status: "failed"})
+      assert Fetches.on_cards?(%{gone | status: "cancelled"})
+      assert Fetches.card_left_ms(%{done | status: "running", finished_at: nil}) == nil
+
+      TestRepo.update_all(from(f in Fetch, where: f.uuid == ^done.uuid), set: [finished_at: ago])
+      assert [] == Fetches.for_library(ctx.scope, ctx.library.uuid)
+      assert [_] = Fetches.list(ctx.scope)
+    end
   end
 
   describe "site logins" do

@@ -100,7 +100,7 @@ test("a stack's tile wears its count and says what it is; unstacked, it is a pho
     assert.equal(node.dataset.stack, "s1")
     assert.equal(node.querySelector(".pkt-stack").textContent, "8")
     assert.equal(node.attributes["aria-label"], "Lease · Stack of 8 photos")
-    assert.equal(node.title, "Lease")
+    assert.equal(node.attributes.title, undefined)
     assert.equal(node.querySelector(".pkt-name").textContent, "Lease")
     assert.equal(node.querySelector(".pkt-stack-title").textContent, "Lease")
 

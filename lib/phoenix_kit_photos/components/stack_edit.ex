@@ -1,7 +1,8 @@
 defmodule PhoenixKitPhotos.Components.StackEdit do
   @moduledoc """
-  The swipe viewer's *Edit stack*: a stack's title, description and date, its cover, and
-  taking a photo out of it or the stack apart. `PhoenixKitPhotos.Components.PhotoTimeline`
+  The swipe viewer's *Edit stack*: a stack's title, description and date, the order of its
+  photos (dragged into place, the first being the cover; the `PhotoStackOrder` hook keeps it
+  in the form's `order` field), its cover, and taking a photo out of it or the stack apart. `PhoenixKitPhotos.Components.PhotoTimeline`
   holds the dialog's state and calls `open/3` and `apply/4`; core does the work
   (`PhoenixKit.Modules.Storage.Stacks`, `PhoenixKit.Modules.Storage.ManualDate`) and checks
   again who may.
@@ -19,6 +20,7 @@ defmodule PhoenixKitPhotos.Components.StackEdit do
   use Gettext, backend: PhoenixKitPhotos.Gettext
 
   alias PhoenixKit.Modules.Storage.{FileStack, Libraries, ManualDate, Stacks}
+  alias PhoenixKitPhotos.Timeline
 
   @doc """
   The dialog's state for `stack_uuid` seen from page `file_uuid`, or nil when the stack is
@@ -38,6 +40,7 @@ defmodule PhoenixKitPhotos.Components.StackEdit do
 
       %{
         stack_uuid: stack.uuid,
+        pages: pages(socket, stack.uuid, uuids),
         title: stack.title,
         description: stack.description,
         files: uuids,
@@ -55,12 +58,27 @@ defmodule PhoenixKitPhotos.Components.StackEdit do
     end
   end
 
+  # Every page with its small picture, in the stack's order.
+  defp pages(socket, stack_uuid, uuids) do
+    thumbs =
+      case Timeline.stack_peek(socket.assigns.scope, stack_uuid, socket.assigns.auth, pages: :all) do
+        {:ok, %{pages: pages}} -> Map.new(pages, &{&1.id, &1})
+        _ -> %{}
+      end
+
+    Enum.map(uuids, fn uuid ->
+      page = thumbs[uuid] || %{}
+      %{id: uuid, thumb: page[:thumb], kind: page[:kind] || :image}
+    end)
+  end
+
   @doc """
   Does `action` (`"save"`, `"reset_dates"`, `"cover"`, `"remove"`, `"unstack"`) to the stack.
   Returns `{:ok, file_uuid}`, the photo the viewer should stay on, or `{:error, message}`.
   """
   def apply("save", edit, params, auth) do
-    with :ok <- save_text(edit, params, auth),
+    with :ok <- save_order(edit, params, auth),
+         :ok <- save_text(edit, params, auth),
          :ok <- save_date(edit, params, auth) do
       {:ok, edit.file}
     end
@@ -77,6 +95,20 @@ defmodule PhoenixKitPhotos.Components.StackEdit do
 
   def apply("unstack", edit, _params, auth),
     do: edit.stack_uuid |> Stacks.unstack(auth) |> answer(edit)
+
+  # `order`: the stack's photos as the person arranged them, uuids joined with commas.
+  defp save_order(edit, params, auth) do
+    order = (params["order"] || "") |> String.split(",", trim: true) |> Enum.map(&String.trim/1)
+
+    if order in [[], edit.files] do
+      :ok
+    else
+      case Stacks.reorder(edit.stack_uuid, order, auth) do
+        {:ok, _stack} -> :ok
+        {:error, reason} -> {:error, message(reason)}
+      end
+    end
+  end
 
   defp save_text(edit, params, auth) do
     text = %{title: params["title"], description: params["description"]}
@@ -130,6 +162,10 @@ defmodule PhoenixKitPhotos.Components.StackEdit do
   defp message(:bad_date), do: gettext("That is not a date.")
   defp message(:forbidden), do: gettext("You may not change this stack.")
   defp message(:not_found), do: gettext("This stack is no longer there.")
+
+  defp message(:bad_order),
+    do: gettext("The stack changed while you were arranging it. Open it again and try once more.")
+
   defp message(%Ecto.Changeset{}), do: gettext("The title or the description is too long.")
   defp message(_other), do: gettext("That could not be done.")
 
@@ -183,6 +219,54 @@ defmodule PhoenixKitPhotos.Components.StackEdit do
             maxlength={FileStack.max_description()}
           >{@value.(:description)}</textarea>
         </label>
+
+        <fieldset class="mt-3">
+          <legend class="mb-1 text-sm">{gettext("Order")}</legend>
+          <div
+            id={"#{@id}-stack-order-#{@edit.stack_uuid}"}
+            phx-hook="PhotoStackOrder"
+            phx-update="ignore"
+          >
+            <input type="hidden" name="order" value={Enum.join(@edit.files, ",")} />
+            <ol
+              data-order-list
+              class="grid max-h-64 grid-cols-4 gap-1.5 overflow-y-auto p-0.5 sm:grid-cols-5"
+              aria-describedby={"#{@id}-stack-order-help"}
+            >
+              <li
+                :for={{page, n} <- Enum.with_index(@edit.pages, 1)}
+                data-id={page.id}
+                tabindex="0"
+                class={[
+                  "relative aspect-square cursor-grab touch-manipulation select-none overflow-hidden rounded-md bg-base-200 outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary",
+                  page.id == @edit.file && "ring-2 ring-primary"
+                ]}
+                style="-webkit-touch-callout:none"
+              >
+                <img
+                  :if={page.thumb}
+                  src={page.thumb}
+                  alt=""
+                  draggable="false"
+                  class="pointer-events-none h-full w-full object-cover"
+                />
+                <span
+                  data-order-n
+                  class="absolute left-1 top-1 min-w-5 rounded-full bg-black/65 px-1.5 text-center text-[11px] font-semibold leading-5 text-white"
+                >{n}</span>
+                <span
+                  :if={page.kind == :video}
+                  class="absolute bottom-1 right-1 rounded-full bg-black/65 px-1.5 text-[10px] leading-4 text-white"
+                >▶</span>
+              </li>
+            </ol>
+          </div>
+          <p id={"#{@id}-stack-order-help"} class="mt-1 text-xs text-base-content/60">
+            {gettext(
+              "Drag the photos into order; the first is the cover. On a phone, hold one a moment, then drag. With the keys: arrows move the chosen photo."
+            )}
+          </p>
+        </fieldset>
 
         <fieldset class="mt-3">
           <legend class="mb-1 text-sm">{gettext("Date")}</legend>

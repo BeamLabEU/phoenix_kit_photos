@@ -89,7 +89,8 @@ export function fillTile(node, item) {
  * A tile that stands for a stack (`item.stack`: its id, how many photos, its title) wears
  * a badge with the count, says so in its label, and shows the stack's title: over the
  * picture (`.pkt-stack-title`, on a tile big enough to carry it), and as the name in the
- * styles that list names. Called on every placement: a tile is reused when its photo is
+ * styles that list names; resting the mouse on it shows its hover card (`stack_peek.js`).
+ * Called on every placement: a tile is reused when its photo is
  * stacked or unstacked. `label` is the translated "Stack of %{count} photos".
  */
 export function markStack(node, item, label = "Stack of %{count} photos") {
@@ -104,7 +105,9 @@ export function markStack(node, item, label = "Stack of %{count} photos") {
     if (badge) badge.textContent = String(stack.count)
     const what = label.replace("%{count}", String(stack.count))
     node.setAttribute("aria-label", stack.title ? `${stack.title} · ${what}` : what)
-    node.title = stack.title || ""
+    // No `title`: the browser's tooltip is small and cut short; the stack's hover card
+    // (stack_peek.js) says it all.
+    node.removeAttribute("title")
     if (name) name.textContent = stack.title || item.name || name.textContent
   } else if (node.dataset.stack !== undefined) {
     delete node.dataset.stack

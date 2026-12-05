@@ -2618,3 +2618,25 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Stack title (optional)"
 msgstr ""
+
+#: lib/phoenix_kit_photos/components/photo_timeline.ex
+#, elixir-autogen, elixir-format
+msgid "1 video"
+msgid_plural "%{count} videos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "Order"
+msgstr ""
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "Drag the photos into order; the first is the cover. On a phone, hold one a moment, then drag. With the keys: arrows move the chosen photo."
+msgstr ""
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "The stack changed while you were arranging it. Open it again and try once more."
+msgstr ""

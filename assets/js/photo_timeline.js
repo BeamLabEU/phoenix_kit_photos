@@ -16,6 +16,7 @@ import { selection } from "./selection.js"
 import { SlideStore, wantWidth } from "./slides.js"
 import { StackedList } from "./stack_list.js"
 import { StackStrip } from "./stack_strip.js"
+import { StackPeek } from "./stack_peek.js"
 import { InfoPanelController, inPanel, typing } from "./info_panel.js"
 import { daysOf, dayAt, dayOn, monthOf, neighbour, placeOf } from "./days.js"
 import { DaySheet } from "./day_sheet.js"
@@ -205,7 +206,10 @@ export const PhotoTimeline = {
 
     const prefix = `timeline:${this.el.dataset.timelineId}`
     this.handleEvent(`${prefix}:index`, (payload) => this.setIndex(payload))
-    this.handleEvent(`${prefix}:window`, (payload) => this.setWindow(payload))
+    this.handleEvent(`${prefix}:window`, (payload) => {
+      this.peek?.forget()
+      this.setWindow(payload)
+    })
     this.handleEvent(`${prefix}:jump`, ({ id }) => this.jumpTo(id))
     this.handleEvent(`${prefix}:view`, (payload) => this.applyView(payload))
     this.handleEvent(`${prefix}:slides`, (payload) => this.setSlides(payload))
@@ -215,6 +219,9 @@ export const PhotoTimeline = {
     this.handleEvent(`${prefix}:selection`, (payload) => this.applySelection(payload))
     this.handleEvent(`${prefix}:links`, (payload) => this.showLinks(payload))
     this.bindInfo()
+    this.peek = new StackPeek(this.el, (stack, reply) =>
+      this.pushEventTo(Number(this.el.dataset.target), "timeline:stack_peek", { stack }, reply)
+    )
     // A title changed in the info panel: the viewer's caption says it at once.
     this.handleEvent("photos:retitle", ({ id, title }) => this.retitle(id, title))
     this.sayHello()
@@ -269,6 +276,7 @@ export const PhotoTimeline = {
     this.unbindSelection()
     this.root()?.removeEventListener("click", this.onRootClick)
     if (this.sheet) this.sheet.destroy()
+    this.peek?.destroy()
     this.monthMenu?.destroy()
     clearTimeout(this.aspectsTimer)
     this.resizeObserver.disconnect()

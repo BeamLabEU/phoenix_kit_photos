@@ -54,6 +54,17 @@ const CSS = `
 [data-active-style="prints"] .pkt-tile[data-stack][data-kind="video"] .pkt-stack-title{bottom:calc(20% + 22px)}
 [data-active-style="film"] .pkt-stack-title,[data-active-style="film"] .pkt-tile[data-stack][data-kind="video"] .pkt-stack-title{left:6%;top:calc(15% + 22px);bottom:auto;max-width:88%}
 [data-active-style="details"] .pkt-tile[data-stack] .pkt-stack-title,[data-active-style="calendar"] .pkt-tile[data-stack] .pkt-stack-title{display:none}
+.pkt-peek{position:fixed;z-index:70;width:288px;max-width:calc(100vw - 20px);box-sizing:border-box;padding:12px;border-radius:12px;background:var(--color-base-100,#fff);color:var(--color-base-content,#1f2937);box-shadow:0 10px 30px #0005,0 0 0 1px color-mix(in oklab,currentColor 12%,transparent);pointer-events:none;animation:pkt-peek-in .12s ease-out}
+@keyframes pkt-peek-in{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.pkt-peek{animation:none}}
+.pkt-peek-title{margin:0;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:break-word}
+.pkt-peek-facts{margin:4px 0 0;font-size:12px;line-height:1.35;opacity:.7}
+.pkt-peek-text{margin:8px 0 0;font-size:13px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;white-space:pre-line;overflow-wrap:break-word}
+.pkt-peek-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.pkt-peek-page{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;background:var(--color-base-200,#e5e7eb)}
+.pkt-peek-page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pkt-peek-play{position:absolute;right:3px;bottom:3px;padding:0 4px;border-radius:999px;background:#000a;color:#fff;font-size:10px;line-height:14px}
+.pkt-peek-more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;color:#fff;font-size:15px;font-weight:600}
 
 [data-active-style="rows"] .pkt-paper{border-radius:3px}
 [data-active-style="columns"] .pkt-paper{border-radius:10px}

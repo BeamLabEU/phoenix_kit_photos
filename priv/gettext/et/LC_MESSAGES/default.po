@@ -2618,3 +2618,25 @@ msgstr "Kogus üks pisipilt, lehed selles järjekorras: mitme fotona postitatud 
 #, elixir-autogen, elixir-format
 msgid "Stack title (optional)"
 msgstr "Virna pealkiri (valikuline)"
+
+#: lib/phoenix_kit_photos/components/photo_timeline.ex
+#, elixir-autogen, elixir-format
+msgid "1 video"
+msgid_plural "%{count} videos"
+msgstr[0] "1 video"
+msgstr[1] "%{count} videot"
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "Order"
+msgstr "Järjekord"
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "Drag the photos into order; the first is the cover. On a phone, hold one a moment, then drag. With the keys: arrows move the chosen photo."
+msgstr "Lohista fotod õigesse järjekorda; esimene on kaanepilt. Telefonis hoia fotot hetk all, siis lohista. Klaviatuuril liigutavad nooled valitud fotot."
+
+#: lib/phoenix_kit_photos/components/stack_edit.ex
+#, elixir-autogen, elixir-format
+msgid "The stack changed while you were arranging it. Open it again and try once more."
+msgstr "Virn muutus, kui sa seda järjestasid. Ava see uuesti ja proovi veel kord."

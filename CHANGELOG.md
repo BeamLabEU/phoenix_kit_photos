@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+Needs PhoenixKit core with `Stacks.reorder/3` (core `main`, released in 3.11.0).
+
+### Added
+
+- **Edit stack puts the stack's photos in order.** The dialog shows every page as a numbered
+  picture; drag one to its place (a mouse at once, a finger after holding it a moment, so a swipe
+  still scrolls), or move the focused one with the arrow keys, Home and End. Save sends the order
+  with the title and date (`order` field, `PhotoStackOrder` hook, core's `Stacks.reorder/3`); the
+  first becomes the cover.
+- **A stack's tile has a hover card** in place of the browser's tooltip: the whole title, how many
+  photos and videos, the days they cover, the description and the first eight pictures
+  (`Timeline.stack_peek/4`, `timeline:stack_peek`, `assets/js/stack_peek.js`). Mouse only.
+
+### Changed
+
+- **A fetch that ended well leaves the cards after ten seconds** (`Fetches.card_left_ms/1`); a
+  failed or stopped one, or one where some files failed, stays for its *Try again*. The Fetches
+  tab still lists them all.
+- **The fetch dialog's rights box starts ticked** when the person's last confirmed fetch confirmed
+  today's wording (`Fetches.rights_remembered?/1`); a new wording asks afresh.
+
 ## 0.5.0 - 2026-11-29
 
 ### Added

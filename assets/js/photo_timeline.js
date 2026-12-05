@@ -5,7 +5,7 @@ import {
   sectionAtOffset,
   anchorAt
 } from "./geometry.js"
-import { STYLES, DEFAULT_STYLE, buildLayout, decodeAspects } from "./layouts.js"
+import { STYLES, DEFAULT_STYLE, LEAD_STYLES, buildLayout, decodeAspects } from "./layouts.js"
 import { installTimelineCss } from "./timeline_css.js"
 import { drawCalendar, today, weekLocale, weekStartFor } from "./calendar.js"
 import { fillTile, markPending, markStack, pickSource, swapImage } from "./tiles.js"
@@ -35,7 +35,7 @@ const STACK_ADD_ICON =
 // Defaults; the server may override them through the index payload.
 // `chapter` and `sub` are the heights of the banner of a chapter and of a sub-chapter, which
 // stands in for the header of the section that opens it.
-const DEFAULTS = { cell: 160, gap: 4, header: 40, chapter: 132, sub: 92 }
+const DEFAULTS = { cell: 160, gap: 4, header: 40 }
 
 // Links to private files run out after a few hours (three at least, with the default window).
 // A window older than this is asked for again when the tab wakes; failing tiles ask at most
@@ -570,8 +570,8 @@ export const PhotoTimeline = {
 
   /** Where everything in a section goes in the style on screen (see layouts.js). */
   layoutOf(section) {
-    const { cell, gap, header, chapter, sub } = this.metrics
-    const key = `${this.styleId}:${this.columns}:${cell}:${gap}:${header}:${chapter}:${sub}`
+    const { cell, gap, header } = this.metrics
+    const key = `${this.styleId}:${this.columns}:${cell}:${gap}:${header}`
     if (key !== this.layoutKey || !this.layouts) {
       this.layoutKey = key
       this.layouts = new WeakMap()
@@ -586,6 +586,7 @@ export const PhotoTimeline = {
         cell,
         gap,
         header: this.headerOf(section),
+        lead: Boolean(section.chapter),
         month: section.month || section.id,
         span: section.span,
         days: section.days_list,
@@ -597,10 +598,14 @@ export const PhotoTimeline = {
     return layout
   },
 
-  /** The height of a section's header: a chapter's banner is taller than a month's name. */
+  /**
+   * The height of a section's header. A chapter is a tile among its photos where the style allows
+   * (`LEAD_STYLES`), so its section has no header beyond the gap between rows and its days flow on
+   * from the ones before; elsewhere it is a line as tall as a month's name.
+   */
   headerOf(section) {
-    if (!section?.chapter) return this.metrics.header
-    return section.chapter.sub ? this.metrics.sub : this.metrics.chapter
+    if (section?.chapter && LEAD_STYLES.has(this.styleId)) return this.metrics.gap
+    return this.metrics.header
   },
 
   /** The words of the banners and chips, from the component. */
@@ -1998,8 +2003,13 @@ export const PhotoTimeline = {
     node.style.lineHeight = `${this.metrics.header}px`
   },
 
-  /** A chapter's banner, in place of its section's header (chapters.js draws it). */
+  /**
+   * A chapter, in place of its section's header (chapters.js draws it): a tile in the first place
+   * of its days (`layout.lead()`), or a line where the style has no place for one.
+   */
   placeBanner(section, sectionIndex) {
+    const layout = this.layoutOf(section)
+    const look = layout.lead ? "tile" : "line"
     const id = `header:${section.id}`
     let node = this.pool.get(id)
     if (!node) {
@@ -2008,14 +2018,15 @@ export const PhotoTimeline = {
       this.pool.set(id, node)
     }
     const editable = this.chapterEditable()
-    const key = bannerKey(section, editable)
+    const key = bannerKey(section, editable, look)
     if (node.pktBanner !== key) {
       node.pktBanner = key
       const card = drawBanner(node, section, {
+        look,
         strings: this.chapterStrings(),
         onEdit: editable ? (chapterId) => this.send("timeline:chapter_edit", { id: chapterId }) : null
       })
-      if (this.fill) node.classList.add("pkt-banner-fill")
+      if (this.fill && look === "line") node.classList.add("pkt-banner-fill")
       if (this.selectable()) {
         const check = document.createElement("button")
         check.type = "button"
@@ -2029,11 +2040,23 @@ export const PhotoTimeline = {
         card.append(check)
       }
     }
+    node.style.position = "absolute"
+    if (look === "tile") {
+      const { x, y, w, h } = layout.lead()
+      const top = this.offsets[sectionIndex] + y
+      if (this.gliding) glide(node, x, top)
+      node.style.left = `${x}px`
+      node.style.right = ""
+      node.style.top = `${top}px`
+      node.style.width = `${w}px`
+      node.style.height = `${h}px`
+      return
+    }
     const top = this.offsets[sectionIndex]
     if (this.gliding) glide(node, 0, top)
-    node.style.position = "absolute"
     node.style.left = "0"
     node.style.right = "0"
+    node.style.width = ""
     node.style.top = `${top}px`
     node.style.height = `${this.headerOf(section)}px`
   },

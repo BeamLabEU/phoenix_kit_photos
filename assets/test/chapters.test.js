@@ -66,14 +66,14 @@ test("a chapter's name is its emoji and title", () => {
   assert.equal(chapterName({ title: "Moved" }), "Moved")
 })
 
-test("the banner: kicker, title, dates with the count, description, cover, pencil", () => {
+test("the chapter's tile: kicker, name, dates with the count, description, cover, pencil", () => {
   withDocument(() => {
     const node = element("div")
     const edits = []
     drawBanner(node, { chapter: trip }, { strings: { chapter: "Chapter", edit: "Edit chapter" }, onEdit: id => edits.push(id) })
-    assert.match(node.className, /pkt-banner-host pkt-chapter--rose/)
+    assert.match(node.className, /pkt-banner-host pkt-banner--tile pkt-chapter--rose/)
     assert.equal(find(node, "pkt-banner-kicker").textContent, "Chapter")
-    assert.equal(find(node, "pkt-banner-title").textContent, "Trip to France")
+    assert.equal(find(node, "pkt-banner-title").textContent, chapterName(trip))
     assert.equal(find(node, "pkt-banner-meta").textContent, "12–20 July 2026 · 248 photos")
     assert.equal(find(node, "pkt-banner-desc").textContent, "Paris, then the south")
     const cover = find(node, "pkt-banner-cover")
@@ -143,4 +143,15 @@ test("a section with a taller header lays its tiles out under it", () => {
   assert.equal(grid.rect(0).y, 132)
   assert.equal(grid.height, 132 + 2 * 200 + 4)
   assert.equal(buildLayout("grid", { count: 0, columns: 2, width: 404, cell: 200, gap: 4, header: 132 }).height, 132)
+})
+
+test("where the style has no place for a tile, the chapter is a line, and the look is in its key", () => {
+  withDocument(() => {
+    const node = element("div")
+    drawBanner(node, { chapter: trip }, { look: "line" })
+    assert.match(node.className, /pkt-banner--line/)
+    assert.equal(find(node, "pkt-banner-title").textContent, chapterName(trip))
+  })
+  const section = { chapter: trip }
+  assert.notEqual(bannerKey(section, true, "tile"), bannerKey(section, true, "line"))
 })

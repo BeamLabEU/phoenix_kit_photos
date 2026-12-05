@@ -512,7 +512,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
         library: library_uuid,
         total: index.total,
         sections: Enum.map(index.sections, &section_payload/1),
-        metrics: %{cell: 160, gap: socket.assigns.gap, header: 40, chapter: 132, sub: 92},
+        metrics: %{cell: 160, gap: socket.assigns.gap, header: 40},
         aspects: aspects
       })
     else

@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { STYLE_IDS, STYLES, buildLayout, dayGrid, decodeAspects, parseMonth } from "../js/layouts.js"
+import { LEAD_STYLES, STYLE_IDS, STYLES, buildLayout, dayGrid, decodeAspects, parseMonth } from "../js/layouts.js"
 import { squareSectionHeight } from "../js/geometry.js"
 import { pickSource } from "../js/tiles.js"
 
@@ -255,4 +255,39 @@ test("this month stops at the end of today's week", () => {
   assert.equal(late.length, 31)
   // Another month is whole.
   assert.equal(buildLayout("calendar", july({ today: { year: 2018, month: 8, day: 1 } })).calendar.cells.length, 31)
+})
+
+test("a chapter takes the first place of its days; its photos follow, numbered from 0", () => {
+  for (const style of LEAD_STYLES) {
+    const plain = buildLayout(style, options({ count: 12 }))
+    const led = buildLayout(style, options({ count: 12, lead: true }))
+    assert.equal(led.count, 12, style)
+    assert.ok(led.lead, style)
+    // The lead is where photo 0 would be, and every photo is one place on.
+    const lead = led.lead()
+    const first = plain.rect(0)
+    if (style === "grid" || style === "prints" || style === "film" || style === "honeycomb" || style === "details") {
+      assert.deepEqual(lead, first, style)
+      assert.deepEqual(led.rect(0), plain.rect(1), style)
+      assert.deepEqual(led.rect(10), plain.rect(11), style)
+    }
+    assert.ok(lead.w > 0 && lead.h > 0, style)
+    const { first: a, last: b } = led.range(0, led.height)
+    assert.equal(a, 0, style)
+    assert.equal(b, 11, style)
+    assert.ok(led.hit(lead.x + 1, lead.y + 1) >= 0, style)
+    // A photo's place and back: the anchor at photo 6's height is never a later photo.
+    assert.ok(led.anchor(led.header + led.contentY(6)).item <= 6, style)
+  }
+})
+
+test("a chapter with no photos yet still has its tile; the calendar and the feed take no lead", () => {
+  const empty = buildLayout("grid", options({ count: 0, lead: true }))
+  assert.equal(empty.count, 0)
+  assert.deepEqual(empty.range(0, 1000), { first: 0, last: -1 })
+  assert.equal(empty.hit(5, 5), -1)
+  assert.ok(empty.lead().w > 0)
+  assert.ok(empty.height > 40)
+  assert.equal(buildLayout("feed", options({ count: 3, lead: true })).lead, undefined)
+  assert.equal(buildLayout("calendar", options({ count: 3, lead: true, month: "2026-07", days: [{ id: "2026-07-01", count: 3 }] })).lead, undefined)
 })

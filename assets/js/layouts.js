@@ -552,12 +552,77 @@ function calendar(options) {
 const BUILDERS = { grid, rows, columns, mosaic, whole, feed, prints, film, honeycomb, details, calendar }
 
 /**
+ * The styles where a chapter is a tile among the photos, in the first place of its days. The
+ * calendar (days are dates) and the feed (a tile a screen tall) give it a line instead.
+ */
+export const LEAD_STYLES = new Set(["grid", "rows", "columns", "mosaic", "whole", "prints", "film", "honeycomb", "details"])
+
+/** The shape of a chapter's tile where the style reads shapes. */
+export const LEAD_ASPECT = 1
+
+/**
+ * A section whose first place is not a photo (a chapter's tile, `lead()`): the photos are numbered
+ * from 0 as everywhere else and sit one place on in the layout it wraps. A section with no photos
+ * still has its lead.
+ */
+class Led {
+  constructor(inner) {
+    this.inner = inner
+    this.count = Math.max(0, inner.count - 1)
+    this.height = inner.height
+    this.header = inner.header
+  }
+
+  /** Where the lead goes, as `rect` gives a tile. */
+  lead() {
+    return this.inner.rect(0)
+  }
+
+  rect(index) {
+    return this.inner.rect(index + 1)
+  }
+
+  range(top, bottom) {
+    const { first, last } = this.inner.range(top, bottom)
+    const from = Math.max(0, first - 1)
+    const to = Math.min(this.count - 1, last - 1)
+    return to < from ? { first: 0, last: -1 } : { first: from, last: to }
+  }
+
+  anchor(delta) {
+    const { item, fraction } = this.inner.anchor(delta)
+    return { item: Math.max(0, item - 1), fraction }
+  }
+
+  contentY(item, fraction = 0) {
+    return this.inner.contentY(item + 1, fraction)
+  }
+
+  edgeBelow(y) {
+    return this.inner.edgeBelow(y)
+  }
+
+  hit(x, y) {
+    if (this.count <= 0) return -1
+    return Math.max(0, this.inner.hit(x, y) - 1)
+  }
+}
+
+/**
  * The layout of one section. `aspectAt(i)` gives the aspect ratio of its file `i`, `width` is the
  * width to fill, `columns` and `cell` come from the zoom (`cell` is the height of a row in `rows`).
  * The calendar also takes `month` (the section's month), `span` (the days of it the section
  * covers, when a chapter cut it), `days` (its `days_list`), `weekStart`
  * (0 Sunday … 6 Saturday) and `today` (`{ year, month, day }`: this month stops at its week).
+ * `lead: true` keeps the first place for a chapter's tile in the styles of `LEAD_STYLES` (`Led`).
  */
 export function buildLayout(style, options) {
-  return (BUILDERS[style] || grid)(options)
+  const build = BUILDERS[style] || grid
+  if (!options.lead || !LEAD_STYLES.has(BUILDERS[style] ? style : "grid")) return build(options)
+  const aspectAt = options.aspectAt
+  return new Led(build({
+    ...options,
+    count: options.count + 1,
+    aspectAt: (i) => (i === 0 ? LEAD_ASPECT : aspectAt ? aspectAt(i - 1) : 1)
+  }))
 }

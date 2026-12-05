@@ -17,6 +17,11 @@ Needs PhoenixKit core with `Stacks.reorder/3` (core `main`, released in 3.11.0).
 
 ### Changed
 
+- **A chapter is a tile among its photos, not a banner across the page.** In the first place of
+  its days, the size of a photo: its cover with a bookmark ribbon in its colour, the name and the
+  dates over it, the pencil on hover; the photos flow on after it. The calendar and the feed,
+  which have no place for a tile, show it as a line as tall as a month's name. `layouts.js` keeps
+  the first place for it in any style (`buildLayout(…, lead: true)`, `LEAD_STYLES`).
 - **A fetch that ended well leaves the cards after ten seconds** (`Fetches.card_left_ms/1`); a
   failed or stopped one, or one where some files failed, stays for its *Try again*. The Fetches
   tab still lists them all.

@@ -1,5 +1,6 @@
-// Chapters in the timeline: the banner a section that opens a chapter wears over its days, and
-// the chips a month header wears inside a chapter or just after one. DOM only, no LiveView: the
+// Chapters in the timeline: the card of a section that opens a chapter (a tile in the first place
+// of its days, or a line where the style has no place for a tile), and the chips a month header
+// wears inside a chapter or just after one. DOM only, no LiveView: the
 // hook places the node and says what to do with a click.
 //
 // Everything a person typed goes in with textContent, and a colour is a class from a fixed list
@@ -27,21 +28,23 @@ function fill(template, values) {
 }
 
 /** What a banner shows, as one string: a change of any of it redraws the banner. */
-export function bannerKey(section, editable) {
+export function bannerKey(section, editable, look = "tile") {
   const c = section.chapter || {}
   return JSON.stringify([c.id, c.title, c.emoji, c.description, c.color, c.dates, c.count_text, c.cover,
-    c.parent?.title, c.parent?.emoji, editable])
+    c.parent?.title, c.parent?.emoji, editable, look])
 }
 
 /**
- * Fill `node` (the section's header) with the banner of `section.chapter`.
+ * Fill `node` with the card of `section.chapter`. `look` is `"tile"` (the size of a photo, among
+ * them: its cover with the name over it) or `"line"` (one line where a month's name would be).
  * `onEdit(id)` is called by the pencil and by a click on the card; null when the reader may not
  * change chapters (then there is neither).
  */
-export function drawBanner(node, section, { strings = {}, onEdit = null } = {}) {
+export function drawBanner(node, section, { strings = {}, onEdit = null, look = "tile" } = {}) {
   const chapter = section.chapter
   node.replaceChildren()
-  node.className = `pkt-header pkt-banner-host ${colorClass(chapter.color)}${chapter.sub ? " pkt-banner--sub" : ""}`
+  node.className = `pkt-header pkt-banner-host pkt-banner--${look === "line" ? "line" : "tile"} ` +
+    `${colorClass(chapter.color)}${chapter.sub ? " pkt-banner--sub" : ""}`
 
   const card = document.createElement("div")
   card.className = "pkt-banner"
@@ -84,7 +87,7 @@ export function drawBanner(node, section, { strings = {}, onEdit = null } = {}) 
     : strings.chapter || "Chapter"
   const title = document.createElement("div")
   title.className = "pkt-banner-title"
-  title.textContent = chapter.title
+  title.textContent = chapterName(chapter)
   const meta = document.createElement("div")
   meta.className = "pkt-banner-meta"
   meta.textContent = [chapter.dates, chapter.count_text].filter(Boolean).join(" · ")

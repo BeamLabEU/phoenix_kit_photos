@@ -1,10 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 - 2026-12-06
 
-Needs PhoenixKit core with `Stacks.reorder/3` (core `main`, released in 3.11.0).
+Needs PhoenixKit core 3.11 (`Stacks.reorder/3`): the requirement is now `~> 3.11`.
 
 ### Added
+
+- **A fetch can keep what it brings together as one stack.** The fetch dialog has *Keep them
+  together as a stack*, with an optional title, for a link with several files. It starts ticked
+  when the link is one post (every file has the same posting time: a tweet with five photos of
+  a letter) and unticked for an album or a profile (`Fetches.stack_suggested?/1`,
+  `stack_offered?/2`). When the files are in, `FetchJob` makes the stack in the post's order,
+  the first as its cover (`Fetches.stack/2`). Retry adds what it brings to the stack of the run
+  before. A file that was already in the library joins the stack unless it is already in a stack
+  the person made.
+- **A stack's tile shows its title over the picture**, in up to four lines on a tall tile, two or
+  one on a short one, and none on a tile too small for it. On a video tile it sits above the
+  duration and uses the tile's full width. Prints and film place it beside their own badges.
 
 - **Edit stack puts the stack's photos in order.** The dialog shows every page as a numbered
   picture; drag one to its place (a mouse at once, a finger after holding it a moment, so a swipe

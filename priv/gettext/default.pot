@@ -11,67 +11,67 @@
 msgid ""
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:867
+#: lib/phoenix_kit_photos/timeline.ex:934
 #, elixir-autogen, elixir-format
 msgid "April"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:871
+#: lib/phoenix_kit_photos/timeline.ex:938
 #, elixir-autogen, elixir-format
 msgid "August"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:875
+#: lib/phoenix_kit_photos/timeline.ex:942
 #, elixir-autogen, elixir-format
 msgid "December"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:865
+#: lib/phoenix_kit_photos/timeline.ex:932
 #, elixir-autogen, elixir-format
 msgid "February"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:864
+#: lib/phoenix_kit_photos/timeline.ex:931
 #, elixir-autogen, elixir-format
 msgid "January"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:870
+#: lib/phoenix_kit_photos/timeline.ex:937
 #, elixir-autogen, elixir-format
 msgid "July"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:869
+#: lib/phoenix_kit_photos/timeline.ex:936
 #, elixir-autogen, elixir-format
 msgid "June"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:866
+#: lib/phoenix_kit_photos/timeline.ex:933
 #, elixir-autogen, elixir-format
 msgid "March"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:868
+#: lib/phoenix_kit_photos/timeline.ex:935
 #, elixir-autogen, elixir-format
 msgid "May"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:874
+#: lib/phoenix_kit_photos/timeline.ex:941
 #, elixir-autogen, elixir-format
 msgid "November"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:873
+#: lib/phoenix_kit_photos/timeline.ex:940
 #, elixir-autogen, elixir-format
 msgid "October"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:872
+#: lib/phoenix_kit_photos/timeline.ex:939
 #, elixir-autogen, elixir-format
 msgid "September"
 msgstr ""
 
-#: lib/phoenix_kit_photos/timeline.ex:876
+#: lib/phoenix_kit_photos/timeline.ex:943
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr ""
@@ -117,9 +117,9 @@ msgstr ""
 #: lib/phoenix_kit_photos/components/info_panel.ex:447
 #: lib/phoenix_kit_photos/components/info_panel.ex:601
 #: lib/phoenix_kit_photos/components/info_panel.ex:770
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1953
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1974
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:983
-#: lib/phoenix_kit_photos/components/stack_edit.ex:259
+#: lib/phoenix_kit_photos/components/stack_edit.ex:343
 #: lib/phoenix_kit_photos/components/stack_pick.ex:191
 #, elixir-autogen, elixir-format
 msgid "Cancel"
@@ -136,11 +136,11 @@ msgid "Clear"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:280
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:464
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:521
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1953
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1977
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2105
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:505
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:562
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1974
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1998
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2126
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:814
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:836
 #, elixir-autogen, elixir-format
@@ -277,36 +277,36 @@ msgstr ""
 msgid "%{count} already in this library"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2053
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2059
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2074
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2080
 #: lib/phoenix_kit_photos/components/stack_pick.ex:194
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1997
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2018
 #, elixir-autogen, elixir-format
 msgid "Add 1 item to a library"
 msgid_plural "Add %{count} items to a library"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1779
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1800
 #, elixir-autogen, elixir-format
 msgid "Add tags (separate with commas)"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1698
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1719
 #, elixir-autogen, elixir-format
 msgid "Add to library"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1646
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1667
 #, elixir-autogen, elixir-format
 msgid "All photos"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1645
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1666
 #, elixir-autogen, elixir-format
 msgid "All videos"
 msgstr ""
@@ -316,12 +316,12 @@ msgstr ""
 msgid "Cancel all"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1445
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1466
 #, elixir-autogen, elixir-format
 msgid "Change how photos are shown"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1446
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1467
 #, elixir-autogen, elixir-format
 msgid "Change how photos are shown (V)"
 msgstr ""
@@ -331,12 +331,12 @@ msgstr ""
 msgid "Changes are saved automatically."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1626
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1647
 #, elixir-autogen, elixir-format
 msgid "Clear selection"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1627
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1648
 #, elixir-autogen, elixir-format
 msgid "Clear selection (Esc)"
 msgstr ""
@@ -346,24 +346,24 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1959
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1980
 #, elixir-autogen, elixir-format
 msgid "Copied"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1250
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1271
 #, elixir-autogen, elixir-format
 msgid "Copied 1 item"
 msgid_plural "Copied %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1962
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1983
 #, elixir-autogen, elixir-format
 msgid "Copy"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1697
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1718
 #, elixir-autogen, elixir-format
 msgid "Copy links"
 msgstr ""
@@ -375,12 +375,12 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1696
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1717
 #, elixir-autogen, elixir-format
 msgid "Download"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1647
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1668
 #, elixir-autogen, elixir-format
 msgid "Everything"
 msgstr ""
@@ -405,12 +405,12 @@ msgstr ""
 msgid "Honeycomb"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1762
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1783
 #, elixir-autogen, elixir-format
 msgid "Library"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2020
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2041
 #, elixir-autogen, elixir-format
 msgid "Link to 1 photo"
 msgid_plural "Links to %{count} photos"
@@ -422,46 +422,46 @@ msgstr[1] ""
 msgid "Mosaic"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1699
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2054
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1720
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2075
 #, elixir-autogen, elixir-format
 msgid "Move"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2000
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2021
 #, elixir-autogen, elixir-format
 msgid "Move 1 item to a library"
 msgid_plural "Move %{count} items to a library"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1994
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2015
 #, elixir-autogen, elixir-format
 msgid "Move 1 item to the trash?"
 msgid_plural "Move %{count} items to the trash?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2052
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2073
 #, elixir-autogen, elixir-format
 msgid "Move to trash"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1253
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1274
 #, elixir-autogen, elixir-format
 msgid "Moved 1 item"
 msgid_plural "Moved %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1244
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1265
 #, elixir-autogen, elixir-format
 msgid "Moved 1 item to the trash"
 msgid_plural "Moved %{count} items to the trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2024
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2045
 #, elixir-autogen, elixir-format
 msgid "Only people who may see the library can open them."
 msgstr ""
@@ -471,12 +471,12 @@ msgstr ""
 msgid "Prints"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1790
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1811
 #, elixir-autogen, elixir-format
 msgid "Remove tags"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1247
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1268
 #, elixir-autogen, elixir-format
 msgid "Restored 1 item"
 msgid_plural "Restored %{count} items"
@@ -488,52 +488,52 @@ msgstr[1] ""
 msgid "Rows"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2055
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2076
 #, elixir-autogen, elixir-format
 msgid "Save tags"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1431
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1640
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1452
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1661
 #, elixir-autogen, elixir-format
 msgid "Select"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1428
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1449
 #, elixir-autogen, elixir-format
 msgid "Select photos"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1339
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1360
 #, elixir-autogen, elixir-format
 msgid "Select this month"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2002
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2023
 #, elixir-autogen, elixir-format
 msgid "Tag 1 item"
 msgid_plural "Tag %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1256
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1277
 #, elixir-autogen, elixir-format
 msgid "Tagged 1 item"
 msgid_plural "Tagged %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1700
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1721
 #, elixir-autogen, elixir-format
 msgid "Tags"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2023
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2044
 #, elixir-autogen, elixir-format
 msgid "The originals go to the trash of this library."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1644
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1665
 #, elixir-autogen, elixir-format
 msgid "This day"
 msgstr ""
@@ -543,12 +543,12 @@ msgstr ""
 msgid "This library is shared with signed-in users. Every active account on this site can see what you add."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1643
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1664
 #, elixir-autogen, elixir-format
 msgid "This moment"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1703
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1724
 #, elixir-autogen, elixir-format
 msgid "Trash"
 msgstr ""
@@ -558,7 +558,7 @@ msgstr ""
 msgid "Uncropped"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2100
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2121
 #, elixir-autogen, elixir-format
 msgid "Undo"
 msgstr ""
@@ -569,12 +569,12 @@ msgstr ""
 msgid "Uploads at once"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2022
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2043
 #, elixir-autogen, elixir-format
 msgid "You can bring them back from the trash."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1774
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1795
 #, elixir-autogen, elixir-format
 msgid "You have no other library to add these to."
 msgstr ""
@@ -625,7 +625,7 @@ msgstr ""
 msgid "not yours to change"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1633
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1654
 #, elixir-autogen, elixir-format
 msgid "selected"
 msgstr ""
@@ -635,7 +635,7 @@ msgstr ""
 msgid "that library keeps its files elsewhere"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1635
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1656
 #, elixir-autogen, elixir-format
 msgid "the most at once"
 msgstr ""
@@ -707,49 +707,49 @@ msgid_plural "and %{count} more on their way"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1353
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1374
 #, elixir-autogen, elixir-format
 msgid "%{page} of %{count}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex:207
+#: lib/phoenix_kit_photos/components/stack_edit.ex:291
 #, elixir-autogen, elixir-format
 msgid "All its photos move to this date together, keeping their order and the time between them."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:577
 #: lib/phoenix_kit_photos/components/info_panel.ex:619
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:652
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1701
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1809
-#: lib/phoenix_kit_photos/components/stack_edit.ex:188
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:693
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1722
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1830
+#: lib/phoenix_kit_photos/components/stack_edit.ex:272
 #, elixir-autogen, elixir-format
 msgid "Date"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:427
 #: lib/phoenix_kit_photos/components/info_panel.ex:528
-#: lib/phoenix_kit_photos/components/stack_edit.ex:178
+#: lib/phoenix_kit_photos/components/stack_edit.ex:214
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2039
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2060
 #, elixir-autogen, elixir-format
 msgid "Each photo goes back to its own place in the timeline."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1355
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1376
 #, elixir-autogen, elixir-format
 msgid "Edit stack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex:232
+#: lib/phoenix_kit_photos/components/stack_edit.ex:316
 #, elixir-autogen, elixir-format
 msgid "Make this the cover"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1357
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1378
 #, elixir-autogen, elixir-format
 msgid "Page %{page}"
 msgstr ""
@@ -758,96 +758,96 @@ msgstr ""
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:498
 #: lib/phoenix_kit_photos/components/info_panel.ex:445
 #: lib/phoenix_kit_photos/components/info_panel.ex:599
-#: lib/phoenix_kit_photos/components/stack_edit.ex:261
+#: lib/phoenix_kit_photos/components/stack_edit.ex:345
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1354
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1375
 #, elixir-autogen, elixir-format
 msgid "Skip"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1704
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2058
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1725
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2079
 #, elixir-autogen, elixir-format
 msgid "Stack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2011
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2032
 #, elixir-autogen, elixir-format
 msgid "Stack 1 photo"
 msgid_plural "Stack %{count} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1340
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1361
 #, elixir-autogen, elixir-format
 msgid "Stack of %{count} photos"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex:163
+#: lib/phoenix_kit_photos/components/stack_edit.ex:199
 #, elixir-autogen, elixir-format
 msgid "Stack of 1 photo"
 msgid_plural "Stack of %{count} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1265
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1286
 #, elixir-autogen, elixir-format
 msgid "Stacked 1 photo"
 msgid_plural "Stacked %{count} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex:240
+#: lib/phoenix_kit_photos/components/stack_edit.ex:324
 #, elixir-autogen, elixir-format
 msgid "Take this photo out"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:216
-#: lib/phoenix_kit_photos/components/stack_edit.ex:134
+#: lib/phoenix_kit_photos/components/stack_edit.ex:170
 #: lib/phoenix_kit_photos/components/stack_pick.ex:96
 #: lib/phoenix_kit_photos/details.ex:548
 #, elixir-autogen, elixir-format
 msgid "That could not be done."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:432
-#: lib/phoenix_kit_photos/components/stack_edit.ex:129
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:473
+#: lib/phoenix_kit_photos/components/stack_edit.ex:161
 #: lib/phoenix_kit_photos/details.ex:535
 #, elixir-autogen, elixir-format
 msgid "That date is before 1826 or in the future."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:431
-#: lib/phoenix_kit_photos/components/stack_edit.ex:130
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:472
+#: lib/phoenix_kit_photos/components/stack_edit.ex:162
 #: lib/phoenix_kit_photos/details.ex:536
 #, elixir-autogen, elixir-format
 msgid "That is not a date."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:212
-#: lib/phoenix_kit_photos/components/stack_edit.ex:133
+#: lib/phoenix_kit_photos/components/stack_edit.ex:169
 #: lib/phoenix_kit_photos/details.ex:545
 #: lib/phoenix_kit_photos/details.ex:547
 #, elixir-autogen, elixir-format
 msgid "The title or the description is too long."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2028
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2049
 #, elixir-autogen, elixir-format
 msgid "They become one tile in the timeline, in order of when they were taken. Stacks among them are joined."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex:132
+#: lib/phoenix_kit_photos/components/stack_edit.ex:164
 #, elixir-autogen, elixir-format
 msgid "This stack is no longer there."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:584
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1816
-#: lib/phoenix_kit_photos/components/stack_edit.ex:203
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1837
+#: lib/phoenix_kit_photos/components/stack_edit.ex:287
 #, elixir-autogen, elixir-format
 msgid "Time"
 msgstr ""
@@ -855,31 +855,31 @@ msgstr ""
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:320
 #: lib/phoenix_kit_photos/components/info_panel.ex:517
 #: lib/phoenix_kit_photos/components/info_panel.ex:518
-#: lib/phoenix_kit_photos/components/stack_edit.ex:167
+#: lib/phoenix_kit_photos/components/stack_edit.ex:203
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1914
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1935
 #, elixir-autogen, elixir-format
 msgid "Title (optional)"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1705
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2060
-#: lib/phoenix_kit_photos/components/stack_edit.ex:248
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1726
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2081
+#: lib/phoenix_kit_photos/components/stack_edit.ex:332
 #, elixir-autogen, elixir-format
 msgid "Unstack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2017
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2038
 #, elixir-autogen, elixir-format
 msgid "Unstack 1 photo"
 msgid_plural "Unstack %{count} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1271
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1292
 #, elixir-autogen, elixir-format
 msgid "Unstacked 1 photo"
 msgid_plural "Unstacked %{count} photos"
@@ -887,12 +887,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:610
-#: lib/phoenix_kit_photos/components/stack_edit.ex:218
+#: lib/phoenix_kit_photos/components/stack_edit.ex:302
 #, elixir-autogen, elixir-format
 msgid "Use the photos' own dates"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex:131
+#: lib/phoenix_kit_photos/components/stack_edit.ex:163
 #, elixir-autogen, elixir-format
 msgid "You may not change this stack."
 msgstr ""
@@ -917,7 +917,8 @@ msgstr ""
 msgid "too many photos for one stack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1328
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1045
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1349
 #: lib/phoenix_kit_photos/components/stack_pick.ex:144
 #, elixir-autogen, elixir-format
 msgid "1 photo"
@@ -925,7 +926,7 @@ msgid_plural "%{count} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2014
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2035
 #, elixir-autogen, elixir-format
 msgid "Add 1 item to a stack"
 msgid_plural "Add %{count} items to a stack"
@@ -937,17 +938,17 @@ msgstr[1] ""
 msgid "Add to a stack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1670
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1691
 #, elixir-autogen, elixir-format
 msgid "Add to a stack…"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1356
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1377
 #, elixir-autogen, elixir-format
 msgid "Add to stack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1268
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1289
 #, elixir-autogen, elixir-format
 msgid "Added 1 item to the stack"
 msgid_plural "Added %{count} items to the stack"
@@ -960,7 +961,7 @@ msgstr[1] ""
 msgid "Find a stack by its title"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1665
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1686
 #, elixir-autogen, elixir-format
 msgid "New stack"
 msgstr ""
@@ -990,7 +991,7 @@ msgstr ""
 msgid "There are no stacks here yet. Choose two or more photos and make one with New stack."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2034
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2055
 #, elixir-autogen, elixir-format
 msgid "They go in among its photos by when they were taken; its cover stays. A stack among them is joined."
 msgstr ""
@@ -1100,7 +1101,7 @@ msgid_plural "%{count} files saved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:564
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:605
 #, elixir-autogen, elixir-format
 msgid "%{count} item"
 msgid_plural "%{count} items"
@@ -1126,7 +1127,7 @@ msgstr[1] ""
 msgid "%{item} of %{items}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:579
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:620
 #, elixir-autogen, elixir-format
 msgid "%{picked} of %{count} chosen"
 msgstr ""
@@ -1146,7 +1147,7 @@ msgstr ""
 msgid "%{time} left"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:566
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:607
 #, elixir-autogen, elixir-format
 msgid "(the first %{count}; fetch again later for more)"
 msgstr ""
@@ -1156,27 +1157,27 @@ msgstr ""
 msgid "A live stream cannot be fetched."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:638
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:679
 #, elixir-autogen, elixir-format
 msgid "About %{size}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:581
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:622
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:632
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:673
 #, elixir-autogen, elixir-format
 msgid "Best available, %{height}p"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:424
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:465
 #, elixir-autogen, elixir-format
 msgid "Choose at least one item to fetch."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:418
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:459
 #: lib/phoenix_kit_photos/fetches/errors.ex:129
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address first: open the link you were sent."
@@ -1188,25 +1189,25 @@ msgid "Downloading"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:183
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:425
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:466
 #, elixir-autogen, elixir-format
 msgid "Everything from this link is already here."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:746
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:787
 #: lib/phoenix_kit_photos/components/photo_uploader.ex:918
 #, elixir-autogen, elixir-format
 msgid "Fetch"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:744
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:785
 #, elixir-autogen, elixir-format
 msgid "Fetch %{count} item"
 msgid_plural "Fetch %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:516
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:557
 #, elixir-autogen, elixir-format
 msgid "Fetch from a link"
 msgstr ""
@@ -1245,12 +1246,12 @@ msgstr ""
 msgid "Fetching from %{site} did not work: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:421
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:462
 #, elixir-autogen, elixir-format
 msgid "Fetching from a link is not available right now."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:454
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:495
 #, elixir-autogen, elixir-format
 msgid "Fetching from links"
 msgstr ""
@@ -1261,7 +1262,7 @@ msgid "Fetching from links is not available on this site right now."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:323
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:708
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:749
 #, elixir-autogen, elixir-format
 msgid "Forget"
 msgstr ""
@@ -1287,7 +1288,7 @@ msgstr ""
 msgid "From a link"
 msgstr ""
 
-#: lib/phoenix_kit_photos/fetches.ex:80
+#: lib/phoenix_kit_photos/fetches.ex:99
 #, elixir-autogen, elixir-format
 msgid "I own this, or its owner (or the law) allows me to keep a copy. I am responsible for what I save."
 msgstr ""
@@ -1307,7 +1308,7 @@ msgstr ""
 msgid "Looking at the link…"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:529
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:570
 #, elixir-autogen, elixir-format
 msgid "Looking at what is at %{site}…"
 msgstr ""
@@ -1317,7 +1318,7 @@ msgstr ""
 msgid "No photos or videos were found at this link."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:582
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:623
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr ""
@@ -1352,12 +1353,12 @@ msgstr ""
 msgid "Paste a link to a photo, an album or a video into one of your libraries, and it is fetched on the server: you can close the page meanwhile."
 msgstr ""
 
-#: lib/phoenix_kit_photos/fetches.ex:738
+#: lib/phoenix_kit_photos/fetches.ex:784
 #, elixir-autogen, elixir-format
 msgid "Posted:"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:621
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:662
 #, elixir-autogen, elixir-format
 msgid "Quality"
 msgstr ""
@@ -1394,7 +1395,7 @@ msgid "Site"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:299
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:541
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:582
 #, elixir-autogen, elixir-format
 msgid "Site logins"
 msgstr ""
@@ -1404,7 +1405,7 @@ msgstr ""
 msgid "Some sites, like Instagram and X, show posts only to someone logged in. To fetch from them, give Fotki your own login for that site, as your browser's cookies."
 msgstr ""
 
-#: lib/phoenix_kit_photos/fetches.ex:744
+#: lib/phoenix_kit_photos/fetches.ex:790
 #, elixir-autogen, elixir-format
 msgid "Source:"
 msgstr ""
@@ -1429,7 +1430,7 @@ msgstr ""
 msgid "Stopped."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:415
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:456
 #, elixir-autogen, elixir-format
 msgid "That is not a link to fetch from. Paste one link that starts with https://"
 msgstr ""
@@ -1484,12 +1485,12 @@ msgstr ""
 msgid "This is not a cookies.txt export. Export the cookies in the Netscape (cookies.txt) format and paste all of it."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:688
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:729
 #, elixir-autogen, elixir-format
 msgid "This library is shared. Everyone who can see it will see what you fetch, with where it came from."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:426
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:467
 #, elixir-autogen, elixir-format
 msgid "This link is not ready to fetch any more."
 msgstr ""
@@ -1509,18 +1510,18 @@ msgstr ""
 msgid "This video is longer than fetching allows."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:423
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:464
 #, elixir-autogen, elixir-format
 msgid "Tick the box to confirm you may keep a copy."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_cards.ex:110
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:718
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:759
 #, elixir-autogen, elixir-format
 msgid "Try again"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:625
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:666
 #, elixir-autogen, elixir-format
 msgid "Up to %{height}p"
 msgstr ""
@@ -1552,12 +1553,12 @@ msgstr ""
 msgid "Write the site below and paste everything the export holds. Only that site's cookies are kept, encrypted."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:573
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:614
 #, elixir-autogen, elixir-format
 msgid "You fetched this link into this library before (%{date}). What is already here is not added twice."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:420
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:461
 #: lib/phoenix_kit_photos/fetches/errors.ex:126
 #, elixir-autogen, elixir-format
 msgid "You may not add to this library."
@@ -1568,8 +1569,8 @@ msgstr ""
 msgid "added %{date}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:557
-#: lib/phoenix_kit_photos/fetches.ex:731
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:598
+#: lib/phoenix_kit_photos/fetches.ex:777
 #, elixir-autogen, elixir-format
 msgid "by %{author}"
 msgstr ""
@@ -1635,12 +1636,12 @@ msgid "Anyone signed in who can see the photos"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:630
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2056
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2077
 #, elixir-autogen, elixir-format
 msgid "Change the date"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2005
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2026
 #, elixir-autogen, elixir-format
 msgid "Change the date of 1 item"
 msgid_plural "Change the date of %{count} items"
@@ -1653,14 +1654,14 @@ msgstr[1] ""
 msgid "Change the place"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1259
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1280
 #, elixir-autogen, elixir-format
 msgid "Changed the date of 1 item"
 msgid_plural "Changed the date of %{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1262
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1283
 #, elixir-autogen, elixir-format
 msgid "Changed the place of 1 item"
 msgid_plural "Changed the place of %{count} items"
@@ -1678,7 +1679,7 @@ msgid "Close (I)"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:354
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1365
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1386
 #, elixir-autogen, elixir-format
 msgid "Close the info panel"
 msgstr ""
@@ -1740,17 +1741,17 @@ msgid "Hide other languages"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:349
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1364
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1385
 #, elixir-autogen, elixir-format
 msgid "Info"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1828
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1849
 #, elixir-autogen, elixir-format
 msgid "Instead, give them back their own dates"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1909
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1930
 #, elixir-autogen, elixir-format
 msgid "Instead, remove their place"
 msgstr ""
@@ -1791,7 +1792,7 @@ msgstr ""
 msgid "No comments are shown on this library's photos."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1897
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1918
 #, elixir-autogen, elixir-format
 msgid "No place chosen yet"
 msgstr ""
@@ -1851,7 +1852,7 @@ msgstr ""
 msgid "Phones record the exact spot in every photo. Downloaded originals can still carry it."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1702
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1723
 #, elixir-autogen, elixir-format
 msgid "Place"
 msgstr ""
@@ -1871,7 +1872,7 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2057
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2078
 #, elixir-autogen, elixir-format
 msgid "Save the place"
 msgstr ""
@@ -1889,24 +1890,24 @@ msgid "Saved"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:700
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1852
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1873
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:695
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1844
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1865
 #, elixir-autogen, elixir-format
 msgid "Search for a place"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/info_panel.ex:694
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1843
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1864
 #, elixir-autogen, elixir-format
 msgid "Search for a place or an address"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2048
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2069
 #, elixir-autogen, elixir-format
 msgid "Search for the place, or click the map. They all get the same place."
 msgstr ""
@@ -1934,7 +1935,7 @@ msgid_plural "The date of a stack of %{count} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2043
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2064
 #, elixir-autogen, elixir-format
 msgid "The earliest gets this date and the others move with it, keeping their order and the time between them. A stack moves whole."
 msgstr ""
@@ -1959,7 +1960,7 @@ msgstr ""
 msgid "The owner and members see where each photo was taken. Nobody else does."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1896
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1917
 #, elixir-autogen, elixir-format
 msgid "The pin on the map"
 msgstr ""
@@ -2044,7 +2045,7 @@ msgstr ""
 msgid "Where it was taken"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:2008
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:2029
 #, elixir-autogen, elixir-format
 msgid "Where was 1 item taken?"
 msgid_plural "Where were %{count} items taken?"
@@ -2256,8 +2257,8 @@ msgstr ""
 msgid "Amber"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1346
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1706
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1367
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1727
 #, elixir-autogen, elixir-format
 msgid "Chapter"
 msgstr ""
@@ -2285,7 +2286,7 @@ msgid "Delete this chapter? The photos stay."
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:280
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1345
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1366
 #, elixir-autogen, elixir-format
 msgid "Edit chapter"
 msgstr ""
@@ -2362,7 +2363,7 @@ msgstr ""
 msgid "Part of"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1347
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1368
 #, elixir-autogen, elixir-format
 msgid "Part of %{chapter}"
 msgstr ""
@@ -2433,7 +2434,7 @@ msgstr ""
 msgid "You may not change the chapters of this library."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1348
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1369
 #, elixir-autogen, elixir-format
 msgid "after %{chapter}"
 msgstr ""
@@ -2448,12 +2449,12 @@ msgstr ""
 msgid "since %{date}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:648
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:689
 #, elixir-autogen, elixir-format
 msgid "Otherwise each file keeps its own date, or the date it was posted."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:645
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:686
 #, elixir-autogen, elixir-format
 msgid "Set the date myself"
 msgstr ""
@@ -2465,12 +2466,12 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:660
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:701
 #, elixir-autogen, elixir-format
 msgid "The earliest file gets this date; the others move with it and keep their order."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:656
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:697
 #, elixir-autogen, elixir-format
 msgid "Time (optional)"
 msgstr ""
@@ -2490,61 +2491,61 @@ msgstr ""
 msgid "Left empty, readers in this language see the main language's text."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1327
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1348
 #, elixir-autogen, elixir-format
 msgid "%{count} photos"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1331
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1352
 #, elixir-autogen, elixir-format
 msgid "Back to the month"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1333
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1416
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1417
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1354
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1437
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1438
 #, elixir-autogen, elixir-format
 msgid "Copy link to here"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1332
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1353
 #, elixir-autogen, elixir-format
 msgid "Link copied"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1330
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1351
 #, elixir-autogen, elixir-format
 msgid "Next day with photos"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1329
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1350
 #, elixir-autogen, elixir-format
 msgid "Previous day with photos"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1392
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1396
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1413
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1417
 #, elixir-autogen, elixir-format
 msgid "Timeline"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1385
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1406
 #, elixir-autogen, elixir-format
 msgid "Views"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1335
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1356
 #, elixir-autogen, elixir-format
 msgid "Copy link to this month"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex:1334
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1355
 #, elixir-autogen, elixir-format
 msgid "More for %{month}"
 msgstr ""
 
 #: lib/phoenix_kit_photos/components/fetch_list.ex:190
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:429
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:470
 #, elixir-autogen, elixir-format
 msgid "The last run is still stopping. Try again in a moment."
 msgstr ""
@@ -2604,39 +2605,39 @@ msgstr ""
 msgid "This library is no longer here."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:676
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:717
 #, elixir-autogen, elixir-format
 msgid "Keep them together as a stack"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:679
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:720
 #, elixir-autogen, elixir-format
 msgid "One tile in the library, with its pages in this order: for a document posted as several photos, or a series."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/link_fetcher.ex:682
+#: lib/phoenix_kit_photos/components/link_fetcher.ex:723
 #, elixir-autogen, elixir-format
 msgid "Stack title (optional)"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/photo_timeline.ex
+#: lib/phoenix_kit_photos/components/photo_timeline.ex:1046
 #, elixir-autogen, elixir-format
 msgid "1 video"
 msgid_plural "%{count} videos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex
+#: lib/phoenix_kit_photos/components/stack_edit.ex:224
 #, elixir-autogen, elixir-format
 msgid "Order"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex
+#: lib/phoenix_kit_photos/components/stack_edit.ex:265
 #, elixir-autogen, elixir-format
 msgid "Drag the photos into order; the first is the cover. On a phone, hold one a moment, then drag. With the keys: arrows move the chosen photo."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/stack_edit.ex
+#: lib/phoenix_kit_photos/components/stack_edit.ex:167
 #, elixir-autogen, elixir-format
 msgid "The stack changed while you were arranging it. Open it again and try once more."
 msgstr ""

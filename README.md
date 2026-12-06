@@ -53,7 +53,7 @@ rename and the broader scope.
 ```elixir
 def deps do
   [
-    {:phoenix_kit, "~> 3.7"},
+    {:phoenix_kit, "~> 3.11"},
     {:phoenix_kit_photos, "~> 0.5"}
   ]
 end

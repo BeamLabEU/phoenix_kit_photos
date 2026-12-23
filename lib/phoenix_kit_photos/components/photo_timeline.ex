@@ -1342,9 +1342,9 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
       data-photo-path={@photo_path}
       data-library-path={@library_path}
       data-view-path={@view_path}
-      data-place={Jason.encode!(@place)}
+      data-place={JSON.encode!(@place)}
       data-place-strings={
-        Jason.encode!(%{
+        JSON.encode!(%{
           day: gettext("%{count} photos", count: "%{count}"),
           one: gettext("1 photo"),
           prev: gettext("Previous day with photos"),
@@ -1362,7 +1362,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
       data-stack-edit={to_string(:stack in menu_actions(%{assigns: assigns}))}
       data-chapter-edit={to_string(:chapter in menu_actions(%{assigns: assigns}))}
       data-chapter-strings={
-        Jason.encode!(%{
+        JSON.encode!(%{
           edit: gettext("Edit chapter"),
           chapter: gettext("Chapter"),
           sub: gettext("Part of %{chapter}", chapter: "%{chapter}"),
@@ -1370,7 +1370,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
         })
       }
       data-stack-strings={
-        Jason.encode!(%{
+        JSON.encode!(%{
           of: gettext("%{page} of %{count}", page: "%{page}", count: "%{count}"),
           skip: gettext("Skip"),
           edit: gettext("Edit stack"),
@@ -1381,7 +1381,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
       data-selection-limit={Bulk.limit()}
       data-info-panel={"#{@id}-info"}
       data-info-strings={
-        Jason.encode!(%{
+        JSON.encode!(%{
           info: gettext("Info"),
           close: gettext("Close the info panel")
         })

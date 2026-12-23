@@ -105,7 +105,7 @@ defmodule PhoenixKitPhotos.FetchesTest do
 
   defp calls(ctx) do
     case File.read(ctx.log) do
-      {:ok, text} -> text |> String.split("\n", trim: true) |> Enum.map(&Jason.decode!/1)
+      {:ok, text} -> text |> String.split("\n", trim: true) |> Enum.map(&JSON.decode!/1)
       _ -> []
     end
   end

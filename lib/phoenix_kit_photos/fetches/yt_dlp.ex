@@ -274,7 +274,7 @@ defmodule PhoenixKitPhotos.Fetches.YtDlp do
   end
 
   def parse_line("PKF_DL " <> json) do
-    case Jason.decode(json) do
+    case JSON.decode(json) do
       {:ok, %{} = p} ->
         {:progress,
          %{
@@ -298,7 +298,7 @@ defmodule PhoenixKitPhotos.Fetches.YtDlp do
   end
 
   def parse_line("PKF_FILE " <> json) do
-    case Jason.decode(json) do
+    case JSON.decode(json) do
       {:ok, %{"filepath" => path} = meta} when is_binary(path) -> {:file, path, meta}
       _ -> :other
     end

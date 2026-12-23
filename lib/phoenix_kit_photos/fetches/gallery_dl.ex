@@ -103,7 +103,7 @@ defmodule PhoenixKitPhotos.Fetches.GalleryDl do
         []
 
       names ->
-        ["--filter", "filename in {" <> Enum.map_join(names, ", ", &Jason.encode!/1) <> "}"]
+        ["--filter", "filename in {" <> Enum.map_join(names, ", ", &JSON.encode!/1) <> "}"]
     end
   end
 
@@ -140,7 +140,7 @@ defmodule PhoenixKitPhotos.Fetches.GalleryDl do
   """
   @spec reported_error(String.t() | list() | nil) :: String.t() | nil
   def reported_error(stdout) when is_binary(stdout) do
-    case Jason.decode(stdout) do
+    case JSON.decode(stdout) do
       {:ok, messages} -> reported_error(messages)
       _ -> nil
     end
@@ -214,7 +214,7 @@ defmodule PhoenixKitPhotos.Fetches.GalleryDl do
   def parse_line("PKF_ITEM " <> category), do: {:item, String.trim(category)}
 
   def parse_line("PKF_FILE " <> json) do
-    case Jason.decode(json) do
+    case JSON.decode(json) do
       {:ok, path} when is_binary(path) -> {:file, path}
       _ -> :other
     end
@@ -226,7 +226,7 @@ defmodule PhoenixKitPhotos.Fetches.GalleryDl do
   @spec sidecar(Path.t()) :: map()
   def sidecar(path) do
     with {:ok, json} <- File.read(path <> ".json"),
-         {:ok, %{} = meta} <- Jason.decode(json) do
+         {:ok, %{} = meta} <- JSON.decode(json) do
       meta
     else
       _ -> %{}

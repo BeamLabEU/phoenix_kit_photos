@@ -156,7 +156,7 @@ defmodule PhoenixKitPhotos.Fetches.ProbeJob do
   end
 
   defp read(:gallery_dl, status, stdout, stderr, opts) do
-    with {:ok, messages} when is_list(messages) <- Jason.decode(stdout),
+    with {:ok, messages} when is_list(messages) <- JSON.decode(stdout),
          %{} = info <- GalleryDl.probe_info(messages, opts[:max_items]) do
       {:ok, info}
     else
@@ -185,7 +185,7 @@ defmodule PhoenixKitPhotos.Fetches.ProbeJob do
   end
 
   defp read(:yt_dlp, _status, stdout, stderr, opts) do
-    case Jason.decode(stdout) do
+    case JSON.decode(stdout) do
       {:ok, %{} = doc} ->
         {:ok, YtDlp.probe_info(doc, opts[:max_items])}
 

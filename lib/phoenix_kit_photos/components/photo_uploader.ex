@@ -748,14 +748,14 @@ defmodule PhoenixKitPhotos.Components.PhotoUploader do
       phx-hook="PhotoUploader"
       phx-target={@myself}
       data-upload-name={@uploads.photos.name}
-      data-accept={Jason.encode!(PhoenixKitPhotos.Uploads.accept())}
+      data-accept={JSON.encode!(PhoenixKitPhotos.Uploads.accept())}
       data-batch={PhoenixKitPhotos.Uploads.max_entries()}
       data-concurrency={PhoenixKitPhotos.Uploads.max_concurrent_uploads()}
       data-concurrency-max={PhoenixKitPhotos.Uploads.max_concurrency_choice()}
       data-auto={to_string(@upload_auto)}
-      data-previews={Jason.encode!(for e <- @entries, do: [e.ref, e.client_name, e.client_size])}
-      data-preparing={Jason.encode!(for item <- @preparing, do: [item.ref, item.uuid])}
-      data-refs={Jason.encode!(Enum.map(@entries, & &1.ref) ++ Enum.map(@saving ++ @preparing, & &1.ref))}
+      data-previews={JSON.encode!(for e <- @entries, do: [e.ref, e.client_name, e.client_size])}
+      data-preparing={JSON.encode!(for item <- @preparing, do: [item.ref, item.uuid])}
+      data-refs={JSON.encode!(Enum.map(@entries, & &1.ref) ++ Enum.map(@saving ++ @preparing, & &1.ref))}
       data-link-fetcher={to_string(@fetching?)}
     >
       <%!-- Shown while files are dragged over the page; it never takes a click. --%>

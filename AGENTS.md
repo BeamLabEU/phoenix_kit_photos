@@ -8,7 +8,7 @@ For example, a bucket’s **Configure CDN** action opens the CDN-capable integra
 
 ## Content-Security-Policy
 
-The package has to work under a host policy that allows inline code by nonce only (`script-src 'self' 'nonce-…'; style-src 'self' 'nonce-…'`). The core requirement in `mix.exs` stays as it is, so everything here is feature-detected.
+The package has to work under a host policy that allows inline code by nonce only (`script-src 'self' 'nonce-…'; style-src 'self' 'nonce-…'`). The core floor in `mix.exs` (3.13) has `PhoenixKitWeb.CSP`; the helpers here still feature-detect it.
 
 - **A `<style>` the bundle creates is stamped before it is inserted**: `adoptStyle(document.createElement("style"))`, from `assets/js/csp.js`. It calls core's `window.PhoenixKitInternals.adoptStyle` when the core in use has it and does nothing otherwise. Never write a `<style>` or `<script>` as a string for `innerHTML`, and create no `<script>`. Rebuild and commit the bundle (`mix assets.deploy`) after any change in `assets/js/`.
 - **No inline event handlers** (`onclick=` …) in HEEx or in markup the JavaScript builds: no nonce covers an attribute. Use a `phx-` binding or a hook of the bundle.

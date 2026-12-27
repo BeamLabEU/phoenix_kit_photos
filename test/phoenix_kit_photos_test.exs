@@ -2,6 +2,7 @@ defmodule PhoenixKitPhotosTest do
   use ExUnit.Case, async: true
 
   alias PhoenixKitPhotos, as: MT
+  alias PhoenixKitPhotos.Fetches.SiteLogin
 
   describe "PhoenixKit.Module registration" do
     test "declares the key the Hex package name derives" do
@@ -24,6 +25,14 @@ defmodule PhoenixKitPhotosTest do
 
     test "reports its version" do
       assert MT.version() == Mix.Project.config()[:version]
+    end
+  end
+
+  describe "encrypted_columns/0" do
+    test "names the saved site logins, so a key rotation re-encrypts them" do
+      assert [{table, "uuid", "cookies"}] = MT.encrypted_columns()
+      assert table == SiteLogin.__schema__(:source)
+      assert :cookies in SiteLogin.__schema__(:fields)
     end
   end
 

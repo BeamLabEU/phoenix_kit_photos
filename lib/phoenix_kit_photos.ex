@@ -75,11 +75,8 @@ defmodule PhoenixKitPhotos do
   `{table, primary key column, column}`: people's saved site logins
   (`PhoenixKitPhotos.Fetches.SiteLogins`). Core re-encrypts them when that key is
   rotated, and they would be unreadable afterwards without this.
-
-  Core calls it from the release after 3.13.0; on an older core it is a plain function
-  nothing calls, so it is no `@impl`.
   """
-  @spec encrypted_columns() :: [{String.t(), String.t(), String.t()}]
+  @impl PhoenixKit.Module
   def encrypted_columns, do: [{"phoenix_kit_photo_site_logins", "uuid", "cookies"}]
 
   # The geocoder's turns and answers (`PhoenixKitPhotos.Places`).

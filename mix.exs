@@ -33,7 +33,8 @@ defmodule PhoenixKitPhotos.MixProject do
     [
       # PhoenixKit — Storage schemas, Module behaviour, settings, permissions.
       # PHOENIX_KIT_PATH points at a sibling checkout for local core work.
-      # Without a checkout: core 3.14.1 or later from Hex (Edit stack's order needs `Stacks.reorder/3`).
+      # Without a checkout: core 3.15.0 or later from Hex (Edit stack's order needs `Stacks.reorder/3`;
+      # 3.15.0 for `Date.month_name/2`'s `:in_date` form).
       phoenix_kit_dep(),
 
       # Phoenix Framework
@@ -91,7 +92,7 @@ defmodule PhoenixKitPhotos.MixProject do
         {:phoenix_kit, path: path, override: true}
 
       _ ->
-        {:phoenix_kit, ">= 3.14.1 and < 4.0.0"}
+        {:phoenix_kit, ">= 3.15.0 and < 4.0.0"}
     end
   end
 

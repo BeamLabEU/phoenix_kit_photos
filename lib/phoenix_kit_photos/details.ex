@@ -29,6 +29,7 @@ defmodule PhoenixKitPhotos.Details do
   alias PhoenixKit.Modules.Storage.File, as: StorageFile
   alias PhoenixKit.Modules.Storage.{FileDetails, Libraries, ManualDate, ManualLocation, Stacks}
   alias PhoenixKit.Users.Auth.Scope
+  alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Multilang
   alias PhoenixKitPhotos.{Places, Sharing, Timeline}
 
@@ -556,9 +557,9 @@ defmodule PhoenixKitPhotos.Details do
 
   def format_date(%Date{} = date) do
     gettext("%{weekday}, %{day} %{month} %{year}",
-      weekday: weekday(Date.day_of_week(date)),
+      weekday: UtilsDate.weekday_name(Date.day_of_week(date)),
       day: date.day,
-      month: month_in_date(date.month),
+      month: UtilsDate.month_name(date.month, :in_date),
       year: date.year
     )
   end
@@ -587,29 +588,6 @@ defmodule PhoenixKitPhotos.Details do
   defp source_label("filename"), do: gettext("From the file's name")
   defp source_label("inserted_at"), do: gettext("When it was uploaded")
   defp source_label(_other), do: nil
-
-  defp weekday(1), do: gettext("Monday")
-  defp weekday(2), do: gettext("Tuesday")
-  defp weekday(3), do: gettext("Wednesday")
-  defp weekday(4), do: gettext("Thursday")
-  defp weekday(5), do: gettext("Friday")
-  defp weekday(6), do: gettext("Saturday")
-  defp weekday(7), do: gettext("Sunday")
-
-  # A month as it reads inside a date ("12 March"), which some languages decline
-  # (Russian "12 марта"), so it is its own translation.
-  defp month_in_date(1), do: pgettext("in a date", "January")
-  defp month_in_date(2), do: pgettext("in a date", "February")
-  defp month_in_date(3), do: pgettext("in a date", "March")
-  defp month_in_date(4), do: pgettext("in a date", "April")
-  defp month_in_date(5), do: pgettext("in a date", "May")
-  defp month_in_date(6), do: pgettext("in a date", "June")
-  defp month_in_date(7), do: pgettext("in a date", "July")
-  defp month_in_date(8), do: pgettext("in a date", "August")
-  defp month_in_date(9), do: pgettext("in a date", "September")
-  defp month_in_date(10), do: pgettext("in a date", "October")
-  defp month_in_date(11), do: pgettext("in a date", "November")
-  defp month_in_date(12), do: pgettext("in a date", "December")
 
   defp present?(value), do: is_binary(value) and String.trim(value) != ""
   defp blank_nil(value), do: if(present?(value), do: value)

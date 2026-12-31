@@ -75,6 +75,7 @@ defmodule PhoenixKitPhotos.Timeline do
   alias PhoenixKit.Modules.Storage.URLSigner
   alias PhoenixKit.RepoHelper
   alias PhoenixKit.Users.Auth.Scope
+  alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Multilang
   alias PhoenixKitPhotos.Chapters
   alias PhoenixKitPhotos.ChapterSections
@@ -928,19 +929,12 @@ defmodule PhoenixKitPhotos.Timeline do
 
   def month_label(other), do: to_string(other)
 
-  defp month_name("01"), do: gettext("January")
-  defp month_name("02"), do: gettext("February")
-  defp month_name("03"), do: gettext("March")
-  defp month_name("04"), do: gettext("April")
-  defp month_name("05"), do: gettext("May")
-  defp month_name("06"), do: gettext("June")
-  defp month_name("07"), do: gettext("July")
-  defp month_name("08"), do: gettext("August")
-  defp month_name("09"), do: gettext("September")
-  defp month_name("10"), do: gettext("October")
-  defp month_name("11"), do: gettext("November")
-  defp month_name("12"), do: gettext("December")
-  defp month_name(_other), do: gettext("Unknown")
+  defp month_name(month) do
+    case Integer.parse(month) do
+      {m, ""} when m in 1..12 -> UtilsDate.month_name(m)
+      _ -> gettext("Unknown")
+    end
+  end
 
   defp month_id(%Date{year: year, month: month}) do
     :io_lib.format("~4..0B-~2..0B", [year, month]) |> IO.iodata_to_binary()

@@ -89,11 +89,13 @@ defmodule PhoenixKitPhotos.Web.TimelineLive do
           auth={assigns[:phoenix_kit_current_scope]}
         />
         <form id="photo-library-picker" :if={@libraries != []} phx-change="library">
-          <select name="library" class="select select-sm" aria-label={gettext("Library")}>
-            <option :for={library <- @libraries} value={library.uuid} selected={library.uuid == @library_uuid}>
-              {library.name}
-            </option>
-          </select>
+          <.select
+            name="library"
+            value={@library_uuid}
+            options={Enum.map(@libraries, &{&1.name, &1.uuid})}
+            class="select-sm"
+            aria-label={gettext("Library")}
+          />
         </form>
       </div>
 

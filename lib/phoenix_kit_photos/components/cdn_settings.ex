@@ -20,6 +20,8 @@ defmodule PhoenixKitPhotos.Components.CDNSettings do
   use Phoenix.LiveComponent
   use Gettext, backend: PhoenixKitPhotos.Gettext
 
+  import PhoenixKitWeb.Components.Core.Select, only: [select: 1]
+
   alias PhoenixKit.Modules.Storage.{CDN, Libraries, Library, VariantSets}
   alias PhoenixKit.PubSub.Manager
   alias PhoenixKitWeb.Live.Modules.Storage.CDNSettings, as: CoreCDNSettings
@@ -126,27 +128,24 @@ defmodule PhoenixKitPhotos.Components.CDNSettings do
 
         <fieldset class="fieldset" disabled={!@editable?}>
           <label class="fieldset-legend" for={"#{@id}-connection"}>{gettext("CDN delivery")}</label>
-          <select id={"#{@id}-connection"} name="connection" class="select">
-            <option value="inherit" selected={@policy["connection"] == "inherit"}>
-              {gettext("Site default (%{name})", name: connection_name(@site))}
-            </option>
-            <option value="off" selected={@policy["connection"] == "off"}>
-              {connection_name("off")}
-            </option>
-            <option value="bucket" selected={@policy["connection"] == "bucket"}>
-              {connection_name("bucket")}
-            </option>
-          </select>
+          <.select
+            id={"#{@id}-connection"}
+            name="connection"
+            value={@policy["connection"]}
+            options={[
+              {gettext("Site default (%{name})", name: connection_name(@site)), "inherit"},
+              {connection_name("off"), "off"},
+              {connection_name("bucket"), "bucket"}
+            ]}
+          />
 
           <label class="fieldset-legend" for={"#{@id}-mode"}>{gettext("Renditions")}</label>
-          <select id={"#{@id}-mode"} name="mode" class="select">
-            <option value="inherit" selected={@policy["mode"] == "inherit"}>
-              {gettext("Use site defaults")}
-            </option>
-            <option value="custom" selected={@policy["mode"] == "custom"}>
-              {gettext("Choose renditions")}
-            </option>
-          </select>
+          <.select
+            id={"#{@id}-mode"}
+            name="mode"
+            value={@policy["mode"]}
+            options={[{gettext("Use site defaults"), "inherit"}, {gettext("Choose renditions"), "custom"}]}
+          />
 
           <CoreCDNSettings.matrix
             rows={@rows}

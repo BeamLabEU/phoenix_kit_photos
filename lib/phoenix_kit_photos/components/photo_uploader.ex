@@ -940,9 +940,9 @@ defmodule PhoenixKitPhotos.Components.PhotoUploader do
                  in the browser (localStorage), so no event goes to the server. --%>
             <label :if={!@blocked} class="flex items-center justify-between gap-2 text-xs text-base-content/60">
               <span>{gettext("Uploads at once")}</span>
+              <span class="select select-xs w-auto">
               <select
                 data-concurrency-select
-                class="select select-xs"
                 aria-label={gettext("Uploads at once")}
               >
                 <option
@@ -953,6 +953,7 @@ defmodule PhoenixKitPhotos.Components.PhotoUploader do
                   {n}
                 </option>
               </select>
+              </span>
             </label>
 
             <p :for={error <- upload_errors(@uploads.photos)} class="text-sm text-error" role="alert">

@@ -63,11 +63,14 @@ defmodule PhoenixKitPhotos.Migrations do
 
   use Ecto.Migration
 
+  alias PhoenixKit.Migrations.ModuleChain
   alias PhoenixKit.Migrations.Postgres.Helpers
 
   @current_version 3
   @marker_prefix "pkphotos_schema:"
   @version_table "phoenix_kit_photo_fetches"
+  # A namespaced marker; a table without one (or with a foreign comment) reads 0.
+  @marker [marker_prefix: @marker_prefix]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -77,34 +80,23 @@ defmodule PhoenixKitPhotos.Migrations do
   def version_table, do: @version_table
 
   @doc "The chain version read from inside a migration (the migration's repo)."
-  def migrated_version(opts \\ []) do
-    prefix = validated_prefix(opts)
-    %{rows: rows} = repo().query!(marker_query(), [prefix, @version_table])
-    rows |> List.first() |> marker_to_version()
-  end
+  def migrated_version(opts \\ []),
+    do: ModuleChain.migrated_version(@version_table, opts, @marker)
 
   @doc """
   The chain version applied in the database, read outside a migration (what core's
   update and status tasks call): the marker's number, or 0 when the table is missing.
   A pool that is not running answers 0 rather than crashing the caller.
-  """
-  def migrated_version_runtime(opts \\ []) do
-    prefix = validated_prefix(opts)
 
-    case PhoenixKit.RepoHelper.repo().query(marker_query(), [prefix, @version_table]) do
-      {:ok, %{rows: rows}} -> rows |> List.first() |> marker_to_version()
-      _ -> 0
-    end
-  rescue
-    e in ArgumentError -> reraise e, __STACKTRACE__
-    _ -> 0
-  catch
-    :exit, _ -> 0
-  end
+  Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that
+  cannot be read raises, never answers `0`.
+  """
+  def migrated_version_runtime(opts \\ []),
+    do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
 
   @doc "Applies every version up to `:version` (default `current_version/0`); idempotent."
   def up(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
 
     target =
       if is_list(opts), do: Keyword.get(opts, :version, @current_version), else: @current_version
@@ -118,7 +110,7 @@ defmodule PhoenixKitPhotos.Migrations do
 
   @doc "Rolls back to `:version` (default 0). See the moduledoc for what 0 drops."
   def down(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
     target = if is_list(opts), do: Keyword.get(opts, :version, 0), else: 0
 
     prefix
@@ -135,7 +127,7 @@ defmodule PhoenixKitPhotos.Migrations do
   def up_statements(prefix \\ "public", target \\ @current_version)
 
   def up_statements(prefix, target) when is_integer(target) and target >= 1 do
-    prefix = validated_prefix(prefix: prefix)
+    prefix = ModuleChain.prefix!(prefix: prefix)
     p = "#{prefix}."
     target = min(target, @current_version)
 
@@ -151,7 +143,7 @@ defmodule PhoenixKitPhotos.Migrations do
   @spec down_statements(String.t(), non_neg_integer()) :: [String.t()]
   def down_statements(prefix \\ "public", target \\ 0)
       when is_integer(target) and target >= 0 do
-    prefix = validated_prefix(prefix: prefix)
+    prefix = ModuleChain.prefix!(prefix: prefix)
     p = "#{prefix}."
 
     if target >= 1 do
@@ -280,34 +272,4 @@ defmodule PhoenixKitPhotos.Migrations do
   end
 
   # ── Version marker ────────────────────────────────────────────────────────
-
-  defp marker_query do
-    """
-    SELECT obj_description(c.oid, 'pg_class')
-    FROM pg_class c
-    JOIN pg_namespace n ON n.oid = c.relnamespace
-    WHERE n.nspname = $1 AND c.relname = $2 AND c.relkind = 'r'
-    """
-  end
-
-  defp marker_to_version([@marker_prefix <> n]) do
-    case Integer.parse(n) do
-      {version, ""} -> version
-      _ -> 0
-    end
-  end
-
-  defp marker_to_version(_), do: 0
-
-  defp validated_prefix(opts) do
-    prefix =
-      case opts do
-        opts when is_list(opts) -> Keyword.get(opts, :prefix, "public")
-        %{} = opts -> Map.get(opts, :prefix, "public")
-        _ -> "public"
-      end
-
-    Helpers.validate_prefix!(prefix)
-    prefix
-  end
 end

@@ -1,6 +1,16 @@
+# Tests for behaviour that exists in local core but not in the released pin.
+# They fail against Hex because the feature isn't there yet, so the default
+# run skips them:
+#
+#     PHOENIX_KIT_PATH=../phoenix_kit mix test --include needs_unreleased_core
+#
+# Currently: PhoenixKit.Migrations.ModuleChain (the shared migration-version
+# reader). Delete each from the tests and this line once the pin catches up.
+exclude = [:needs_unreleased_core]
+
 # `:real_tools` runs the real yt-dlp and gallery-dl against real sites through $FETCH_PROXY
 # (`mix test --include real_tools`): it needs the network, so it is left out by default.
-ExUnit.start(exclude: [:real_tools])
+ExUnit.start(exclude: [:real_tools | exclude])
 
 {:ok, _} = Application.ensure_all_started(:phoenix_kit_photos)
 

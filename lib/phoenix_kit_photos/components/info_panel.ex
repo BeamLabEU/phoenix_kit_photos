@@ -31,6 +31,7 @@ defmodule PhoenixKitPhotos.Components.InfoPanel do
   alias Phoenix.LiveView.JS
   alias PhoenixKit.Modules.Languages
   alias PhoenixKit.Users.Auth.Scope
+  alias PhoenixKit.Utils.Format
   alias PhoenixKitPhotos.{Details, Places}
 
   @impl true
@@ -1019,10 +1020,5 @@ defmodule PhoenixKitPhotos.Components.InfoPanel do
 
   defp duration(_), do: ""
 
-  defp file_size(bytes) when is_integer(bytes) and bytes >= 1_048_576,
-    do: :erlang.float_to_binary(bytes / 1_048_576, decimals: 1) <> " MB"
-
-  defp file_size(bytes) when is_integer(bytes) and bytes >= 1024, do: "#{div(bytes, 1024)} KB"
-  defp file_size(bytes) when is_integer(bytes), do: "#{bytes} B"
-  defp file_size(_), do: ""
+  defp file_size(bytes), do: Format.bytes(bytes, unknown: "")
 end

@@ -385,7 +385,8 @@ defmodule PhoenixKitPhotos.Components.ChapterEdit do
 
         <label :if={@edit.parents != [] and @edit.sub_count == 0} class="mt-3 block">
           <span class="mb-1 block text-sm">{gettext("Part of")}</span>
-          <select name="parent_uuid" class="select w-full">
+          <span class="select w-full">
+          <select name="parent_uuid">
             <option value="" selected={!@sub?}>{gettext("None: a chapter of its own")}</option>
             <option
               :for={parent <- @edit.parents}
@@ -395,6 +396,7 @@ defmodule PhoenixKitPhotos.Components.ChapterEdit do
               {[parent.emoji, parent.title] |> Enum.reject(&(&1 in [nil, ""])) |> Enum.join(" ")}
             </option>
           </select>
+          </span>
         </label>
         <input
           :if={!(@edit.parents != [] and @edit.sub_count == 0)}

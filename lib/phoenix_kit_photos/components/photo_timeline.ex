@@ -141,6 +141,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
   use Phoenix.LiveComponent
   use Gettext, backend: PhoenixKitPhotos.Gettext
 
+  alias Phoenix.LiveView.JS
   alias PhoenixKit.Modules.Languages
   alias PhoenixKit.Modules.Storage.Libraries
   alias PhoenixKit.Modules.Storage.ManualDate
@@ -153,6 +154,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
   alias PhoenixKitPhotos.Places
   alias PhoenixKitPhotos.Timeline
   alias PhoenixKitPhotos.Uploads
+  alias PhoenixKitWeb.Components.Core.Modal
 
   @styles ~w(grid rows columns mosaic whole feed prints film honeycomb details calendar)
   # The views a host can give an address (`view_path`); Timeline is the library's own.
@@ -1495,12 +1497,14 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
           phx-auto-recover="ignore"
           phx-target={@myself}
         >
-          <select id={"#{@id}-jump-select-#{@jump_key}"} name="id" class="select select-sm" aria-label="Jump to month">
-            <option
-              :for={{id, label} <- jump_options(@sections, @selectable and :chapter in menu_actions(%{assigns: assigns}))}
-              value={id}
-            >{label}</option>
-          </select>
+          <label class="select select-sm">
+            <select id={"#{@id}-jump-select-#{@jump_key}"} name="id" aria-label="Jump to month">
+              <option
+                :for={{id, label} <- jump_options(@sections, @selectable and :chapter in menu_actions(%{assigns: assigns}))}
+                value={id}
+              >{label}</option>
+            </select>
+          </label>
         </form>
 
         <%!-- The invisible select over the pill is the list; the browser's own picker opens,
@@ -1757,7 +1761,13 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
       |> assign(:refused, problems(assigns.bulk.plan.refused))
 
     ~H"""
-    <div class="modal modal-open z-50" role="dialog" aria-modal="true">
+    <Modal.modal
+      id={"#{@id}-bulk-modal"}
+      show
+      on_close={JS.push("timeline:bulk_cancel", target: @myself)}
+      max_width="md"
+      max_height="80vh"
+    >
       <%!-- The place search is a form of its own, so Enter in it searches and does not save. --%>
       <form
         :if={@bulk.action == :place}
@@ -1769,27 +1779,30 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
       </form>
       <form
         id={"#{@id}-bulk"}
-        class="modal-box max-w-md"
         phx-change="timeline:bulk_change"
         phx-submit="timeline:bulk_run"
         phx-target={@myself}
       >
-        <h3 class="text-lg font-bold">{dialog_title(@bulk.action, @count)}</h3>
+        <h3 id={"#{@id}-bulk-modal-title"} class="text-lg font-bold">
+          {dialog_title(@bulk.action, @count)}
+        </h3>
         <p :if={dialog_hint(@bulk.action)} class="mt-2 text-sm text-base-content/70">
           {dialog_hint(@bulk.action)}
         </p>
 
         <label :if={@bulk.action in [:copy, :move] && @bulk.targets != []} class="mt-4 block">
           <span class="mb-1 block text-sm">{gettext("Library")}</span>
-          <select name="library" class="select w-full">
-            <option
-              :for={library <- @bulk.targets}
-              value={library.uuid}
-              selected={library.uuid == @bulk.params["library"]}
-            >
-              {library.name}
-            </option>
-          </select>
+          <span class="select w-full">
+            <select name="library">
+              <option
+                :for={library <- @bulk.targets}
+                value={library.uuid}
+                selected={library.uuid == @bulk.params["library"]}
+              >
+                {library.name}
+              </option>
+            </select>
+          </span>
         </label>
         <p :if={@bulk.action in [:copy, :move] && @bulk.targets == []} class="mt-4 text-sm">
           {gettext("You have no other library to add these to.")}
@@ -1992,15 +2005,7 @@ defmodule PhoenixKitPhotos.Components.PhotoTimeline do
           </button>
         </div>
       </form>
-      <button
-        type="button"
-        class="modal-backdrop"
-        aria-label={gettext("Close")}
-        phx-click="timeline:bulk_cancel"
-        phx-target={@myself}
-      >
-      </button>
-    </div>
+    </Modal.modal>
     """
   end
 

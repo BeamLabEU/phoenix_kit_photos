@@ -39,8 +39,11 @@ defmodule PhoenixKitPhotos.CDNSettingsTest do
     html = ctx.owner |> mount_tab(ctx.library.uuid) |> render()
 
     assert html =~ "Site default (Off)"
-    assert html =~ ~r/<select[^>]*name="connection".*?<option[^>]*value="inherit"[^>]*selected/s
-    assert html =~ ~r/<select[^>]*name="mode".*?<option[^>]*value="inherit"[^>]*selected/s
+
+    assert html =~
+             ~r/<select[^>]*name="connection".*?<option(?=[^>]*value="inherit")[^>]*selected/s
+
+    assert html =~ ~r/<select[^>]*name="mode".*?<option(?=[^>]*value="inherit")[^>]*selected/s
     assert html =~ ~r/<input[^>]*name="public\[\]"[^>]*value="original"[^>]*disabled/
     assert html =~ ~r/<button[^>]*type="submit"/
   end
@@ -53,8 +56,8 @@ defmodule PhoenixKitPhotos.CDNSettingsTest do
       |> element(@form)
       |> render_change(%{"connection" => "bucket", "mode" => "custom"})
 
-    assert html =~ ~r/<option[^>]*value="bucket"[^>]*selected/
-    assert html =~ ~r/<option[^>]*value="custom"[^>]*selected/
+    assert html =~ ~r/<option(?=[^>]*value="bucket")[^>]*selected/
+    assert html =~ ~r/<option(?=[^>]*value="custom")[^>]*selected/
     refute html =~ ~r/<input[^>]*name="public\[\]"[^>]*value="original"[^>]*disabled/
     assert %{"connection" => "inherit", "mode" => "inherit"} = saved(ctx.library)
   end
@@ -95,7 +98,7 @@ defmodule PhoenixKitPhotos.CDNSettingsTest do
 
     assert html =~ "Could not save CDN preferences"
     refute html =~ ~r/role="status"/
-    assert html =~ ~r/<option[^>]*value="bucket"[^>]*selected/
+    assert html =~ ~r/<option(?=[^>]*value="bucket")[^>]*selected/
     assert html =~ ~r/<input[^>]*name="public\[\]"[^>]*value="original"[^>]*checked/
     assert %{"connection" => "inherit", "mode" => "inherit"} = saved(ctx.library)
   end

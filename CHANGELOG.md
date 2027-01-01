@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.7.0 - 2027-01-01
+
+Needs PhoenixKit core 3.15 (localized month names, `ModuleChain`): the requirement is now
+`>= 3.15.0 and < 4.0.0`. Reload core's vendored JavaScript with the update: the timeline's bulk
+dialog opens through core's `PkDialog` hook. No new migration.
+
+### Added
+
+- **Saved site logins survive a key rotation.** `PhoenixKitPhotos.encrypted_columns/0` names the
+  column that holds them, so core re-encrypts it when the integration key is rotated; without it
+  the logins would be unreadable afterwards.
+
+### Changed
+
+- **The timeline's bulk dialog (move, date, place, links, trash) is core's modal.** It closes with
+  Escape as well as with Cancel or a click outside. Once something has been typed, the first
+  Escape or click outside is refused and a second one closes it, so a stray key does not lose the
+  input; Cancel closes at once.
+- **Month and weekday names come from core's catalogue**, so they are translated in every language
+  core has them in, not only Estonian and Russian. Those two read as before.
+- File sizes in the info panel use core's units: `12.3 KB` instead of `12 KB`, and gigabytes above
+  one (`2.1 GB` instead of `2150.4 MB`).
+- Selects use core's `<.select>` or the wrapper daisyUI 5 expects.
+- JSON goes through Elixir's built-in `JSON` module instead of Jason.
+
+### Fixed
+
+- **A failed read of the installed migration version is no longer taken for "not installed".**
+  `mix phoenix_kit.update` answered that with a migration whose rollback drops this package's
+  tables. The version is read through core's `PhoenixKit.Migrations.ModuleChain`, which raises
+  when the database cannot be read. The stored marker is unchanged.
+- README: the installation snippet names the current versions of this package and of core.
+
 ## 0.6.0 - 2026-12-06
 
 Needs PhoenixKit core 3.11 (`Stacks.reorder/3`): the requirement is now `~> 3.11`.

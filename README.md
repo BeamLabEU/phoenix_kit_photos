@@ -54,7 +54,7 @@ rename and the broader scope.
 def deps do
   [
     {:phoenix_kit, ">= 3.15.0 and < 4.0.0"},
-    {:phoenix_kit_photos, "~> 0.5"}
+    {:phoenix_kit_photos, "~> 0.7"}
   ]
 end
 ```

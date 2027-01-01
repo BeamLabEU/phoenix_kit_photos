@@ -693,7 +693,7 @@ msgstr ""
 msgid "Page %{page}"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:162
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:164
 #: lib/phoenix_kit_photos/components/chapter_edit.ex:500
 #: lib/phoenix_kit_photos/components/info_panel.ex:446
 #: lib/phoenix_kit_photos/components/info_panel.ex:600
@@ -1806,7 +1806,7 @@ msgstr ""
 msgid "Save this place"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:163
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:165
 #: lib/phoenix_kit_photos/components/info_panel.ex:965
 #: lib/phoenix_kit_photos/components/sharing_settings.ex:125
 #, elixir-autogen, elixir-format
@@ -2382,7 +2382,7 @@ msgstr ""
 msgid "The last run is still stopping. Try again in a moment."
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:147
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:148
 #, elixir-autogen, elixir-format
 msgid "Choose renditions"
 msgstr ""
@@ -2392,7 +2392,7 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:142
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:143
 #, elixir-autogen, elixir-format
 msgid "Renditions"
 msgstr ""
@@ -2402,7 +2402,7 @@ msgstr ""
 msgid "Site default (%{name})"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:147
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:148
 #, elixir-autogen, elixir-format
 msgid "Use site defaults"
 msgstr ""
@@ -2412,7 +2412,7 @@ msgstr ""
 msgid "Could not save CDN preferences"
 msgstr ""
 
-#: lib/phoenix_kit_photos/components/cdn_settings.ex:158
+#: lib/phoenix_kit_photos/components/cdn_settings.ex:160
 #, elixir-autogen, elixir-format
 msgid "Delivery currently uses library storage."
 msgstr ""

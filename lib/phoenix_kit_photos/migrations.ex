@@ -67,10 +67,9 @@ defmodule PhoenixKitPhotos.Migrations do
   alias PhoenixKit.Migrations.Postgres.Helpers
 
   @current_version 3
-  @marker_prefix "pkphotos_schema:"
   @version_table "phoenix_kit_photo_fetches"
   # A namespaced marker; a table without one (or with a foreign comment) reads 0.
-  @marker [marker_prefix: @marker_prefix]
+  @marker [marker_prefix: "pkphotos_schema:"]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -86,10 +85,10 @@ defmodule PhoenixKitPhotos.Migrations do
   @doc """
   The chain version applied in the database, read outside a migration (what core's
   update and status tasks call): the marker's number, or 0 when the table is missing.
-  A pool that is not running answers 0 rather than crashing the caller.
 
-  Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that
-  cannot be read raises, never answers `0`.
+  Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that cannot be
+  read (a query error, a pool that is not running) raises `ModuleChain.UnreadableError`
+  and never answers 0, which would mean "not installed".
   """
   def migrated_version_runtime(opts \\ []),
     do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
@@ -135,7 +134,7 @@ defmodule PhoenixKitPhotos.Migrations do
       v1_statements(p),
       if(target >= 2, do: v2_statements(p), else: []),
       if(target >= 3, do: v3_statements(p), else: []),
-      "COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{target}'"
+      version_comment(prefix, target)
     ])
   end
 
@@ -155,7 +154,7 @@ defmodule PhoenixKitPhotos.Migrations do
           else: []
         ),
         if(target < 2, do: ["DROP TABLE IF EXISTS #{p}phoenix_kit_photo_chapters"], else: []),
-        "COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{min(target, @current_version)}'"
+        version_comment(prefix, min(target, @current_version))
       ])
     else
       [
@@ -272,4 +271,7 @@ defmodule PhoenixKitPhotos.Migrations do
   end
 
   # ── Version marker ────────────────────────────────────────────────────────
+
+  defp version_comment(prefix, version),
+    do: ModuleChain.version_comment(@version_table, version, [prefix: prefix] ++ @marker)
 end

@@ -122,19 +122,54 @@ defmodule PhoenixKitPhotos.PhotoTimelineSelectionTest do
     refute trashed?(file)
   end
 
+  test "the dialog is core's modal: Escape and the backdrop cancel it, as Cancel does", ctx do
+    file = photo(ctx)
+    view = open(ctx, ctx.owner)
+    hook(view, "timeline:bulk", %{action: "trash", ids: [file.uuid]})
+
+    dialog = "dialog#test-timeline-bulk-modal[phx-hook=PkDialog][data-show=true]"
+    assert has_element?(view, dialog)
+    assert has_element?(view, "#test-timeline-bulk-modal-title", "Move 1 item to the trash?")
+
+    # What the hook runs on a close: the cancel event, sent to the timeline and not its page.
+    [close] =
+      view
+      |> element(dialog)
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.attribute("data-close-js")
+
+    assert [["push", %{"event" => "timeline:bulk_cancel", "target" => target}]] =
+             JSON.decode!(close)
+
+    assert is_integer(target)
+
+    view |> element("#test-timeline-bulk button", "Cancel") |> render_click()
+    refute has_element?(view, "#test-timeline-bulk-modal")
+    refute trashed?(file)
+  end
+
   test "an unknown action and a list that is not a list do nothing", ctx do
     file = photo(ctx)
     view = open(ctx, ctx.owner)
-    refute hook(view, "timeline:bulk", %{action: "delete", ids: [file.uuid]}) =~ "modal-open"
-    refute hook(view, "timeline:bulk", %{action: "trash", ids: file.uuid}) =~ "modal-open"
-    refute hook(view, "timeline:bulk_run", %{}) =~ "modal-open"
+
+    refute hook(view, "timeline:bulk", %{action: "delete", ids: [file.uuid]}) =~
+             "test-timeline-bulk-modal"
+
+    refute hook(view, "timeline:bulk", %{action: "trash", ids: file.uuid}) =~
+             "test-timeline-bulk-modal"
+
+    refute hook(view, "timeline:bulk_run", %{}) =~ "test-timeline-bulk-modal"
     refute trashed?(file)
   end
 
   test "a forged download event does not bring the page down", ctx do
     file = photo(ctx)
     view = open(ctx, ctx.owner, %{"download_path" => "/photos/download"})
-    refute hook(view, "timeline:bulk", %{action: "download", ids: [file.uuid]}) =~ "modal-open"
+
+    refute hook(view, "timeline:bulk", %{action: "download", ids: [file.uuid]}) =~
+             "test-timeline-bulk-modal"
+
     assert render(view) =~ "test-timeline"
   end
 
@@ -142,7 +177,10 @@ defmodule PhoenixKitPhotos.PhotoTimelineSelectionTest do
     file = photo(ctx)
     view = open(ctx, ctx.owner, %{"selectable" => false})
     refute render(view) =~ "data-selection-bar"
-    refute hook(view, "timeline:bulk", %{action: "trash", ids: [file.uuid]}) =~ "modal-open"
+
+    refute hook(view, "timeline:bulk", %{action: "trash", ids: [file.uuid]}) =~
+             "test-timeline-bulk-modal"
+
     revision = revision(view)
     hook(view, "timeline:range", %{from: 0, to: 0, mode: "add", revision: revision})
     refute_push_event(view, "timeline:test-timeline:range", _, 50)

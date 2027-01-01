@@ -137,6 +137,7 @@ defmodule PhoenixKitPhotos.Components.CDNSettings do
               {connection_name("off"), "off"},
               {connection_name("bucket"), "bucket"}
             ]}
+            class="max-w-xs"
           />
 
           <label class="fieldset-legend" for={"#{@id}-mode"}>{gettext("Renditions")}</label>
@@ -145,6 +146,7 @@ defmodule PhoenixKitPhotos.Components.CDNSettings do
             name="mode"
             value={@policy["mode"]}
             options={[{gettext("Use site defaults"), "inherit"}, {gettext("Choose renditions"), "custom"}]}
+            class="max-w-xs"
           />
 
           <CoreCDNSettings.matrix

@@ -69,18 +69,18 @@ defmodule PhoenixKitPhotos.Components.ViewerPicker do
       <div :if={@can_set?} class="flex items-center gap-2">
         <form id={"#{@id}-form"} phx-change="set" phx-target={@myself}>
           <label class="select select-sm">
-          <select
-            name="viewer"
-            aria-label={gettext("Viewer")}
-            title={gettext("How this library's photos open")}
-          >
-            <option value="" selected={is_nil(@chosen)}>
-              {gettext("Default (%{name})", name: label(Viewer.default()))}
-            </option>
-            <option :for={{name, label} <- Viewer.options()} value={name} selected={@chosen == name}>
-              {label}
-            </option>
-          </select>
+            <select
+              name="viewer"
+              aria-label={gettext("Viewer")}
+              title={gettext("How this library's photos open")}
+            >
+              <option value="" selected={is_nil(@chosen)}>
+                {gettext("Default (%{name})", name: label(Viewer.default()))}
+              </option>
+              <option :for={{name, label} <- Viewer.options()} value={name} selected={@chosen == name}>
+                {label}
+              </option>
+            </select>
           </label>
         </form>
         <span :if={!@notify} class="text-xs text-base-content/60">{gettext(

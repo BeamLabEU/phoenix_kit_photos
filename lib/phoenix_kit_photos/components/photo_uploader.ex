@@ -941,18 +941,18 @@ defmodule PhoenixKitPhotos.Components.PhotoUploader do
             <label :if={!@blocked} class="flex items-center justify-between gap-2 text-xs text-base-content/60">
               <span>{gettext("Uploads at once")}</span>
               <span class="select select-xs w-auto">
-              <select
-                data-concurrency-select
-                aria-label={gettext("Uploads at once")}
-              >
-                <option
-                  :for={n <- 1..Uploads.max_concurrency_choice()}
-                  value={n}
-                  selected={n == Uploads.max_concurrent_uploads()}
+                <select
+                  data-concurrency-select
+                  aria-label={gettext("Uploads at once")}
                 >
-                  {n}
-                </option>
-              </select>
+                  <option
+                    :for={n <- 1..Uploads.max_concurrency_choice()}
+                    value={n}
+                    selected={n == Uploads.max_concurrent_uploads()}
+                  >
+                    {n}
+                  </option>
+                </select>
               </span>
             </label>
 

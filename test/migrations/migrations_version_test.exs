@@ -7,14 +7,22 @@ defmodule PhoenixKitPhotos.MigrationsVersionTest do
   """
   use PhoenixKitPhotos.DataCase, async: false
 
+  alias PhoenixKit.Migrations.ModuleChain.UnreadableError
   alias PhoenixKitPhotos.Migrations, as: Chain
   alias PhoenixKitPhotos.TestRepo, as: VersionRepo
 
   @moduletag :integration
-  @moduletag :needs_unreleased_core
 
   @prefix "pk_mc_version_test"
   @table "phoenix_kit_photo_fetches"
+
+  defmodule FailingRepo do
+    def query(_sql, _params, _opts), do: {:error, %DBConnection.ConnectionError{message: "down"}}
+  end
+
+  defmodule ExitingRepo do
+    def query(_sql, _params, _opts), do: exit(:noproc)
+  end
 
   setup do
     VersionRepo.query!("CREATE SCHEMA #{@prefix}")
@@ -50,6 +58,17 @@ defmodule PhoenixKitPhotos.MigrationsVersionTest do
 
   test "the test database's own install reads the current version" do
     assert Chain.migrated_version_runtime() == Chain.current_version()
+  end
+
+  # 0 is "not installed": core's update answers it with a migration whose rollback drops
+  # the tables, so a read that failed must not look like one.
+  for {name, repo} <- [{"a query error", FailingRepo}, {"an exiting pool", ExitingRepo}] do
+    test "#{name} raises instead of reading 0" do
+      Application.put_env(:phoenix_kit, :repo, unquote(Module.concat(__MODULE__, repo)))
+      on_exit(fn -> Application.put_env(:phoenix_kit, :repo, VersionRepo) end)
+
+      assert_raise UnreadableError, fn -> Chain.migrated_version_runtime() end
+    end
   end
 
   test "an invalid prefix raises instead of reading 0" do
